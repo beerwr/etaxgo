@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้านี้ · eTaxGo</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+
+  :root{ --red:#EB1C26; --natural:#F9FBFD; --ink:#2E2E2E; --muted:#5F6573; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Gofive',system-ui,sans-serif;
+    background:var(--natural);color:var(--ink);
+    min-height:100dvh;display:grid;place-items:center;
+    padding:24px 16px;text-align:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  .code{
+    display:flex;align-items:flex-end;justify-content:center;
+    font-size:clamp(110px,26vw,170px);font-weight:700;line-height:1;
+    color:var(--red);letter-spacing:-.01em;
+    padding-top:.3em;
+  }
+  .zero{position:relative;display:inline-block}
+  /* the lost tax-invoice, hugging the 0 */
+  .doc{
+    position:absolute;left:50%;top:-.36em;
+    width:.8em;transform:translateX(-50%) rotate(-8deg);
+  }
+  .doc svg{display:block;width:100%;height:auto;overflow:visible}
+  h1{font-size:clamp(24px,5.4vw,30px);font-weight:700;margin-top:20px}
+  p{margin-top:10px;font-size:16px;line-height:1.75;color:var(--muted)}
+  p a{color:var(--red);text-decoration:none;font-weight:700}
+  p a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <main>
+    <div class="code" aria-label="404">
+      <span aria-hidden="true">4</span>
+      <span class="zero" aria-hidden="true">0
+        <span class="doc">
+          <svg viewBox="0 0 120 140" fill="none" stroke="#2E2E2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- arms holding the 0 -->
+            <path d="M16 82 q-10 2 -12 12"/>
+            <path d="M98 82 q10 2 12 12"/>
+            <!-- paper body with folded corner -->
+            <path d="M24 14 h52 l22 22 v84 q0 8 -8 8 h-66 q-8 0 -8 -8 v-98 q0 -8 8 -8 z" fill="#fff"/>
+            <path d="M76 14 v16 q0 6 6 6 h16" fill="#F1EEEA"/>
+            <!-- invoice header -->
+            <rect x="28" y="26" width="30" height="7" rx="3.5" fill="#EB1C26" stroke="none"/>
+            <!-- face -->
+            <ellipse cx="44" cy="64" rx="5" ry="7" fill="#2E2E2E" stroke="none"/>
+            <ellipse cx="72" cy="64" rx="5" ry="7" fill="#2E2E2E" stroke="none"/>
+            <circle cx="46" cy="61" r="1.8" fill="#fff" stroke="none"/>
+            <circle cx="74" cy="61" r="1.8" fill="#fff" stroke="none"/>
+            <path d="M37 52 q6 -4 11 -1" stroke-width="3"/>
+            <path d="M68 50 q6 -2 10 2" stroke-width="3"/>
+            <ellipse cx="34" cy="78" rx="6" ry="3.5" fill="#FF9AA0" stroke="none" opacity=".75"/>
+            <ellipse cx="82" cy="78" rx="6" ry="3.5" fill="#FF9AA0" stroke="none" opacity=".75"/>
+            <ellipse cx="58" cy="84" rx="4.5" ry="5.5" fill="#2E2E2E" stroke="none"/>
+            <!-- document lines -->
+            <path d="M34 104 h50 M34 114 h32" stroke="#DAD6D0" stroke-width="4"/>
+            <!-- hands in front -->
+            <circle cx="4" cy="97" r="7" fill="#fff"/>
+            <circle cx="110" cy="97" r="7" fill="#fff"/>
+            <!-- question mark -->
+            <text x="104" y="16" fill="#EB1C26" stroke="none" font-family="Gofive,sans-serif" font-weight="700" font-size="26" transform="rotate(14 104 16)">?</text>
+          </svg>
+        </span>
+      </span>
+      <span aria-hidden="true">4</span>
+    </div>
+    <h1>อุ๊ย! เอกสารหน้านี้หลงทาง</h1>
+    <p>หน้าที่คุณกำลังหาอาจถูกย้าย หรือไม่มีอยู่แล้ว<br>ไม่ต้องห่วง กลับไปเริ่มต้นใหม่ได้ที่ <a href="https://www.etaxgo.com/">หน้าแรก</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cat CLAUDE.md DESIGN.md docs/guides/*.md > website/CLAUDE.md",
+  "outputDirectory": "website",
+  "cleanUrls": true,
+  "trailingSlash": false
+}

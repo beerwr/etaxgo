@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Generated at deploy time from root CLAUDE.md + docs/guides (see vercel.json buildCommand)
+# — never hand-edit or commit this copy, it will be overwritten
+website/CLAUDE.md
+
+# Self-check proof screenshots (local only)
+screenshots/

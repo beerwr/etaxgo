@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops! We Lost · eTaxGo</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+  :root{ --ink:#252F40; --ink-body:rgba(37,47,64,.68); --red:#EB1C26; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100dvh;display:grid;place-items:center;
+    padding:32px 16px;background:#fff;color:var(--ink);
+    font-family:'Gofive',system-ui,sans-serif;text-align:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  .art{display:block;width:min(735px,90%);height:auto;margin:0 auto}
+  .copy{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:27px}
+  h1{font-weight:700;font-size:clamp(32px,6vw,50px);line-height:1.2}
+  p{max-width:440px;font-weight:400;font-size:clamp(16px,3vw,20px);line-height:1.5;color:var(--ink-body)}
+  p a{color:var(--red);text-decoration:none;text-underline-position:from-font;white-space:nowrap;font-weight:600;transition:color .15s ease}
+  p a:hover,p a:focus-visible{color:#C71F22;text-decoration:underline}
+</style>
+</head>
+<body>
+  <main>
+    <img class="art" src="assets/404-desert.svg" width="816.2" height="447" alt="">
+    <div class="copy">
+      <h1>Oops! We Lost</h1>
+      <p>We couldn't find the page you're looking for.<br> Let's get you back on track. <a href="https://www.etaxgo.com/">Back to Home</a></p>
+    </div>
+  </main>
+</body>
+</html>

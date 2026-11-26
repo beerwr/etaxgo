@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>eTaxGo Design System</title>
+<link rel="icon" href="../../asset/etaxgo/brand/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../asset/etaxgo/brand/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="../../pages/design-system/tokens.css">
+<style>
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:24px}
+body{font-family:var(--font-sans);color:var(--c-text);background:var(--c-bg);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+.nb{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{display:inline-block;width:20px;height:20px;flex-shrink:0;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic--sm{width:16px;height:16px}
+
+/* ═══════════════ Library chrome (not part of the DS) ═══════════════ */
+.lib{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.lib-side{position:sticky;top:0;height:100vh;overflow:auto;border-right:var(--line);background:var(--c-bg-subtle);padding:28px 20px 40px}
+.lib-brand img{height:28px;width:auto}
+.lib-brand small{display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;color:var(--c-text-muted);margin-top:8px}
+.lib-group{margin-top:24px}
+.lib-group-t{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:700;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-text);padding-bottom:8px;border-bottom:var(--line);margin-bottom:4px}
+.lib-sub{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;color:var(--c-text-muted);margin:12px 0 2px}
+.lib-side a{display:flex;gap:10px;padding:5px 10px;margin:0 -10px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);text-decoration:none;transition:background var(--dur-fast),color var(--dur-fast)}
+.lib-side a b{font-weight:600;color:var(--c-text-muted);min-width:34px;font-variant-numeric:tabular-nums}
+.lib-side a:hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.lib-side a[aria-current="true"]{background:var(--c-accent-tint);color:var(--c-accent-text);font-weight:600}
+.lib-side a[aria-current="true"] b{color:var(--c-accent-text)}
+.lib-side a:focus-visible{outline:var(--focus-ring);outline-offset:0}
+.lib-main{min-width:0;padding:56px 56px 120px;max-width:1120px}
+.lib-intro{padding-bottom:40px;border-bottom:var(--line)}
+.eyebrow-en{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-accent-text)}
+.lib-intro h1{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
+.lib-intro > p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure)}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.principles div{padding:20px;border:var(--line);border-radius:var(--r-lg);background:var(--c-surface)}
+.principles b{display:block;font-size:var(--fs-body);font-weight:700}
+.principles span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted);margin-top:4px}
+
+.part{margin-top:72px}
+.part-t{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:700;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-accent-text)}
+.story{padding-top:48px;margin-top:48px;border-top:var(--line);scroll-margin-top:24px}
+.part > .story:first-of-type{border-top:0;margin-top:16px;padding-top:16px}
+.story-h{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}
+.story-n{font-size:var(--fs-xs);line-height:24px;font-weight:700;color:var(--c-accent-text);background:var(--c-accent-tint);border-radius:var(--r-md);height:24px;text-align:center;font-variant-numeric:tabular-nums;margin-top:2px}
+.story-h h2{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.story-h p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:4px;max-width:var(--measure)}
+.story-body{margin:24px 0 0 72px}
+.rules{margin-top:20px;border-radius:var(--r-lg);background:var(--c-bg-subtle);padding:16px 20px}
+.rules h3{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:700;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-text-muted);margin-bottom:8px}
+.rules ul{list-style:none;display:grid;gap:6px}
+.rules li{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);padding-left:16px;position:relative}
+.rules li::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--c-text-muted)}
+.rules li.warn::before{background:var(--c-accent)}
+code{font-family:var(--font-mono);font-size:.85em;background:var(--c-bg-sunk);padding:1px 5px;border-radius:var(--r-xs)}
+.demo{border:var(--line);border-radius:var(--r-lg);padding:24px;background:var(--c-surface)}
+.demo--canvas{background:var(--c-bg-subtle)}
+.demo + .demo{margin-top:12px}
+.demo-label{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;color:var(--c-text-muted);letter-spacing:var(--ls-label);text-transform:uppercase;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
+.state{display:grid;gap:8px;justify-items:start}
+.state > span{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+
+/* swatches */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--c-surface)}
+.sw i{display:block;height:56px}
+.sw div{padding:10px 12px}
+.sw b{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600}
+.sw code{background:none;padding:0;font-size:12px;color:var(--c-text-muted)}
+.sw em{display:block;font-style:normal;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.sw em.fail{color:var(--c-danger);font-weight:600}
+/* type specimen */
+.type-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:var(--line)}
+.type-row:last-child{border-bottom:0}
+.type-row > span{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);font-family:var(--font-mono)}
+/* spacing */
+.sp-row{display:grid;grid-template-columns:80px 60px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:var(--fs-sm)}
+.sp-row i{display:block;max-width:100%;height:12px;border-radius:2px;background:var(--c-accent-tint);box-shadow:inset 0 0 0 1px #F7C5C8}
+.tbl-spec{width:100%;border-collapse:collapse;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tbl-spec th{text-align:left;font-size:13px;font-weight:600;color:var(--c-text);background:var(--c-bg-sunk);padding:10px 12px;border-bottom:var(--line);white-space:nowrap}
+.tbl-spec td{padding:10px 12px;border-bottom:var(--line);vertical-align:top;color:var(--c-text-2)}
+.tbl-spec td b{color:var(--c-text);font-weight:600}
+.tbl-spec tr:last-child td{border-bottom:0}
+.tbl-wrap{border:var(--line);border-radius:var(--r-lg);overflow:auto;background:var(--c-surface)}
+.radius-demo{display:flex;gap:16px;flex-wrap:wrap}
+.radius-demo div{width:96px;height:72px;border:2px solid var(--c-text);display:grid;place-items:end start;padding:8px;font-size:var(--fs-xs);font-family:var(--font-mono)}
+.elev-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px;background:var(--c-bg-subtle);border-radius:var(--r-lg)}
+.elev-demo div{background:var(--c-surface);height:96px;border-radius:var(--r-lg);display:grid;place-items:center;text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);padding:8px}
+.motion-box{width:48px;height:48px;background:var(--c-accent);border-radius:var(--r-md);transition:transform var(--dur-slow) var(--ease-out)}
+.motion-demo.go .motion-box{transform:translateX(200px)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.icons div{display:grid;justify-items:center;gap:8px;padding:16px 8px;border:var(--line);border-radius:var(--r-md);font-size:11px;line-height:16px;color:var(--c-text-muted);font-family:var(--font-mono);text-align:center}
+.icons .ic{width:24px;height:24px;color:var(--c-text)}
+/* logo */
+.logo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.logo-cell{border:var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--c-surface)}
+.logo-cell .stage{height:140px;display:grid;place-items:center;padding:24px}
+.logo-cell .stage img{max-height:44px;width:auto;max-width:100%}
+.logo-cell .stage.tall img{max-height:84px}
+.logo-cell p{padding:10px 14px;border-top:var(--line);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.logo-cell p b{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);font-weight:600}
+.on-ink{background:var(--c-inverse-bg)}
+.on-red{background:var(--c-accent)}
+.on-soft{background:var(--c-bg-subtle)}
+.clear-demo{display:inline-grid;padding:14px;outline:1px dashed var(--c-accent);background:repeating-linear-gradient(45deg,var(--c-accent-tint) 0 6px,transparent 6px 12px)}
+.clear-demo img{height:28px;width:auto;background:#fff}
+/* breakpoints */
+.bp-bar{display:grid;grid-template-columns:640fr 384fr 256fr 160fr;border-radius:var(--r-md);overflow:hidden;font-size:var(--fs-xs);line-height:var(--lh-xs);text-align:center}
+.bp-bar div{padding:10px 4px;color:#fff;font-weight:600}
+.bp-bar div:nth-child(1){background:#475569}.bp-bar div:nth-child(2){background:#334155}.bp-bar div:nth-child(3){background:#1E293B}.bp-bar div:nth-child(4){background:#0F172A}
+/* ratios */
+.ratio-grid{display:grid;grid-template-columns:2fr 1.5fr 1fr 1.9fr;gap:12px;align-items:end}
+.ratio-grid div{border:1px dashed var(--c-border-strong);border-radius:var(--r-md);display:grid;place-items:center;font-size:var(--fs-xs);color:var(--c-text-muted);background:var(--c-bg-subtle);font-family:var(--font-mono)}
+/* prose */
+.prose{max-width:var(--measure)}
+.prose p + p{margin-top:var(--para-gap)}
+.prose ul,.prose ol{margin-top:var(--para-gap);padding-left:0;list-style:none;display:grid;gap:8px}
+.prose ul li{position:relative;padding-left:20px}
+.prose ul li::before{content:'';position:absolute;left:4px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+.prose ol{counter-reset:n}
+.prose ol li{counter-increment:n;position:relative;padding-left:32px}
+.prose ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--c-accent-tint);color:var(--c-accent-text);font-size:12px;line-height:22px;font-weight:700;text-align:center}
+.prose ul.tx-checks li::before{content:'';top:3px;left:0;width:18px;height:18px;border-radius:0;background:var(--c-success);-webkit-mask:url(../../asset/icon/lucide/circle-check.svg) center/contain no-repeat;mask:url(../../asset/icon/lucide/circle-check.svg) center/contain no-repeat}
+.prose ul.tx-checks li{padding-left:28px}
+.measure-demo{border-left:2px dashed var(--c-accent);border-right:2px dashed var(--c-accent);max-width:var(--measure);padding:0 12px}
+
+/* ═══════════════ DS COMPONENTS (prefix tx- : Thrive-safe) ═══════════════ */
+
+/* ── Eyebrow / section head ── */
+.tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text)}
+.tx-eyebrow--en{font-size:var(--fs-xs);line-height:var(--lh-xs);letter-spacing:var(--ls-label);text-transform:uppercase}
+.tx-sechead{max-width:var(--measure)}
+.tx-sechead--center{margin:0 auto;text-align:center}
+.tx-sechead h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
+.tx-sechead h2 em{font-style:normal;color:var(--c-accent)}
+.tx-sechead p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure-narrow)}
+.tx-sechead--center p{margin-left:auto;margin-right:auto}
+
+/* ── Link ── */
+.tx-link{color:var(--c-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--link-offset);transition:color var(--dur-fast)}
+.tx-link:hover{color:var(--c-link-hover);text-decoration-thickness:2px}
+.tx-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:2px}
+.tx-link .ic{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-left:2px}
+.tx-more{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text);text-decoration:none}
+.tx-more .ic{width:16px;height:16px;transition:transform var(--dur-fast) var(--ease-out)}
+.tx-more:hover{color:var(--c-link-hover)}
+.tx-more:hover .ic{transform:translateX(3px)}
+.tx-more:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:2px}
+
+/* ── Button ── */
+.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
+  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);
+  text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-btn .ic{width:18px;height:18px}
+.tx-btn--sm{--h:32px;--px:12px;--fs:13px}
+.tx-btn--lg{--h:48px;--px:24px;--fs:var(--fs-body)}
+.tx-btn--primary{background:var(--c-accent);color:var(--c-text-on-accent)}
+.tx-btn--primary:hover,.tx-btn--primary.is-hover{background:var(--c-accent-hover)}
+.tx-btn--primary:active,.tx-btn--primary.is-active{background:var(--c-accent-press)}
+.tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+.tx-btn--secondary:hover,.tx-btn--secondary.is-hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
+.tx-btn--secondary:active,.tx-btn--secondary.is-active{background:var(--c-bg-sunk)}
+.tx-btn--ghost{background:transparent;color:var(--c-text-2)}
+.tx-btn--ghost:hover,.tx-btn--ghost.is-hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.tx-btn--ghost:active,.tx-btn--ghost.is-active{background:var(--c-border)}
+.tx-btn--danger{background:var(--c-surface);color:var(--c-danger);border-color:currentColor}
+.tx-btn--danger:hover,.tx-btn--danger.is-hover{background:var(--c-danger-bg)}
+.tx-btn--danger:active,.tx-btn--danger.is-active{background:#FECACA}
+.tx-btn--icon{width:var(--h);padding:0}
+.tx-btn:focus-visible,.tx-btn.is-focus{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-btn:disabled,.tx-btn[aria-disabled="true"]{background:var(--c-bg-sunk);color:var(--c-text-disabled);border-color:transparent;cursor:not-allowed}
+.tx-btn.is-loading{color:transparent!important;pointer-events:none}
+.tx-btn.is-loading .ic{visibility:hidden}
+.tx-btn.is-loading::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid var(--c-text);border-right-color:transparent;animation:tx-spin .7s linear infinite}
+.tx-btn--primary.is-loading::after{border-color:#fff;border-right-color:transparent}
+@keyframes tx-spin{to{transform:rotate(360deg)}}
+.tx-split{display:inline-flex}
+.tx-split .tx-btn:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}
+.tx-split .tx-btn:last-child{border-radius:0 var(--r-md) var(--r-md) 0;border-left:1px solid rgba(255,255,255,.35);width:40px;padding:0}
+/* inverse */
+.tx-inverse{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+.tx-inverse .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tx-inverse .tx-btn--secondary:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.tx-inverse .tx-btn:focus-visible,.tx-inverse .tx-link:focus-visible{outline-color:var(--c-inverse-focus)}
+.tx-inverse .tx-link{color:#fff}
+.tx-inverse .tx-link:hover{color:#fff}
+
+/* ── Form controls ── */
+.tx-field{display:grid;gap:6px;width:100%;max-width:360px}
+.tx-label{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:500;color:var(--c-text)}
+.tx-label .req{color:var(--c-accent-text);margin-left:2px}
+.tx-input{width:100%;height:40px;padding:0 12px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+textarea.tx-input{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.tx-input::placeholder{color:var(--c-text-muted)}
+.tx-input:hover,.tx-input.is-hover{border-color:var(--c-border-strong)}
+.tx-input:focus-visible,.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 3px var(--c-accent-ring)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 3px rgba(185,28,28,.12)}
+.tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
+.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tx-select{appearance:none;padding-right:40px;background:var(--c-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right 12px center/16px no-repeat}
+.tx-help{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.tx-error{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-danger);font-weight:500}
+.tx-error .ic{width:14px;height:14px;margin-top:2px}
+.tx-check{display:inline-flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);line-height:var(--lh-sm);cursor:pointer;min-height:24px}
+.tx-check input{appearance:none;flex-shrink:0;width:18px;height:18px;margin-top:1px;border:1px solid var(--c-border-strong);border-radius:var(--r-xs);background:var(--c-surface);display:grid;place-items:center;cursor:pointer;transition:background-color var(--dur-fast),border-color var(--dur-fast)}
+.tx-check input[type="radio"]{border-radius:var(--r-round)}
+.tx-check input:hover{border-color:var(--c-accent)}
+.tx-check input:checked{background:var(--c-accent);border-color:var(--c-accent)}
+.tx-check input[type="checkbox"]:checked::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.tx-check input[type="radio"]:checked{background:var(--c-surface);border:5px solid var(--c-accent)}
+.tx-check input:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-check input:disabled{background:var(--c-bg-sunk);border-color:var(--c-border);cursor:not-allowed}
+.tx-check:has(input:disabled){color:var(--c-text-disabled);cursor:not-allowed}
+
+/* ── Card & tiles ── */
+.tx-card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow-card);display:block;color:inherit;text-decoration:none}
+.tx-card__head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:var(--card-pad) var(--card-pad) 0}
+.tx-card__head b{font-size:var(--fs-body);font-weight:700}
+.tx-card__body{padding:16px var(--card-pad) var(--card-pad)}
+.tx-card--feature{padding:var(--card-pad)}
+.tx-card--feature h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;margin-top:16px}
+.tx-card--feature p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.tx-card--feature .tx-more{margin-top:16px}
+a.tx-card{transition:box-shadow var(--dur-base) var(--ease-out)}
+a.tx-card:hover{box-shadow:var(--shadow-hover)}
+a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center}
+.tx-icobox .ic{width:22px;height:22px}
+.tx-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--grid-gap)}
+.tx-tiles{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:10px}
+.tx-tile{border:var(--line);border-radius:var(--r-md);padding:14px 8px;text-align:center}
+.tx-stat b{display:block;font-size:var(--fs-stat);line-height:var(--lh-stat);font-weight:700;font-variant-numeric:tabular-nums}
+.tx-stat span{display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);margin-top:2px}
+.tx-sum{font-size:var(--fs-sm);line-height:var(--lh-sm);font-variant-numeric:tabular-nums}
+.tx-sum p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--c-text-2)}
+.tx-sum p b{color:var(--c-text);font-weight:500}
+.tx-sum p.total{border-top:var(--line);margin-top:6px;padding-top:12px;font-size:var(--fs-body);font-weight:700;color:var(--c-text)}
+.tx-sum p.total b{color:var(--c-accent);font-weight:700}
+
+/* ── Badge / count / tag ── */
+.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
+.tx-badge .ic{width:14px;height:14px}
+.tx-badge--success{color:var(--c-success);background:var(--c-success-bg)}
+.tx-badge--warning{color:var(--c-warning);background:var(--c-warning-bg)}
+.tx-badge--danger{color:var(--c-danger);background:var(--c-danger-bg)}
+.tx-badge--info{color:var(--c-info);background:var(--c-info-bg)}
+.tx-badge--brand{color:var(--c-accent-text);background:var(--c-accent-tint)}
+.tx-count{display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 6px;border-radius:var(--r-round);background:var(--c-bg-sunk);color:var(--c-text-2);font-size:11px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.tx-tag{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 4px 0 10px;border:var(--line);border-radius:var(--r-md);font-size:var(--fs-sm);background:var(--c-surface)}
+.tx-tag button{width:22px;height:22px;display:grid;place-items:center;border:0;background:none;border-radius:var(--r-xs);cursor:pointer;color:var(--c-text-muted)}
+.tx-tag button:hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.tx-tag button:focus-visible{outline:var(--focus-ring)}
+
+/* ── Alert ── */
+.tx-alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);background:var(--c-danger-bg);color:var(--c-danger);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-alert > span:last-child{color:var(--c-text)}
+.tx-alert--info{background:var(--c-info-bg);color:var(--c-info)} .tx-alert--success{background:var(--c-success-bg);color:var(--c-success)} .tx-alert--warning{background:var(--c-warning-bg);color:var(--c-warning)}
+
+/* ── Modal / Drawer ── */
+.tx-modal{border:0;padding:0;background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow-overlay);width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);margin:auto;color:var(--c-text)}
+.tx-modal::backdrop{background:var(--c-overlay-scrim)}
+.tx-modal[open]{animation:tx-pop var(--dur-slow) var(--ease-out)}
+.tx-modal__head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 24px}
+.tx-modal__head h2{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.tx-modal__body{padding:0 24px 20px;color:var(--c-text-2);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-modal__foot{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:var(--line)}
+.tx-drawer{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);background:var(--c-surface);box-shadow:var(--shadow-overlay);display:none;flex-direction:column;color:var(--c-text)}
+.tx-drawer[open]{display:flex;animation:tx-slide var(--dur-slow) var(--ease-out)}
+.tx-drawer::backdrop{background:var(--c-overlay-scrim)}
+.tx-drawer .tx-modal__head{border-bottom:var(--line)}
+.tx-drawer .tx-modal__body{flex:1;overflow:auto;padding-top:20px}
+@keyframes tx-pop{from{opacity:0;transform:translateY(8px)}}
+@keyframes tx-slide{from{transform:translateX(24px);opacity:0}}
+
+/* ── Navigation / Tabs ── */
+.tx-nav{display:flex;align-items:center;gap:32px;height:var(--nav-h);padding:0 24px;border-bottom:var(--line);background:var(--c-surface)}
+.tx-nav__logo img{height:28px;width:auto}
+.tx-nav__links{display:flex;gap:4px;flex:1}
+.tx-nav__links a{position:relative;display:flex;align-items:center;height:var(--nav-h);padding:0 12px;font-size:var(--fs-sm);font-weight:500;color:var(--c-text-2);text-decoration:none;transition:color var(--dur-fast)}
+.tx-nav__links a::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--c-accent);transform:scaleX(0);transition:transform var(--dur-base) var(--ease-out)}
+.tx-nav__links a:hover{color:var(--c-text)}
+.tx-nav__links a[aria-current="page"]{color:var(--c-text);font-weight:600}
+.tx-nav__links a[aria-current="page"]::after{transform:none}
+.tx-nav__links a:focus-visible{outline:var(--focus-ring);outline-offset:-4px}
+.tx-nav__menu{display:none}
+.tx-tabs{display:flex;gap:4px;border-bottom:var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tx-tab{position:relative;height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:var(--fs-sm);font-weight:500;color:var(--c-text-2);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;transition:color var(--dur-fast)}
+.tx-tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--c-accent);transform:scaleX(0);transition:transform var(--dur-base) var(--ease-out)}
+.tx-tab:hover{color:var(--c-text)}
+.tx-tab[aria-selected="true"]{color:var(--c-accent-text);font-weight:600}
+.tx-tab[aria-selected="true"]::after{transform:none}
+.tx-tab[aria-selected="true"] .tx-count{background:var(--c-accent-tint);color:var(--c-accent-text)}
+.tx-tab:focus-visible{outline:var(--focus-ring);outline-offset:-2px;border-radius:var(--r-md)}
+.tx-tab:disabled{color:var(--c-text-disabled);cursor:not-allowed}
+.tx-tabpanel{padding:20px 0 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.tx-seg{display:inline-flex}
+.tx-seg button{height:36px;padding:0 14px;border:1px solid var(--c-border);margin-left:-1px;background:var(--c-surface);font-size:var(--fs-sm);font-weight:500;cursor:pointer;color:var(--c-text-2);transition:background-color var(--dur-fast),color var(--dur-fast);position:relative}
+.tx-seg button:first-child{margin-left:0;border-radius:var(--r-md) 0 0 var(--r-md)}
+.tx-seg button:last-child{border-radius:0 var(--r-md) var(--r-md) 0}
+.tx-seg button:hover{background:var(--c-bg-subtle);color:var(--c-text)}
+.tx-seg button[aria-pressed="true"]{background:var(--c-accent-tint);color:var(--c-accent-text);border-color:var(--c-accent);font-weight:600;z-index:1}
+.tx-seg button:focus-visible{outline:var(--focus-ring);outline-offset:2px;z-index:2}
+
+/* ── Data table / list row ── */
+.tx-table-wrap{border-radius:var(--r-lg);overflow:auto;background:var(--c-surface);box-shadow:var(--shadow-card)}
+.tx-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);line-height:var(--lh-sm);font-variant-numeric:tabular-nums}
+.tx-table th{height:44px;padding:0 16px;text-align:left;font-size:13px;font-weight:600;color:var(--c-text);background:var(--c-bg-sunk);white-space:nowrap}
+.tx-table td{height:var(--row-h);padding:0 16px;border-bottom:var(--line);color:var(--c-text);white-space:nowrap}
+.tx-table tbody tr:last-child td{border-bottom:0}
+.tx-table tbody tr{transition:background-color var(--dur-fast)}
+.tx-table tbody tr:hover{background:var(--c-bg-subtle)}
+.tx-table tbody tr[aria-selected="true"]{background:var(--c-accent-tint)}
+.tx-table .num{text-align:right}
+.tx-skel{display:block;height:12px;border-radius:var(--r-xs);background:linear-gradient(90deg,var(--c-bg-sunk) 0%,var(--c-bg-subtle) 50%,var(--c-bg-sunk) 100%);background-size:200% 100%;animation:tx-shimmer 1.4s linear infinite}
+@keyframes tx-shimmer{to{background-position:-200% 0}}
+.tx-empty{display:grid;justify-items:center;gap:8px;padding:48px 24px;text-align:center}
+.tx-empty .ic{width:32px;height:32px;color:var(--c-text-muted)}
+.tx-empty b{font-size:var(--fs-body);font-weight:700}
+.tx-empty p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted);max-width:320px}
+.tx-list{border-radius:var(--r-lg);background:var(--c-surface);box-shadow:var(--shadow-card)}
+.tx-list__row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border-bottom:var(--line);text-decoration:none;color:inherit;transition:background-color var(--dur-fast)}
+.tx-list__row:last-child{border-bottom:0}
+.tx-list__row:first-child{border-radius:var(--r-lg) var(--r-lg) 0 0}.tx-list__row:last-child{border-radius:0 0 var(--r-lg) var(--r-lg)}
+.tx-list__row:hover{background:var(--c-bg-subtle)}
+.tx-list__row:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
+.tx-list__row .ic{color:var(--c-text-muted)}
+.tx-list__row b{display:block;font-size:var(--fs-sm);font-weight:600}
+.tx-list__row small{display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+
+/* ── Figure (screenshot frame) ── */
+.tx-figure{margin:0}
+.tx-figure__frame{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card);background:var(--c-surface);aspect-ratio:var(--ratio-wide)}
+.tx-figure__frame img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.tx-figure figcaption{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);margin-top:10px}
+
+/* ── Footer (inverse) ── */
+.tx-foot{border-radius:var(--r-lg);padding:32px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+.tx-foot img{height:28px;width:auto}
+.tx-foot p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2);margin-top:12px;max-width:320px}
+.tx-foot h4{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:600;color:var(--c-inverse-muted);letter-spacing:var(--ls-label);text-transform:uppercase}
+.tx-foot ul{list-style:none;display:grid;gap:6px;margin-top:10px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-foot ul a{color:var(--c-inverse-text-2);text-decoration:none}
+.tx-foot ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.tx-foot ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tx-foot .legal{grid-column:1/-1;border-top:1px solid var(--c-inverse-border);padding-top:16px;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-inverse-muted)}
+
+/* ═══════════════ Responsive ═══════════════ */
+@media (max-width:1023px){
+  .lib{grid-template-columns:1fr}
+  .lib-side{position:static;height:auto;border-right:0;border-bottom:var(--line);padding:24px var(--gutter)}
+  .lib-side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+  .lib-main{padding:40px var(--gutter) 96px}
+  .story-body{margin-left:0}
+  .lib-intro h1{font-size:32px;line-height:44px}
+  .elev-demo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tx-foot{grid-template-columns:1fr 1fr}.tx-foot > div:first-child{grid-column:1/-1}
+}
+@media (max-width:639px){
+  .lib-side nav{grid-template-columns:1fr}
+  .lib-intro h1{font-size:26px;line-height:36px}
+  .principles{grid-template-columns:1fr}
+  .story-h{grid-template-columns:1fr;gap:10px}
+  .story-n{width:48px}
+  .demo{padding:16px}
+  .type-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .spec-display{font-size:32px!important;line-height:44px!important}
+  .spec-h1{font-size:26px!important;line-height:36px!important}
+  .spec-h2,.tx-sechead h2{font-size:24px!important;line-height:34px!important}
+  .elev-demo,.logo-grid{grid-template-columns:1fr}
+  .ratio-grid{grid-template-columns:1fr 1fr}
+  .tx-grid{--cols:1!important}
+  .tx-tiles{--cols:2!important}
+  .tx-nav{gap:12px;padding:0 16px}
+  .tx-nav__links{display:none}
+  .tx-nav__menu{display:inline-flex;margin-left:auto}
+  .tx-nav .tx-btn--primary{display:none}
+  .tx-modal__foot{flex-direction:column-reverse}
+  .tx-modal__foot .tx-btn{width:100%}
+  .tx-foot{grid-template-columns:1fr;padding:24px}
+  .motion-demo.go .motion-box{transform:translateX(160px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tx-btn.is-loading::after,.tx-skel{animation:none}
+  .tx-modal[open],.tx-drawer[open]{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="lib">
+  <aside class="lib-side" aria-label="สารบัญ Design System">
+    <p class="lib-brand"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt="eTaxGo"><small>Design System v2 · ตามแอป eTaxGo</small></p>
+    <nav>
+      <div class="lib-group">
+        <p class="lib-group-t">Foundation</p>
+        <p class="lib-sub">F1 Brand</p>
+        <a href="#f1-1"><b>1.1</b>Logo</a>
+        <a href="#f1-2"><b>1.2</b>Color</a>
+        <a href="#f1-3"><b>1.3</b>Typography</a>
+        <a href="#f1-4"><b>1.4</b>Links</a>
+        <a href="#f1-5"><b>1.5</b>Iconography</a>
+        <a href="#f1-6"><b>1.6</b>Illustration &amp; imagery</a>
+        <p class="lib-sub">F2 Layout</p>
+        <a href="#f2-1"><b>2.1</b>Breakpoints</a>
+        <a href="#f2-2"><b>2.2</b>Spacing</a>
+        <a href="#f2-3"><b>2.3</b>Grid &amp; cards per row</a>
+        <a href="#f2-4"><b>2.4</b>Container, sections &amp; nav</a>
+        <a href="#f2-5"><b>2.5</b>Media ratios &amp; screenshots</a>
+        <p class="lib-sub">F3 Style</p>
+        <a href="#f3-1"><b>3.1</b>Radius</a>
+        <a href="#f3-2"><b>3.2</b>Borders &amp; elevation</a>
+        <a href="#f3-3"><b>3.3</b>Motion</a>
+        <a href="#f3-4"><b>3.4</b>Layers</a>
+        <p class="lib-sub">F4 Quality</p>
+        <a href="#f4-1"><b>4.1</b>States &amp; focus</a>
+        <a href="#f4-2"><b>4.2</b>Accessibility</a>
+        <a href="#f4-3"><b>4.3</b>Thai line breaks</a>
+        <a href="#f4-4"><b>4.4</b>Numbers, dates &amp; money</a>
+        <a href="#f4-5"><b>4.5</b>Glossary</a>
+        <a href="#f4-6"><b>4.6</b>Images &amp; assets</a>
+      </div>
+      <div class="lib-group">
+        <p class="lib-group-t">Components</p>
+        <a href="#c1"><b>C1</b>Button &amp; link</a>
+        <a href="#c2"><b>C2</b>Input &amp; form controls</a>
+        <a href="#c3"><b>C3</b>Card, tiles &amp; section head</a>
+        <a href="#c4"><b>C4</b>Badge, tag &amp; alert</a>
+        <a href="#c5"><b>C5</b>Modal &amp; drawer</a>
+        <a href="#c6"><b>C6</b>Navbar, tabs &amp; segmented</a>
+        <a href="#c7"><b>C7</b>Data table &amp; list row</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="lib-main">
+    <header class="lib-intro">
+      <p class="eyebrow-en">Design System v2 · 2026-11-26</p>
+      <h1>eTaxGo Design System</h1>
+      <p>ระบบออกแบบของเว็บไซต์ eTaxGo ที่ยึดหน้าตาตามแอป eTaxGo (<code>app.uat.etaxgo.com</code>) เพื่อให้ลูกค้าเห็นแบรนด์เดียวกันตั้งแต่หน้าเว็บจนถึงในแอป ได้แก่ พื้นเทาอ่อน การ์ดขาวมุมโค้ง 10px เงาบาง และสีแดงแบรนด์ ค่าทุกตัวอยู่ใน <code>tokens.css</code> ส่วนกฎทั้งหมดอยู่ใน <code>DESIGN.md</code></p>
+      <div class="principles">
+        <div><b>หน้าตาเดียวกับแอป</b><span>สี มุมโค้ง เงา และ focus ใช้ค่าเดียวกับแอป ยกเว้นสีที่ไม่ผ่าน AA</span></div>
+        <div><b>แดงคือจุดเด่น</b><span>CTA หลัก 1 ปุ่มต่อ section และคำเน้นในหัวข้อ ไม่ใช้เป็นพื้นของ section</span></div>
+        <div><b>ตัวเลขต้องตรงหลัก</b><span>เงิน วันที่ และเลขเอกสาร ใช้รูปแบบเดียวกับแอป และใช้ tabular-nums</span></div>
+      </div>
+    </header>
+
+    <!-- ═════════════ F1 BRAND ═════════════ -->
+    <div class="part" id="foundation">
+      <p class="part-t">Foundation · F1 Brand</p>
+
+      <section class="story" id="f1-1" aria-labelledby="f1-1t">
+        <div class="story-h"><span class="story-n">1.1</span><div><h2 id="f1-1t">Logo</h2><p>สัญลักษณ์เอกสาร 3 แผ่นซ้อนกัน + wordmark ไฟล์ทั้งหมดอยู่ที่ <code>asset/etaxgo/brand/logo/</code></p></div></div>
+        <div class="story-body">
+          <div class="logo-grid">
+            <div class="logo-cell"><div class="stage"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt="eTaxGo แนวนอน สี"></div><p><b>Horizontal · สี</b>ค่าเริ่มต้น บนพื้นขาวหรือ #F8FAFC</p></div>
+            <div class="logo-cell"><div class="stage on-ink"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1048" height="240" alt="eTaxGo แนวนอน ขาว"></div><p><b>Horizontal · ขาว</b>บนพื้นหมึก (footer, แถบ CTA)</p></div>
+            <div class="logo-cell"><div class="stage on-red"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1048" height="240" alt="eTaxGo แนวนอน ขาว บนแดง"></div><p><b>Horizontal · ขาว บนแดง</b>ป้ายหรือแบนเนอร์ที่เป็นพื้นแดงทั้งผืน</p></div>
+            <div class="logo-cell"><div class="stage on-ink tall"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-stacked-white.webp" width="504" height="428" alt="eTaxGo แนวตั้ง ขาว"></div><p><b>Stacked · ขาว</b>พื้นที่สี่เหลี่ยมจัตุรัส (ยังไม่มีแบบสี)</p></div>
+            <div class="logo-cell"><div class="stage tall"><img src="../../asset/etaxgo/brand/logo/etaxgo-mark.webp" width="338" height="380" alt="สัญลักษณ์ eTaxGo"></div><p><b>Mark</b>พื้นที่เล็กมาก หรือเมื่อมีชื่อ eTaxGo อยู่ใกล้แล้ว</p></div>
+            <div class="logo-cell"><div class="stage on-soft tall"><div class="row" style="gap:16px"><img src="../../asset/etaxgo/brand/logo/etaxgo-app-icon.webp" width="600" height="600" alt="App icon สี่เหลี่ยม" style="height:64px;border-radius:14px"><img src="../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="App icon วงกลม" style="height:64px"><img src="../../asset/etaxgo/brand/logo/favicon-32.png" width="32" height="32" alt="favicon 32px"></div></div><p><b>App icon · favicon</b>avatar โซเชียล, favicon, apple-touch-icon</p></div>
+          </div>
+          <div class="demo" style="margin-top:12px"><p class="demo-label">พื้นที่ว่างรอบโลโก้ = ½ ของความสูงโลโก้</p><span class="clear-demo"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt=""></span></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ความสูงใน navbar: 28px (ทุก breakpoint) · ความกว้างเล็กสุด: horizontal 96px, mark 20px</li>
+            <li>พื้นที่ว่างรอบโลโก้อย่างน้อย ½ ของความสูงโลโก้ ห้ามมีข้อความหรือขอบอื่นเข้ามาในพื้นที่นี้</li>
+            <li>บนพื้นขาว/เทาอ่อนใช้แบบสี · บนพื้นหมึกหรือแดงใช้แบบขาว · บนภาพถ่ายให้วางบนแผ่นพื้นขาวเท่านั้น</li>
+            <li>ห้ามเปลี่ยนสี ยืด หมุน ใส่เงา ใส่ขอบ หรือพิมพ์ wordmark ใหม่ด้วยฟอนต์ Gofive · gradient ในสัญลักษณ์เป็นของโลโก้ ห้ามนำไปใช้ที่อื่น</li>
+            <li class="warn">ไฟล์ที่ได้มาเป็น PNG (แปลงเป็น WebP แล้ว) ยังต้องการ SVG เพื่อให้คมทุกขนาด</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f1-2" aria-labelledby="f1-2t">
+        <div class="story-h"><span class="story-n">1.2</span><div><h2 id="f1-2t">Color</h2><p>ค่าจากแอป (<code>:root</code> ของ app.uat.etaxgo.com) · component ใช้ได้เฉพาะ semantic token <code>--c-*</code> · ตัวเลขคือ contrast เทียบพื้นขาว</p></div></div>
+        <div class="story-body">
+          <p class="demo-label">Brand red</p>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:var(--red-500)"></i><div><b>Brand</b><code>--red-500 #EB1C26</code><em>ขาวบนแดง 4.44 · ใช้กับปุ่มตามแอป (อนุมัติแล้ว)</em></div></div>
+            <div class="sw"><i style="background:var(--red-700)"></i><div><b>Hover · red text</b><code>--red-700 #C4161F</code><em>6.03 · ผ่าน AA</em></div></div>
+            <div class="sw"><i style="background:var(--red-800)"></i><div><b>Pressed</b><code>--red-800 #9B0F17</code><em>8.49 · ผ่าน AA</em></div></div>
+            <div class="sw"><i style="background:var(--red-50)"></i><div><b>Tint</b><code>--red-50 #FDE8E9</code><em>พื้น · แดงเข้มบนพื้นนี้ 5.14</em></div></div>
+          </div>
+          <p class="demo-label" style="margin-top:24px">Neutral (slate)</p>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:var(--slate-900)"></i><div><b>Text</b><code>--c-text #0F172A</code><em>17.85</em></div></div>
+            <div class="sw"><i style="background:var(--slate-600)"></i><div><b>Text 2</b><code>--c-text-2 #475569</code><em>7.58</em></div></div>
+            <div class="sw"><i style="background:var(--gray-500)"></i><div><b>Muted</b><code>--c-text-muted #6B7280</code><em>4.83 · 4.62 บน #F8FAFC</em></div></div>
+            <div class="sw"><i style="background:var(--gray-400)"></i><div><b>Disabled</b><code>#9CA3AF</code><em>disabled เท่านั้น</em></div></div>
+            <div class="sw"><i style="background:var(--slate-300)"></i><div><b>Border strong</b><code>#CBD5E1</code><em>hover ของ input/ปุ่ม</em></div></div>
+            <div class="sw"><i style="background:var(--gray-200)"></i><div><b>Border</b><code>--c-border #E5E7EB</code><em>การ์ด ตาราง input</em></div></div>
+            <div class="sw"><i style="background:var(--slate-100)"></i><div><b>Sunk</b><code>--c-bg-sunk #F1F5F9</code><em>หัวตาราง chip</em></div></div>
+            <div class="sw"><i style="background:var(--slate-50)"></i><div><b>Subtle</b><code>--c-bg-subtle #F8FAFC</code><em>พื้น section สลับ</em></div></div>
+          </div>
+          <p class="demo-label" style="margin-top:24px">States (ข้อความบนพื้นของตัวเอง)</p>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:var(--c-success-bg);box-shadow:inset 6px 0 0 var(--c-success)"></i><div><b>Success</b><code>#047857 / #CCF3E9</code><em>4.59 · แอปใช้ #00C291 (1.92) จึงเข้มขึ้น</em></div></div>
+            <div class="sw"><i style="background:var(--c-warning-bg);box-shadow:inset 6px 0 0 var(--c-warning)"></i><div><b>Warning</b><code>#92400E / #FEF3C7</code><em>6.37</em></div></div>
+            <div class="sw"><i style="background:var(--c-danger-bg);box-shadow:inset 6px 0 0 var(--c-danger)"></i><div><b>Danger</b><code>#B91C1C / #FEE2E2</code><em>5.30 · แยกจากแดงแบรนด์</em></div></div>
+            <div class="sw"><i style="background:var(--c-info-bg);box-shadow:inset 6px 0 0 var(--c-info)"></i><div><b>Info</b><code>#1D4ED8 / #DBEAFE</code><em>5.49</em></div></div>
+          </div>
+          <p class="demo-label" style="margin-top:24px">Inverse (พื้นหมึก)</p>
+          <div class="demo tx-inverse" style="border:0">
+            <div class="row" style="justify-content:space-between;gap:16px">
+              <div><b style="font-size:20px;line-height:30px">พร้อมเลิกใช้กระดาษแล้วหรือยัง</b><p style="color:var(--c-inverse-text-2);font-size:14px;line-height:21px;margin-top:4px">ข้อความรอง #CBD5E1 = 12.02 · ตัวเล็ก #94A3B8 = 6.96 · <a class="tx-link" href="#f1-2">ลิงก์สีขาว</a></p></div>
+              <div class="row"><button class="tx-btn tx-btn--primary tx-btn--lg" type="button">ทดลองใช้ฟรี</button><button class="tx-btn tx-btn--secondary tx-btn--lg" type="button">คุยกับฝ่ายขาย</button></div>
+            </div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>แดงแบรนด์ใช้กับ CTA หลัก 1 ปุ่มต่อ section, คำเน้นในหัวข้อ, ยอดรวม และไอคอนในกล่อง tint · ไม่ใช้เป็นพื้นของ section บนเว็บ</li>
+            <li>ตัวอักษรสีแดงที่เล็กกว่า 24px ใช้ <code>--c-accent-text</code> #C4161F เสมอ (แอปใช้ #EB1C26 ที่ 14px ซึ่งได้ 4.44)</li>
+            <li>พื้น section สลับระหว่าง <code>--c-bg</code> ขาว และ <code>--c-bg-subtle</code> #F8FAFC · การ์ดขาววางบนพื้น subtle</li>
+            <li>พื้นหมึก (<code>.tx-inverse</code>) ใช้ได้กับ footer และแถบ CTA ปิดท้าย 1 แถบต่อหน้าเท่านั้น</li>
+            <li>Danger ใช้ #B91C1C คู่กับไอคอนเสมอ (แอปใช้ #EF4444 ซึ่งได้ 3.76 จึงใช้กับไอคอนได้อย่างเดียว)</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f1-3" aria-labelledby="f1-3t">
+        <div class="story-h"><span class="story-n">1.3</span><div><h2 id="f1-3t">Typography</h2><p>Gofive ทุกที่ (stack เดียวกับแอป: Gofive, Noto Sans Thai) · ขนาดคงที่ตาม breakpoint ห้ามใช้ <code>clamp()</code></p></div></div>
+        <div class="story-body">
+          <div class="demo">
+            <div class="type-row"><span>display 48/64 · 700</span><div class="spec-display" style="font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--ls-tight)">สร้างเอกสารภาษี<span style="color:var(--c-accent)">อิเล็กทรอนิกส์</span></div></div>
+            <div class="type-row"><span>h1 40/56 · 700</span><div class="spec-h1" style="font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight)">ส่งกรมสรรพากรอัตโนมัติ</div></div>
+            <div class="type-row"><span>h2 32/44 · 700</span><div class="spec-h2" style="font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight)">เลือกแพ็กเกจที่เหมาะกับธุรกิจ</div></div>
+            <div class="type-row"><span>h3 24/32 · 700</span><div style="font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700">e-Tax Invoice &amp; e-Receipt</div></div>
+            <div class="type-row"><span>h4 20/30 · 700 (แอป)</span><div style="font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700">Welcome to eTaxGo</div></div>
+            <div class="type-row"><span>body-lg 18/28</span><div style="font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)">ออกเอกสารได้ทุกที่ ทุกเวลา</div></div>
+            <div class="type-row"><span>body 16/24</span><div>ออกเอกสารและส่งข้อมูลได้ในไม่กี่คลิก ไม่ต้องพิมพ์ ไม่ต้องเก็บกระดาษ</div></div>
+            <div class="type-row"><span>sm 14/21 (UI แอป)</span><div style="font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)">ปุ่ม ช่องกรอก ตาราง และคำอธิบายในการ์ด</div></div>
+            <div class="type-row"><span>xs 12/18</span><div style="font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)">ข้อความช่วยเหลือ คำอธิบายภาพ</div></div>
+            <div class="type-row"><span>eyebrow TH 14/21 · 600</span><div><span class="tx-eyebrow">ใบกำกับภาษีอิเล็กทรอนิกส์</span></div></div>
+            <div class="type-row"><span>eyebrow EN 12/18 · 600 · .08em</span><div><span class="tx-eyebrow tx-eyebrow--en">e-Tax Invoice &amp; e-Receipt</span></div></div>
+            <div class="type-row"><span>stat 28/36 · 700 · tnum</span><div class="tx-stat"><b>฿16,258,713.50</b></div></div>
+          </div>
+          <div class="tbl-wrap" style="margin-top:12px"><table class="tbl-spec">
+            <tr><th>Style</th><th>Desktop ≥1024</th><th>Tablet 640–1023</th><th>Mobile &lt;640</th></tr>
+            <tr><td>display (hero H1)</td><td>48/64</td><td>40/56</td><td>32/44</td></tr>
+            <tr><td>h1 (หัวข้อ section)</td><td>40/56</td><td>32/44</td><td>26/36</td></tr>
+            <tr><td>h2</td><td>32/44</td><td>26/36</td><td>24/34</td></tr>
+            <tr><td>h3 · h4 · body · sm · xs</td><td colspan="3">ขนาดเดียวทุก breakpoint</td></tr>
+          </table></div>
+          <div class="demo" style="margin-top:12px"><p class="demo-label">ความยาวบรรทัด <code>--measure</code> 680px · ย่อหน้า · รายการ</p>
+            <div class="prose measure-demo">
+              <p>eTaxGo ช่วยให้ธุรกิจออกใบกำกับภาษีและใบรับอิเล็กทรอนิกส์ ลงลายมือชื่อดิจิทัล และนำส่งข้อมูลให้กรมสรรพากรได้จากที่เดียว</p>
+              <p>ย่อหน้าถัดไปเว้น 16px ไม่ย่อหน้าแรก ไม่จัดชิดขอบทั้งสองข้าง</p>
+              <ul><li>รายการแบบจุด: จุดสีแดง 6px</li><li>ข้อละ 1–2 บรรทัด</li></ul>
+              <ol><li>รายการแบบลำดับ: เลขในวงกลม tint</li><li>ใช้กับขั้นตอนที่ต้องทำตามลำดับ</li></ol>
+              <ul class="tx-checks"><li>รายการฟีเจอร์ใช้เครื่องหมายถูกสีเขียว</li><li>ใช้ในการ์ดราคาและตารางเปรียบเทียบ</li></ul>
+            </div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>น้ำหนักสูงสุด 700 · หัวข้อ 700 · ปุ่มและ label 500–600 · เนื้อความ 400</li>
+            <li><b>ตัวเลขทุกแห่งใส่ <code>font-variant-numeric: tabular-nums</code></b> เพราะตัวเลขของ Gofive กว้างไม่เท่ากันโดยปกติ (32px bold: "1111" กว้าง 52px, "0000" กว้าง 83px; เมื่อใส่ tnum เท่ากันที่ 82px)</li>
+            <li>ข้อความยาวกว้างไม่เกิน <code>--measure</code> 680px · คำอธิบายใต้หัวข้อ section ไม่เกิน <code>--measure-narrow</code> 560px</li>
+            <li>Eyebrow ภาษาไทยไม่ใช้ตัวพิมพ์ใหญ่หรือ letter-spacing · ภาษาอังกฤษใช้ตัวพิมพ์ใหญ่ + .08em (เหมือนหน้า sign-in ของแอป)</li>
+            <li>หน้า EN ใช้ขนาดเดียวกับ TH · ข้อความ EN มักยาวกว่า 20–30% ปุ่มต้องไม่เกิน 24 ตัวอักษร และต้องเช็ก EN ที่ 320px ด้วย</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f1-4" aria-labelledby="f1-4t">
+        <div class="story-h"><span class="story-n">1.4</span><div><h2 id="f1-4t">Links</h2><p>ลิงก์ในเนื้อความขีดเส้นใต้เสมอ ส่วนลิงก์แบบ "ดูเพิ่ม" เป็นตัวหนาสีแดงพร้อมลูกศร (แบบเดียวกับ "Forgot password?" ในแอป)</p></div></div>
+        <div class="story-body">
+          <div class="demo"><div class="prose">
+            <p>อ่าน<a class="tx-link" href="#f1-4">เงื่อนไขการใช้บริการ</a>ก่อนสมัคร หรือดู<a class="tx-link" href="https://www.rd.go.th/" target="_blank" rel="noopener">ประกาศกรมสรรพากร<span class="ic" style="--i:url(../../asset/icon/lucide/external-link.svg)" aria-hidden="true"></span><span class="sr-only"> (เปิดในแท็บใหม่)</span></a></p>
+          </div>
+          <div class="row" style="margin-top:16px"><a class="tx-more" href="#f1-4">ดูฟีเจอร์ทั้งหมด <span class="ic" style="--i:url(../../asset/icon/lucide/arrow-right.svg)" aria-hidden="true"></span></a></div></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ลิงก์ในเนื้อความ (<code>.tx-link</code>): #C4161F ขีดเส้นใต้ 1px offset 3px · hover เป็น #9B0F17 เส้น 2px · ไม่แยกสี visited</li>
+            <li>ลิงก์ "ดูเพิ่ม" (<code>.tx-more</code>): 14/600 สีแดง + ลูกศรที่ขยับ 3px ตอน hover · ใช้ท้ายการ์ดหรือท้าย section</li>
+            <li>ลิงก์ออกนอกเว็บ: ไอคอน external-link 14px + <code>target="_blank" rel="noopener"</code> + ข้อความ "(เปิดในแท็บใหม่)" สำหรับ screen reader</li>
+            <li>บนพื้นหมึก ลิงก์เป็นสีขาวขีดเส้นใต้ · ข้อความลิงก์ต้องบอกปลายทาง ห้ามใช้ "คลิกที่นี่"</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f1-5" aria-labelledby="f1-5t">
+        <div class="story-h"><span class="story-n">1.5</span><div><h2 id="f1-5t">Iconography</h2><p>ชุด Lucide (เดียวกับ empeo และแอป) เส้น 2px ที่ <code>asset/icon/lucide/</code> ระบายสีผ่าน CSS mask</p></div></div>
+        <div class="story-body">
+          <div class="icons">
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/file-text.svg)"></span>file-text<br>เอกสาร</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/receipt.svg)"></span>receipt<br>ใบเสร็จ</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/file-check.svg)"></span>file-check<br>ออกเอกสารแล้ว</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/send.svg)"></span>send<br>นำส่ง</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/landmark.svg)"></span>landmark<br>กรมสรรพากร</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/shield-check.svg)"></span>shield-check<br>มาตรฐาน</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/users.svg)"></span>users<br>ผู้ซื้อ / ลูกค้า</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/package.svg)"></span>package<br>สินค้า</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/chart-bar.svg)"></span>chart-bar<br>สรุปรายเดือน</div>
+            <div><span class="ic" style="--i:url(../../asset/icon/lucide/download.svg)"></span>download<br>ดาวน์โหลด</div>
+          </div>
+          <div class="demo" style="margin-top:12px"><p class="demo-label">ไอคอนในกล่อง tint (แบบหน้า sign-in ของแอป)</p><div class="row" style="gap:16px">
+            <span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/file-text.svg)" aria-hidden="true"></span></span>
+            <span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/fingerprint.svg)" aria-hidden="true"></span></span>
+            <span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/send.svg)" aria-hidden="true"></span></span>
+          </div></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ขนาด 16 (badge, ลิงก์) · 18–20 (ปุ่ม, เมนู) · 22 ในกล่อง tint 44px ของการ์ดฟีเจอร์ ห้ามใช้ขนาดอื่น</li>
+            <li>ใช้ไอคอนตามความหมายในตารางด้านบนให้ตรงกับเมนูในแอป เช่น ผู้ซื้อ/ลูกค้า = users · สินค้า = package</li>
+            <li>ไอคอนในกล่อง tint ใช้สีแดงแบรนด์ · ไอคอนอื่นใช้สีตามข้อความ</li>
+            <li>ปุ่มที่มีแต่ไอคอนต้องมี <code>aria-label</code> · ไอคอนประกอบข้อความใส่ <code>aria-hidden="true"</code></li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f1-6" aria-labelledby="f1-6t">
+        <div class="story-h"><span class="story-n">1.6</span><div><h2 id="f1-6t">Illustration &amp; imagery</h2><p>ภาพหลักของเว็บคือภาพหน้าจอจริงของแอป (F2.5) · ภาพประกอบชุด 404 ใช้กับหน้า error และ empty state</p></div></div>
+        <div class="story-body">
+          <div class="demo row" style="gap:32px"><img src="../../asset/etaxgo-404-page/404-desert.svg" width="240" height="131" alt="" style="height:auto"><img src="../../asset/etaxgo-404-page/404-roadblock.svg" width="200" height="120" alt="" style="height:auto;width:200px"></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ห้ามวาด UI ของแอปขึ้นมาเอง ใช้ภาพหน้าจอจริงที่ใส่ข้อมูลตัวอย่างที่สะอาดแล้วเท่านั้น</li>
+            <li>ภาพประกอบใช้กับ error, empty state และ hero ของหน้า highlight ที่ไม่มีภาพหน้าจอเหมาะสม</li>
+            <li>แอปมีตัวการ์ตูน (mascot) ในหน้าต่างแบบสอบถาม ยังไม่มีไฟล์และกฎการใช้ จึงยังไม่นำมาใช้บนเว็บ</li>
+          </ul></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═════════════ F2 LAYOUT ═════════════ -->
+    <div class="part">
+      <p class="part-t">Foundation · F2 Layout</p>
+      <section class="story" id="f2-1" aria-labelledby="f2-1t">
+        <div class="story-h"><span class="story-n">2.1</span><div><h2 id="f2-1t">Breakpoints</h2><p>4 ช่วง ใช้ค่าเดียวกันทุกหน้า (media query อ่านตัวแปร CSS ไม่ได้ ค่าจึงอยู่ในตารางนี้)</p></div></div>
+        <div class="story-body">
+          <div class="bp-bar"><div>mobile &lt; 640</div><div>tablet 640–1023</div><div>desktop ≥ 1024</div><div>wide ≥ 1280</div></div>
+          <div class="tbl-wrap" style="margin-top:12px"><table class="tbl-spec">
+            <tr><th>ช่วง</th><th>Media query</th><th>เปลี่ยนอะไร</th></tr>
+            <tr><td><b>mobile</b></td><td><code>max-width:639px</code></td><td>gutter 16 · 1 คอลัมน์ · navbar เป็นปุ่มเมนู · ปุ่มเต็มความกว้างแบบซ้อน</td></tr>
+            <tr><td><b>tablet</b></td><td><code>640–1023px</code></td><td>gutter 40 · 2 คอลัมน์ · section padding 120 · nav 64</td></tr>
+            <tr><td><b>desktop</b></td><td><code>min-width:1024px</code></td><td>3 คอลัมน์ · nav 72 · section padding 180</td></tr>
+            <tr><td><b>wide</b></td><td><code>min-width:1280px</code></td><td>container หยุดที่ 1280 · การ์ด 4 ใบต่อแถวได้</td></tr>
+          </table></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>เช็กทุกหน้าที่ 320 · 390 · 640 · 768 · 1024 · 1440 (CLAUDE.md ข้อ 9)</li>
+            <li>ห้ามใช้ breakpoint อื่น ถ้าเนื้อหาไม่พอดีให้แก้ layout ในช่วงเดิม</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f2-2" aria-labelledby="f2-2t">
+        <div class="story-h"><span class="story-n">2.2</span><div><h2 id="f2-2t">Spacing</h2><p>ฐาน 4px ยืมสเกลจาก empeo ใช้เฉพาะค่าในตารางนี้</p></div></div>
+        <div class="story-body"><div class="demo">
+          <div class="sp-row"><code>--sp-1</code><span>4</span><i style="width:4px"></i></div>
+          <div class="sp-row"><code>--sp-2</code><span>8</span><i style="width:8px"></i></div>
+          <div class="sp-row"><code>--sp-3</code><span>12</span><i style="width:12px"></i></div>
+          <div class="sp-row"><code>--sp-4</code><span>16</span><i style="width:16px"></i></div>
+          <div class="sp-row"><code>--sp-5</code><span>20</span><i style="width:20px"></i></div>
+          <div class="sp-row"><code>--sp-6</code><span>24</span><i style="width:24px"></i></div>
+          <div class="sp-row"><code>--sp-8</code><span>32</span><i style="width:32px"></i></div>
+          <div class="sp-row"><code>--sp-10</code><span>40</span><i style="width:40px"></i></div>
+          <div class="sp-row"><code>--sp-12</code><span>48</span><i style="width:48px"></i></div>
+          <div class="sp-row"><code>--sp-16</code><span>64</span><i style="width:64px"></i></div>
+          <div class="sp-row"><code>--sp-20</code><span>80</span><i style="width:80px"></i></div>
+          <div class="sp-row"><code>--sp-30</code><span>120</span><i style="width:120px"></i></div>
+          <div class="sp-row"><code>--sp-45</code><span>180</span><i style="width:180px;max-width:100%"></i></div>
+        </div>
+        <div class="rules"><h3>Rhythm</h3><ul>
+          <li>ภายใน component: 4–8 (ไอคอน↔ข้อความ) · 6 (label↔ช่องกรอก) · 16–20 (ระหว่าง field) · 24/20 (padding การ์ด desktop/mobile)</li>
+          <li>หัวข้อ section: eyebrow→h 8 · h→คำอธิบาย 12 · คำอธิบาย→ปุ่ม 24 · หัวข้อ→เนื้อหา 48</li>
+        </ul></div></div>
+      </section>
+
+      <section class="story" id="f2-3" aria-labelledby="f2-3t">
+        <div class="story-h"><span class="story-n">2.3</span><div><h2 id="f2-3t">Grid &amp; cards per row</h2><p>ตารางจำนวนการ์ดต่อแถวของ empeo · การ์ดลอยแยกกันด้วย <code>--grid-gap</code> 24 / 20 / 16</p></div></div>
+        <div class="story-body">
+          <div class="tbl-wrap"><table class="tbl-spec">
+            <tr><th>การ์ด</th><th>Desktop ≥1024</th><th>Tablet</th><th>Mobile</th></tr>
+            <tr><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+            <tr><td>3</td><td>3</td><td>3 (1 ถ้าข้อความเกิน 3 บรรทัด)</td><td>1</td></tr>
+            <tr><td>4</td><td>4 ที่ ≥1280 · 2×2 ที่ 1024–1279</td><td>2×2</td><td>1</td></tr>
+            <tr><td>6</td><td>3×2</td><td>2×3</td><td>1</td></tr>
+            <tr><td>stat tiles</td><td colspan="2">4 ช่องต่อแถว (แบบการ์ด "จำนวนเอกสาร" ในแอป)</td><td>2×2</td></tr>
+          </table></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li><code>.tx-grid</code> + <code>--cols</code> ต่อ breakpoint · แถวสุดท้ายที่ไม่เต็มให้จัดกึ่งกลาง</li>
+            <li>การ์ดที่มีข้อความ สูงสุด 4 ใบต่อแถว · ความสูงการ์ดในแถวเดียวกันเท่ากัน</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f2-4" aria-labelledby="f2-4t">
+        <div class="story-h"><span class="story-n">2.4</span><div><h2 id="f2-4t">Container, sections &amp; nav</h2><p>container 1280 / เนื้อหา 1200 · section padding 180 · 120 · 80 · navbar แบบ sticky</p></div></div>
+        <div class="story-body">
+          <div class="tbl-wrap"><table class="tbl-spec">
+            <tr><th>Token</th><th>Desktop</th><th>Tablet 640–1023</th><th>Mobile &lt;640</th></tr>
+            <tr><td><code>--container</code></td><td colspan="3">max-width 1280 · margin auto · padding 0 var(--gutter)</td></tr>
+            <tr><td><code>--gutter</code></td><td>40</td><td>40</td><td>16</td></tr>
+            <tr><td><code>--sec-pad</code></td><td>180</td><td>120</td><td>80</td></tr>
+            <tr><td><code>--nav-h</code></td><td>72</td><td>64</td><td>64</td></tr>
+            <tr><td><code>--scroll-offset</code></td><td>96</td><td>88</td><td>88</td></tr>
+          </table></div>
+          <p class="demo-label" style="margin-top:20px">Footer (พื้นหมึก)</p>
+          <div class="tx-foot tx-inverse">
+            <div><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1048" height="240" alt="eTaxGo"><p>ระบบออกใบกำกับภาษีและใบรับอิเล็กทรอนิกส์ โดย บริษัท โกไฟว์ จำกัด</p></div>
+            <div><h4>ผลิตภัณฑ์</h4><ul><li><a href="#f2-4">e-Tax Invoice</a></li><li><a href="#f2-4">e-Receipt</a></li><li><a href="#f2-4">ราคา</a></li></ul></div>
+            <div><h4>ช่วยเหลือ</h4><ul><li><a href="#f2-4">ศูนย์ช่วยเหลือ</a></li><li><a href="#f2-4">ติดต่อเรา</a></li><li><a href="#f2-4">นโยบายความเป็นส่วนตัว</a></li></ul></div>
+            <p class="legal">© 2569 Gofive Co., Ltd. สงวนลิขสิทธิ์</p>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>พื้น section สลับ ขาว ↔ #F8FAFC ไม่ต้องมีเส้นคั่น · ห้ามใช้ gradient · section ที่มีการ์ดใช้พื้น #F8FAFC</li>
+            <li>Navbar sticky สูง <code>--nav-h</code> พื้นขาว เส้นล่าง #E5E7EB · ทุก <code>[id]</code> ที่เป็นปลายทาง anchor ใส่ <code>scroll-margin-top: var(--scroll-offset)</code></li>
+            <li>พื้นหมึกได้แค่ footer + แถบ CTA ปิดท้าย 1 แถบ · โลโก้ใน footer ใช้แบบขาว</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f2-5" aria-labelledby="f2-5t">
+        <div class="story-h"><span class="story-n">2.5</span><div><h2 id="f2-5t">Media ratios &amp; screenshots</h2><p>สัดส่วนภาพ 4 แบบ · ภาพหน้าจอแอปอยู่ในกรอบการ์ด (มุม 10 + เงาการ์ด) ไม่ใส่กรอบ browser ปลอม</p></div></div>
+        <div class="story-body">
+          <div class="ratio-grid">
+            <div style="aspect-ratio:16/9">16:9 wide</div><div style="aspect-ratio:4/3">4:3 std</div><div style="aspect-ratio:1/1">1:1</div><div style="aspect-ratio:1200/630">1200×630 og</div>
+          </div>
+          <div class="demo demo--canvas" style="margin-top:12px"><p class="demo-label">กรอบภาพหน้าจอ (.tx-figure)</p>
+            <figure class="tx-figure" style="max-width:520px"><div class="tx-figure__frame" style="display:grid;place-items:center;color:var(--c-text-muted);font-size:14px">ภาพหน้าจอจริง 16:9 · export 3× เป็น WebP</div><figcaption>หน้ารวมเอกสารในแอป eTaxGo (ข้อมูลตัวอย่าง)</figcaption></figure>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>16:9 ภาพหน้าจอและวิดีโอ · 4:3 ภาพประกอบ feature split · 1:1 ไอคอน/โลโก้ลูกค้า · 1200×630 ภาพแชร์โซเชียล</li>
+            <li>ภาพหน้าจอต้องเป็นของจริงจากแอป และเปลี่ยนข้อมูลเป็นข้อมูลตัวอย่างที่สะอาดก่อน: ห้ามมีชื่อลูกค้าจริง ข้อมูลทดสอบ (เช่น "SMOKE T01 Buyer") หรือหน้าต่าง popup</li>
+            <li>ครอปให้เห็นส่วนที่กำลังพูดถึง · คำบรรยายใต้ภาพ 12px สี muted</li>
+          </ul></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═════════════ F3 STYLE ═════════════ -->
+    <div class="part">
+      <p class="part-t">Foundation · F3 Style</p>
+      <section class="story" id="f3-1" aria-labelledby="f3-1t">
+        <div class="story-h"><span class="story-n">3.1</span><div><h2 id="f3-1t">Radius</h2><p>ค่าจากแอป: 8 สำหรับปุ่มและช่องกรอก · 10 สำหรับการ์ด</p></div></div>
+        <div class="story-body"><div class="demo radius-demo">
+          <div style="border-radius:var(--r-xs)">xs 4</div><div style="border-radius:var(--r-md)">md 8</div><div style="border-radius:var(--r-lg)">lg 10</div><div style="border-radius:var(--r-xl)">xl 16</div><div style="border-radius:var(--r-round);width:72px;place-items:center">round</div>
+        </div>
+        <div class="rules"><h3>Rules</h3><ul>
+          <li>xs 4: checkbox · md 8: ปุ่ม, ช่องกรอก, stat tile, tag, segmented · lg 10: การ์ด, ตาราง, modal, กรอบภาพ · xl 16: แผงขนาดใหญ่ใน hero · round: badge, ตัวนับ, radio, avatar</li>
+          <li>ปุ่มไม่ใช้แบบ pill (แอปใช้ 8)</li>
+        </ul></div></div>
+      </section>
+
+      <section class="story" id="f3-2" aria-labelledby="f3-2t">
+        <div class="story-h"><span class="story-n">3.2</span><div><h2 id="f3-2t">Borders &amp; elevation</h2><p>การ์ดขาวมีเงาบางแบบแอป ส่วนของที่อยู่ในการ์ดใช้เส้น #E5E7EB</p></div></div>
+        <div class="story-body"><div class="elev-demo">
+          <div style="border:var(--line)">border<br>tile, input</div><div style="box-shadow:var(--shadow-card)">card<br>0 0 12px .10</div><div style="box-shadow:var(--shadow-hover)">hover<br>การ์ดที่เป็นลิงก์</div><div style="box-shadow:var(--shadow-overlay)">overlay<br>modal</div>
+        </div>
+        <div class="rules"><h3>Rules</h3><ul>
+          <li><code>--shadow-card</code>: การ์ด ตาราง list (ค่าเดียวกับ <code>--shadow-card</code> ของแอป) · การ์ดวางบนพื้น #F8FAFC</li>
+          <li>การ์ดที่เป็นลิงก์ทั้งใบ: hover เปลี่ยนเป็น <code>--shadow-hover</code> ไม่ยกหรือขยาย</li>
+          <li><code>--shadow-float</code>: dropdown, popover, toast · <code>--shadow-overlay</code>: modal, drawer</li>
+          <li>ของที่อยู่ในการ์ด (stat tile, ช่องกรอก, เส้นแบ่งแถว) ใช้เส้น 1px #E5E7EB ไม่ซ้อนเงา</li>
+        </ul></div></div>
+      </section>
+
+      <section class="story" id="f3-3" aria-labelledby="f3-3t">
+        <div class="story-h"><span class="story-n">3.3</span><div><h2 id="f3-3t">Motion</h2><p>สั้น เบา และมีจุดประสงค์ ไม่มีการเด้ง</p></div></div>
+        <div class="story-body">
+          <div class="demo motion-demo" id="motionDemo"><div class="row"><div class="motion-box"></div></div><div class="row" style="margin-top:16px"><button class="tx-btn tx-btn--secondary tx-btn--sm" type="button" id="motionBtn">เล่น --dur-slow · --ease-out</button></div></div>
+          <div class="tbl-wrap" style="margin-top:12px"><table class="tbl-spec">
+            <tr><th>Token</th><th>ค่า</th><th>ใช้กับ</th></tr>
+            <tr><td><code>--dur-fast</code></td><td>120ms</td><td>hover, press, สี</td></tr>
+            <tr><td><code>--dur-base</code></td><td>180ms</td><td>tab underline, เงาการ์ดตอน hover, toggle</td></tr>
+            <tr><td><code>--dur-slow</code></td><td>280ms</td><td>modal, drawer, reveal</td></tr>
+            <tr><td><code>--ease-out</code></td><td colspan="2">cubic-bezier(.22,1,.36,1) ของที่เข้ามา · <code>--ease-in-out</code> ของที่ย้ายตำแหน่ง</td></tr>
+          </table></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li><code>prefers-reduced-motion</code>: token ระยะเวลาเป็น 0 และปิด animation ที่วนซ้ำ (spinner, shimmer)</li>
+            <li>Animate เฉพาะ opacity / transform / สี / เงา · ห้าม animate ขนาดหรือ layout</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f3-4" aria-labelledby="f3-4t">
+        <div class="story-h"><span class="story-n">3.4</span><div><h2 id="f3-4t">Layers</h2><p>ลำดับซ้อนของทุกหน้า ห้ามตั้ง z-index เป็นตัวเลขเอง</p></div></div>
+        <div class="story-body"><div class="tbl-wrap"><table class="tbl-spec">
+          <tr><th>Token</th><th>ค่า</th><th>ใช้กับ</th></tr>
+          <tr><td><code>--z-sticky</code></td><td>10</td><td>หัวตารางที่ติดด้านบน, แถบ tab ที่ติด</td></tr>
+          <tr><td><code>--z-nav</code></td><td>50</td><td>navbar แบบ sticky</td></tr>
+          <tr><td><code>--z-menu</code></td><td>60</td><td>dropdown, mega menu, popover</td></tr>
+          <tr><td><code>--z-overlay</code></td><td>100</td><td>modal, drawer (เมื่อไม่ใช้ <code>&lt;dialog&gt;</code>)</td></tr>
+          <tr><td><code>--z-toast</code></td><td>200</td><td>toast, cookie banner</td></tr>
+        </table></div></div>
+      </section>
+    </div>
+
+    <!-- ═════════════ F4 QUALITY ═════════════ -->
+    <div class="part">
+      <p class="part-t">Foundation · F4 Quality</p>
+      <section class="story" id="f4-1" aria-labelledby="f4-1t">
+        <div class="story-h"><span class="story-n">4.1</span><div><h2 id="f4-1t">States &amp; focus</h2><p>ทุก component ที่โต้ตอบได้ต้องมีครบทุกสถานะที่เกี่ยวข้อง · focus ใช้สีแดงแบบแอป</p></div></div>
+        <div class="story-body"><div class="tbl-wrap"><table class="tbl-spec">
+          <tr><th>State</th><th>กฎ</th></tr>
+          <tr><td>hover</td><td>ปุ่มแดง → #C4161F · ปุ่มขาว → พื้น #F8FAFC + เส้น #CBD5E1 · การ์ดลิงก์ → <code>--shadow-hover</code> · ไม่ยกหรือขยาย</td></tr>
+          <tr><td>pressed</td><td>ปุ่มแดง → #9B0F17 · อื่นๆ → พื้น #F1F5F9</td></tr>
+          <tr><td>focus-visible</td><td>ปุ่ม ลิงก์ tab: เส้น 2px #EB1C26 offset 2px · ช่องกรอก: เส้นขอบแดง + วงแดงจาง 3px (เหมือนแอป) · บนพื้นหมึกเป็นเส้นขาว</td></tr>
+          <tr><td>disabled</td><td>พื้น #F1F5F9 ตัวอักษร #9CA3AF cursor not-allowed · ไม่ใช้ opacity</td></tr>
+          <tr><td>loading</td><td>ขนาดคงเดิม แสดง spinner + <code>aria-busy="true"</code> · ตารางใช้ skeleton</td></tr>
+          <tr><td>error</td><td>เส้น #B91C1C + วงแดงจาง + ไอคอน + ข้อความที่บอกวิธีแก้ · <code>aria-invalid</code> + <code>aria-describedby</code></td></tr>
+          <tr><td>selected</td><td>tab/segmented: ตัวอักษร #C4161F + พื้น tint หรือเส้นแดง 2px · แถวตาราง: พื้น tint</td></tr>
+          <tr><td>empty</td><td>ไอคอน + หัวข้อ + เหตุผล 1 บรรทัด + action (C7)</td></tr>
+        </table></div></div>
+      </section>
+
+      <section class="story" id="f4-2" aria-labelledby="f4-2t">
+        <div class="story-h"><span class="story-n">4.2</span><div><h2 id="f4-2t">Accessibility &amp; contrast</h2><p>เป้าหมาย WCAG 2.2 AA: ตัวอักษร 4.5:1 · ตัวใหญ่และขอบ UI 3:1</p></div></div>
+        <div class="story-body">
+          <div class="tx-alert tx-alert--info" role="note"><span class="ic" style="--i:url(../../asset/icon/lucide/info.svg)" aria-hidden="true"></span><span><b>ค่าจากแอปที่ต่ำกว่าเกณฑ์ แต่ยอมรับให้ใช้ตามแอป (user, 2026-11-26):</b> (1) ตัวอักษรขาวบนปุ่มแดง #EB1C26 = 4.44 ที่ 14px · (2) เส้นขอบช่องกรอก #E5E7EB = 1.24 ต่ำกว่า 3:1</span></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ห้ามเปลี่ยนสีแบรนด์เพื่อให้ผ่าน contrast ให้รายงานค่าแล้ว user ตัดสิน</li>
+            <li>สีจากแอปที่ใช้กับข้อความไม่ได้ถูกแทนด้วยสีใกล้เคียงที่ผ่าน: เขียว #00C291 → #047857, แดง danger #EF4444 → #B91C1C, ตัวอักษรแดงเล็ก #EB1C26 → #C4161F</li>
+            <li>พื้นที่กดขั้นต่ำ 44×44 (ปุ่ม 40px และ 32px ต้องมีระยะรอบตัวให้ครบ 44)</li>
+            <li><code>&lt;h1&gt;</code> เดียวต่อหน้า ห้ามข้ามระดับหัวข้อ · <code>&lt;img&gt;</code> ต้องมี alt, width, height</li>
+            <li>รัน <code>python3 tools/contrast-check.py &lt;page&gt;</code> ก่อน handoff</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f4-3" aria-labelledby="f4-3t">
+        <div class="story-h"><span class="story-n">4.3</span><div><h2 id="f4-3t">Thai line breaks</h2><p>วิธีเดียวกับ empeo: <code>.nb</code>, <code>&lt;wbr&gt;</code> และ <code>.br-mob</code></p></div></div>
+        <div class="story-body"><div class="rules" style="margin-top:0"><ul>
+          <li>ห้ามมีคำเดียวค้างบรรทัดสุดท้าย และบรรทัดสุดท้ายยาวไม่น้อยกว่า 30% ของบรรทัดที่ยาวที่สุด รวมถึงในแต่ละบรรทัดที่ตัดด้วย <code>&lt;br&gt;</code></li>
+          <li>ห่อคำที่ห้ามแยกด้วย <code>&lt;span class="nb"&gt;</code>: ชื่อหน่วยงาน (กรมสรรพากร), ชื่อเอกสาร (e-Tax Invoice), จำนวนเงินพร้อมหน่วย, วันที่</li>
+          <li>ตรวจที่ 1440 / 1024 / 768 / 375 / 320 ด้วย <code>tools/handoff-check.py</code></li>
+        </ul></div></div>
+      </section>
+
+      <section class="story" id="f4-4" aria-labelledby="f4-4t">
+        <div class="story-h"><span class="story-n">4.4</span><div><h2 id="f4-4t">Numbers, dates &amp; money</h2><p>ยึดรูปแบบที่แอปใช้ ลูกค้าจะเห็นตัวเลขแบบเดียวกันทั้งบนเว็บและในแอป</p></div></div>
+        <div class="story-body">
+          <div class="tbl-wrap"><table class="tbl-spec num">
+            <tr><th>เรื่อง</th><th>TH</th><th>EN</th><th>กฎ</th></tr>
+            <tr><td><b>เงินในตาราง / สรุปยอด</b></td><td>฿16,258,713.50</td><td>฿16,258,713.50</td><td>฿ นำหน้า ไม่เว้นวรรค · ทศนิยม 2 ตำแหน่งเสมอ · ชิดขวา (แบบแอป)</td></tr>
+            <tr><td><b>ราคาแพ็กเกจ</b></td><td>฿1,290 /เดือน</td><td>฿1,290 /month</td><td>ตัวเลขใหญ่ไม่มีทศนิยม · หน่วยเวลาตัวเล็ก · บรรทัดใต้ราคาเขียน "ราคายังไม่รวม VAT 7%"</td></tr>
+            <tr><td><b>เงินในประโยค</b></td><td>1,290 บาท</td><td>THB 1,290</td><td>ในข้อความใช้คำว่า "บาท" ไม่ใช้ ฿</td></tr>
+            <tr><td><b>ภาษี</b></td><td>VAT 7% · ยอดก่อน VAT · รวมทั้งสิ้น</td><td>VAT 7% · Subtotal · Total</td><td>% ติดตัวเลข · ใช้คำตามแอป</td></tr>
+            <tr><td><b>วันที่</b></td><td>26 พ.ย. 2569 · 26 พฤศจิกายน 2569</td><td>26 Nov 2026 · 26 November 2026</td><td>TH ใช้ พ.ศ. · EN ใช้ ค.ศ. · ไม่ใส่ 0 นำหน้าวัน · บนเว็บห้ามใช้ 26/11/2026</td></tr>
+            <tr><td><b>เดือน / ช่วง</b></td><td>พฤศจิกายน 2569 · 1–30 พ.ย. 2569</td><td>November 2026 · 1–30 Nov 2026</td><td>ช่วงใช้ en dash ไม่เว้นวรรค</td></tr>
+            <tr><td><b>เวลา</b></td><td>14:30 น.</td><td>14:30</td><td>ระบบ 24 ชั่วโมง</td></tr>
+            <tr><td><b>เลขผู้เสียภาษี</b></td><td colspan="2">0-1234-56789-01-2 · สาขา 00000 (สำนักงานใหญ่)</td><td>13 หลัก จัดกลุ่ม 1-4-5-2-1 แบบแอป · สาขา 5 หลัก · ตัวอย่างบนเว็บต้องเป็นเลขสมมติ</td></tr>
+            <tr><td><b>เลขที่เอกสาร</b></td><td colspan="2">TIV20261100121 · RCT20261100044</td><td>ตัวย่อ + ปีเดือน + ลำดับ ตามแอป · ไม่แทรกขีด</td></tr>
+            <tr><td><b>จำนวน</b></td><td>277 ฉบับ · 1.2 ล้านฉบับ</td><td>277 documents · 1.2M</td><td>เลขอารบิก · คั่นหลักพันด้วยจุลภาค · เว้นวรรคก่อนหน่วยไทย · ตัวย่อ ล้าน/M ใช้กับ stat เท่านั้น</td></tr>
+            <tr><td><b>โทรศัพท์</b></td><td>02-123-4567 · 081-234-5678</td><td>+66 2 123 4567</td><td>ใช้เบอร์จริงของบริษัทเท่านั้น</td></tr>
+          </table></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ตัวเลขทุกแห่งใส่ tabular-nums · คอลัมน์ตัวเลขชิดขวา · ระบุหน่วยในหัวคอลัมน์</li>
+            <li class="warn">ในแอปเองยังใช้วันที่ 2 แบบ (หัวการ์ด พ.ศ., ตาราง 25/11/2026) · บนเว็บใช้ตามตารางนี้เท่านั้น ยกเว้นในภาพหน้าจอ</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="f4-5" aria-labelledby="f4-5t">
+        <div class="story-h"><span class="story-n">4.5</span><div><h2 id="f4-5t">Glossary</h2><p>คำที่ต้องเขียนเหมือนกันทุกหน้า · ชื่อประเภทเอกสารและตัวย่อตามเมนูในแอป · การสะกดตามราชบัณฑิตยสภา</p></div></div>
+        <div class="story-body">
+          <div class="tbl-wrap"><table class="tbl-spec">
+            <tr><th>TH</th><th>EN</th><th>กฎ</th></tr>
+            <tr><td><b>eTaxGo</b></td><td>eTaxGo</td><td>e เล็ก T และ G ใหญ่ ติดกัน · ห้าม Etaxgo, E-TaxGo, eTax Go</td></tr>
+            <tr><td><b>e-Tax Invoice &amp; e-Receipt</b></td><td>e-Tax Invoice &amp; e-Receipt</td><td>ชื่อระบบของกรมสรรพากร เขียนตามนี้ทุกตัวอักษร</td></tr>
+            <tr><td><b>ใบกำกับภาษีอิเล็กทรอนิกส์</b></td><td>e-Tax Invoice</td><td>ครั้งแรกในหน้าเขียนไทยแล้ววงเล็บอังกฤษ ครั้งต่อไปใช้ e-Tax Invoice ได้</td></tr>
+            <tr><td><b>ใบรับอิเล็กทรอนิกส์</b></td><td>e-Receipt</td><td>เหมือนข้างบน</td></tr>
+            <tr><td><b>ใบแจ้งหนี้ (INV)</b> · <b>ใบกำกับภาษี (TIV)</b> · <b>ใบเพิ่มหนี้ (DN)</b> · <b>ใบลดหนี้ (CN)</b> · <b>ใบเสร็จรับเงิน (RCT)</b></td><td>Invoice · Tax invoice · Debit note · Credit note · Receipt</td><td>ชื่อและตัวย่อตาม tab ในแอป</td></tr>
+            <tr><td><b>กรมสรรพากร</b></td><td>The Revenue Department</td><td>หัวข้อใช้ชื่อเต็ม · ในเนื้อความหลังครั้งแรกใช้ "สรรพากร" ได้ · ห้ามใช้ "RD" กับลูกค้า</td></tr>
+            <tr><td><b>สพธอ. (ETDA)</b></td><td>ETDA</td><td>ครั้งแรก: สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (สพธอ.)</td></tr>
+            <tr><td><b>เลขประจำตัวผู้เสียภาษี</b></td><td>Tax ID</td><td>คำเต็มในฟอร์ม · "เลขผู้เสียภาษี" ในเนื้อความ</td></tr>
+            <tr><td><b>ภาษีมูลค่าเพิ่ม (VAT)</b> · <b>ภาษีหัก ณ ที่จ่าย</b></td><td>VAT · Withholding tax</td><td>"ณ" เว้นวรรคหน้าหลัง</td></tr>
+            <tr><td><b>ลายมือชื่อดิจิทัล</b> · <b>ใบรับรองอิเล็กทรอนิกส์</b></td><td>Digital signature · Certificate (CA)</td><td>ตามหน้า sign-in ของแอป</td></tr>
+            <tr><td><b>ผู้ซื้อ / ลูกค้า</b> · <b>สินค้า</b></td><td>Buyer / Customer · Product</td><td>ตามเมนูในแอป</td></tr>
+            <tr><td><b>อีเมล · แพ็กเกจ · ซอฟต์แวร์ · แอป · เว็บไซต์ · อัปโหลด · ดาวน์โหลด · คลิก</b></td><td>—</td><td>ห้าม อีเมล์, แพคเกจ, ซอฟท์แวร์, แอพ, อัพโหลด</td></tr>
+            <tr><td><b>เข้าสู่ระบบ · ทดลองใช้ฟรี · ขอใบเสนอราคา</b></td><td>Sign in · Free trial · Request a quote</td><td>คำบนปุ่มเป็นคำกริยา ไม่เกิน 3 คำ (แอปใช้ "Sign in")</td></tr>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="story" id="f4-6" aria-labelledby="f4-6t">
+        <div class="story-h"><span class="story-n">4.6</span><div><h2 id="f4-6t">Images &amp; assets</h2><p>กฎทั้งหมดอยู่ใน <code>docs/guides/images-and-assets.md</code></p></div></div>
+        <div class="story-body"><div class="rules" style="margin-top:0"><ul>
+          <li>WebP ทั้งหมด export จาก Figma ที่ 3× ตั้งชื่อ <code>&lt;section&gt;-&lt;what&gt;-01.webp</code> ใน <code>asset/&lt;page&gt;-page/</code></li>
+          <li>ข้อยกเว้น: favicon (PNG) และภาพประกอบ SVG ที่ประกอบเป็นชิ้นเดียว (ชุด 404)</li>
+          <li>ภาพหน้าจออยู่ใน <code>.tx-figure</code> (F2.5) · ภาพอื่นอยู่ในกรอบมุม 10</li>
+        </ul></div></div>
+      </section>
+    </div>
+
+    <!-- ═════════════ COMPONENTS ═════════════ -->
+    <div class="part" id="components">
+      <p class="part-t">Components</p>
+      <section class="story" id="c1" aria-labelledby="c1t">
+        <div class="story-h"><span class="story-n">C1</span><div><h2 id="c1t">Button &amp; link</h2><p><code>.tx-btn</code> + variant + size · สูง 32 / 40 / 48 · มุม 8 · ขนาดกลางเท่ากับปุ่มในแอป (40px, 14px)</p></div></div>
+        <div class="story-body">
+          <div class="demo"><p class="demo-label">Variants</p><div class="row">
+            <button class="tx-btn tx-btn--primary" type="button"><span class="ic" style="--i:url(../../asset/icon/lucide/plus.svg)" aria-hidden="true"></span>สร้างเอกสาร</button>
+            <button class="tx-btn tx-btn--secondary" type="button"><span class="ic" style="--i:url(../../asset/icon/lucide/upload.svg)" aria-hidden="true"></span>นำเข้า Excel</button>
+            <button class="tx-btn tx-btn--ghost" type="button"><span class="ic" style="--i:url(../../asset/icon/lucide/download.svg)" aria-hidden="true"></span>ดาวน์โหลดคู่มือ</button>
+            <button class="tx-btn tx-btn--danger" type="button">ยกเลิกเอกสาร</button>
+            <button class="tx-btn tx-btn--secondary tx-btn--icon" type="button" aria-label="ค้นหา"><span class="ic" style="--i:url(../../asset/icon/lucide/search.svg)" aria-hidden="true"></span></button>
+            <span class="tx-split"><button class="tx-btn tx-btn--primary" type="button">สร้างเอกสาร</button><button class="tx-btn tx-btn--primary" type="button" aria-label="ตัวเลือกเพิ่มเติม"><span class="ic" style="--i:url(../../asset/icon/lucide/chevron-down.svg)" aria-hidden="true"></span></button></span>
+          </div></div>
+          <div class="demo"><p class="demo-label">Sizes</p><div class="row">
+            <button class="tx-btn tx-btn--primary tx-btn--sm" type="button">sm 32</button>
+            <button class="tx-btn tx-btn--primary" type="button">md 40</button>
+            <button class="tx-btn tx-btn--primary tx-btn--lg" type="button">lg 48 · hero</button>
+          </div></div>
+          <div class="demo"><p class="demo-label">States · primary</p><div class="states">
+            <div class="state"><button class="tx-btn tx-btn--primary" type="button">ทดลองใช้</button><span>default · #EB1C26</span></div>
+            <div class="state"><button class="tx-btn tx-btn--primary is-hover" type="button" tabindex="-1">ทดลองใช้</button><span>hover · #C4161F</span></div>
+            <div class="state"><button class="tx-btn tx-btn--primary is-active" type="button" tabindex="-1">ทดลองใช้</button><span>pressed · #9B0F17</span></div>
+            <div class="state"><button class="tx-btn tx-btn--primary is-focus" type="button" tabindex="-1">ทดลองใช้</button><span>focus-visible</span></div>
+            <div class="state"><button class="tx-btn tx-btn--primary" type="button" disabled>ทดลองใช้</button><span>disabled</span></div>
+            <div class="state"><button class="tx-btn tx-btn--primary is-loading" type="button" aria-busy="true" tabindex="-1">ทดลองใช้</button><span>loading</span></div>
+          </div></div>
+          <div class="demo"><p class="demo-label">States · secondary</p><div class="states">
+            <div class="state"><button class="tx-btn tx-btn--secondary" type="button">ดูราคา</button><span>default</span></div>
+            <div class="state"><button class="tx-btn tx-btn--secondary is-hover" type="button" tabindex="-1">ดูราคา</button><span>hover</span></div>
+            <div class="state"><button class="tx-btn tx-btn--secondary is-active" type="button" tabindex="-1">ดูราคา</button><span>pressed</span></div>
+            <div class="state"><button class="tx-btn tx-btn--secondary is-focus" type="button" tabindex="-1">ดูราคา</button><span>focus-visible</span></div>
+            <div class="state"><button class="tx-btn tx-btn--secondary" type="button" disabled>ดูราคา</button><span>disabled</span></div>
+            <div class="state"><button class="tx-btn tx-btn--secondary is-loading" type="button" aria-busy="true" tabindex="-1">ดูราคา</button><span>loading</span></div>
+          </div></div>
+          <div class="demo"><p class="demo-label">ลองกด · จำลองการส่งข้อมูล</p><div class="row"><button class="tx-btn tx-btn--primary" type="button" id="loadBtn">ส่งเอกสาร</button><span class="tx-help" id="loadMsg" role="status"></span></div></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ปุ่มแดงได้ 1 ปุ่มต่อ section · ปุ่มที่ 2 ใช้ secondary (ขาว เส้น #E5E7EB)</li>
+            <li>md 40 ใช้ทั่วไป (เท่าแอป) · lg 48 ใช้ใน hero และแถบ CTA · sm 32 ใช้ในตารางและ navbar</li>
+            <li>ข้อความเป็นคำกริยา ไม่เกิน 3 คำ · ไอคอนอยู่หน้าข้อความ (แบบ "+ สร้างเอกสาร" ในแอป) ยกเว้นลูกศรไปต่อ</li>
+            <li>บนมือถือปุ่มใน hero/CTA กว้าง <code>min(280px, 100%)</code> วางซ้อน primary อยู่บน</li>
+            <li>ลิงก์ข้อความ: ดู F1.4 (<code>.tx-link</code>, <code>.tx-more</code>)</li>
+            <li>ตัวอักษรขาวบน #EB1C26 = 4.44 ต่ำกว่า AA ที่ 14px · ยอมรับให้ใช้ตามแอป (user, 2026-11-26) · hover 6.03 และ pressed 8.49 ผ่าน</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c2" aria-labelledby="c2t">
+        <div class="story-h"><span class="story-n">C2</span><div><h2 id="c2t">Input &amp; form controls</h2><p><code>.tx-field</code> = label + control + helper/error · สูง 40 มุม 8 ตัวอักษร 14 · focus แดงแบบแอป</p></div></div>
+        <div class="story-body">
+          <div class="demo"><div class="states" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+            <div class="tx-field"><label class="tx-label" for="i1">Email <span class="req" aria-hidden="true">*</span></label><input class="tx-input" id="i1" type="email" placeholder="you@company.co.th" required><span class="tx-help">ใช้อีเมลบริษัท</span></div>
+            <div class="tx-field"><label class="tx-label" for="i2">Hover</label><input class="tx-input is-hover" id="i2" value="บริษัท ตัวอย่าง จำกัด"></div>
+            <div class="tx-field"><label class="tx-label" for="i3">Focus</label><input class="tx-input is-focus" id="i3" value="บริษัท ตัวอย่าง จำกัด"></div>
+            <div class="tx-field"><label class="tx-label" for="i4">เลขประจำตัวผู้เสียภาษี</label><input class="tx-input tx-input--num" id="i4" value="0-1234-56789-01" aria-invalid="true" aria-describedby="i4e" inputmode="numeric"><span class="tx-error" id="i4e"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-alert.svg)" aria-hidden="true"></span>ต้องมี 13 หลัก ตอนนี้มี 12 หลัก</span></div>
+            <div class="tx-field"><label class="tx-label" for="i5">Disabled</label><input class="tx-input" id="i5" value="ล็อกโดยระบบ" disabled></div>
+            <div class="tx-field"><label class="tx-label" for="i6">จำนวนเอกสารต่อเดือน</label><select class="tx-input tx-select" id="i6"><option>ไม่เกิน 100 ฉบับ</option><option>101–1,000 ฉบับ</option><option>มากกว่า 1,000 ฉบับ</option></select></div>
+            <div class="tx-field" style="grid-column:1/-1;max-width:520px"><label class="tx-label" for="i7">ข้อความถึงทีมขาย</label><textarea class="tx-input" id="i7" placeholder="บอกเราว่าใช้ระบบบัญชีอะไรอยู่"></textarea></div>
+          </div></div>
+          <div class="demo"><p class="demo-label">Checkbox &amp; radio</p><div class="row" style="gap:24px">
+            <label class="tx-check"><input type="checkbox" checked>ยอมรับเงื่อนไขการใช้บริการ</label>
+            <label class="tx-check"><input type="checkbox">รับข่าวสาร</label>
+            <label class="tx-check"><input type="checkbox" disabled>Disabled</label>
+            <label class="tx-check"><input type="radio" name="r" checked>e-Tax Invoice</label>
+            <label class="tx-check"><input type="radio" name="r">e-Receipt</label>
+          </div></div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>Label มองเห็นได้เสมอ (14/500) ห้ามใช้ placeholder แทน · ช่องบังคับใส่ * สีแดง + <code>required</code></li>
+            <li>Focus: เส้นขอบ #EB1C26 + วง 3px rgba(235,28,38,.12) เหมือนแอป · error ใช้สี danger แบบเดียวกัน</li>
+            <li>Error บอกวิธีแก้ และเชื่อมด้วย <code>aria-describedby</code> · validate ตอน blur และ submit</li>
+            <li>เลขผู้เสียภาษีและจำนวนเงินใช้ <code>.tx-input--num</code> + <code>inputmode="numeric"</code> (ฟอนต์ Gofive แบบแอป ไม่ใช้ mono)</li>
+            <li>เส้นขอบ #E5E7EB = 1.24 ต่ำกว่า 3:1 · ยอมรับให้ใช้ตามแอป (user, 2026-11-26) · label ที่มองเห็นได้เสมอช่วยบอกตำแหน่งช่องกรอก</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c3" aria-labelledby="c3t">
+        <div class="story-h"><span class="story-n">C3</span><div><h2 id="c3t">Card, tiles &amp; section head</h2><p>การ์ดขาว มุม 10 เงาบาง วางบนพื้น #F8FAFC แบบ dashboard ของแอป</p></div></div>
+        <div class="story-body">
+          <div class="demo"><p class="demo-label">Section head (.tx-sechead)</p>
+            <div class="tx-sechead"><span class="tx-eyebrow tx-eyebrow--en">e-Tax Invoice &amp; e-Receipt</span><h2>สร้างเอกสารภาษี<em>อิเล็กทรอนิกส์</em> ได้ทุกที่ ทุกเวลา</h2><p>ลงลายมือชื่อดิจิทัลและส่งข้อมูลถึง<span class="nb">กรมสรรพากร</span>อัตโนมัติ</p></div>
+          </div>
+          <div class="demo demo--canvas"><p class="demo-label">Feature cards (.tx-grid --cols:3 · a.tx-card)</p>
+            <div class="tx-grid" style="--cols:3">
+              <a class="tx-card tx-card--feature" href="#c3"><span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/file-text.svg)" aria-hidden="true"></span></span><h3>PDF/A-3 มาตรฐาน ETDA</h3><p>เอกสารถูกต้องตามข้อกำหนดของกรมสรรพากรและ ETDA</p><span class="tx-more">ดูรายละเอียด <span class="ic" style="--i:url(../../asset/icon/lucide/arrow-right.svg)" aria-hidden="true"></span></span></a>
+              <a class="tx-card tx-card--feature" href="#c3"><span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/fingerprint.svg)" aria-hidden="true"></span></span><h3>ลายมือชื่อดิจิทัล</h3><p>ลงนามด้วยใบรับรองที่ ETDA รับรองทุกฉบับ</p><span class="tx-more">ดูรายละเอียด <span class="ic" style="--i:url(../../asset/icon/lucide/arrow-right.svg)" aria-hidden="true"></span></span></a>
+              <a class="tx-card tx-card--feature" href="#c3"><span class="tx-icobox"><span class="ic" style="--i:url(../../asset/icon/lucide/send.svg)" aria-hidden="true"></span></span><h3><span class="nb">ส่งกรมสรรพากร</span>อัตโนมัติ</h3><p>ส่งข้อมูลพร้อมติดตามสถานะได้ทุกฉบับ</p><span class="tx-more">ดูรายละเอียด <span class="ic" style="--i:url(../../asset/icon/lucide/arrow-right.svg)" aria-hidden="true"></span></span></a>
+            </div>
+          </div>
+          <div class="demo demo--canvas"><p class="demo-label">Stat card + summary card (แบบ dashboard)</p>
+            <div class="tx-grid" style="--cols:2">
+              <div class="tx-card"><div class="tx-card__head"><b>จำนวนเอกสาร</b><span class="tx-badge tx-badge--brand">พฤศจิกายน 2569</span></div><div class="tx-card__body"><div class="tx-tiles" style="--cols:4">
+                <div class="tx-tile tx-stat"><b>277</b><span>ใบกำกับภาษี</span></div><div class="tx-tile tx-stat"><b>177</b><span>ใบเสร็จรับเงิน</span></div><div class="tx-tile tx-stat"><b>27</b><span>ใบลดหนี้</span></div><div class="tx-tile tx-stat"><b>11</b><span>ใบเพิ่มหนี้</span></div>
+              </div></div></div>
+              <div class="tx-card"><div class="tx-card__head"><b>ยอดขายรวมเดือนนี้</b><span class="tx-badge tx-badge--brand">พฤศจิกายน 2569</span></div><div class="tx-card__body tx-sum">
+                <p>ยอดก่อน VAT<b>฿15,201,274.29</b></p><p>VAT 7%<b>฿1,063,654.17</b></p><p class="total">รวมทั้งสิ้น<b>฿16,258,713.50</b></p>
+              </div></div>
+            </div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>การ์ด: พื้นขาว มุม 10 <code>--shadow-card</code> padding 24 (20 บนมือถือ) · ไม่มีเส้นขอบ · การ์ดที่เป็นลิงก์ทั้งใบใช้ <code>&lt;a class="tx-card"&gt;</code></li>
+            <li>Stat tile: เส้น #E5E7EB มุม 8 ตัวเลขกึ่งกลาง 28/700 tnum · ยอดรวมใช้สีแดง (หนึ่งค่าต่อการ์ด)</li>
+            <li>Section head: eyebrow สีแดง + h2 + คำอธิบาย ≤560px · คำเน้นสีแดงได้ 1 วลี</li>
+            <li>ตัวเลขในตัวอย่างเป็นข้อมูลสมมติ · บนเว็บจริงใช้สถิติที่มีแหล่งที่มาเท่านั้น</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c4" aria-labelledby="c4t">
+        <div class="story-h"><span class="story-n">C4</span><div><h2 id="c4t">Badge, tag &amp; alert</h2><p>Badge เป็น pill พื้นอ่อนแบบแอป ใส่ไอคอนได้ · Alert พื้นอ่อนมุม 8</p></div></div>
+        <div class="story-body">
+          <div class="demo"><p class="demo-label">Badge · สถานะเอกสาร</p><div class="row">
+            <span class="tx-badge tx-badge--success"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-check.svg)" aria-hidden="true"></span>สำเร็จ</span>
+            <span class="tx-badge tx-badge--warning"><span class="ic" style="--i:url(../../asset/icon/lucide/clock.svg)" aria-hidden="true"></span>รอส่ง</span>
+            <span class="tx-badge tx-badge--danger"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-x.svg)" aria-hidden="true"></span>ถูกปฏิเสธ</span>
+            <span class="tx-badge tx-badge--info">ฉบับร่าง</span>
+            <span class="tx-badge">ยกเลิก</span>
+          </div></div>
+          <div class="demo"><p class="demo-label">Brand · count · tag</p><div class="row">
+            <span class="tx-badge tx-badge--brand">พฤศจิกายน 2569</span>
+            <span class="tx-badge tx-badge--brand">ใหม่</span>
+            <span class="tx-count">492</span>
+            <span class="tx-tag">ใบเสร็จรับเงิน<button type="button" aria-label="ลบตัวกรอง ใบเสร็จรับเงิน"><span class="ic ic--sm" style="--i:url(../../asset/icon/lucide/x.svg)" aria-hidden="true"></span></button></span>
+          </div></div>
+          <div class="demo" style="display:grid;gap:8px"><p class="demo-label">Alert</p>
+            <div class="tx-alert tx-alert--info" role="status"><span class="ic" style="--i:url(../../asset/icon/lucide/info.svg)" aria-hidden="true"></span><span>ระบบจะส่งข้อมูลถึง<span class="nb">กรมสรรพากร</span>ภายในวันถัดไป</span></div>
+            <div class="tx-alert tx-alert--success" role="status"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-check.svg)" aria-hidden="true"></span><span>ส่งแบบฟอร์มเรียบร้อย ทีมงานจะติดต่อกลับภายใน 1 วันทำการ</span></div>
+            <div class="tx-alert" role="alert"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-alert.svg)" aria-hidden="true"></span><span>ส่งแบบฟอร์มไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</span></div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>สถานะใช้สีคู่กับข้อความเสมอ (ใส่ไอคอนได้แบบ "✓ สำเร็จ" ในแอป) ห้ามใช้สีอย่างเดียว</li>
+            <li>สีสถานะเอกสาร: สำเร็จ = success · รอ = warning · ปฏิเสธ = danger · ฉบับร่าง = info · ยกเลิก = neutral</li>
+            <li>Brand badge (พื้น tint ตัวอักษร #C4161F) ใช้กับป้ายเดือน/ปีและป้าย "ใหม่" · ตัวนับใน tab ใช้ <code>.tx-count</code></li>
+            <li>Alert ใช้ <code>role="alert"</code> เฉพาะ error</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c5" aria-labelledby="c5t">
+        <div class="story-h"><span class="story-n">C5</span><div><h2 id="c5t">Modal &amp; drawer</h2><p>ใช้ <code>&lt;dialog&gt;</code> ของ browser จึงได้ focus trap, Esc และ backdrop มาให้ · มุม 10</p></div></div>
+        <div class="story-body">
+          <div class="demo row"><button class="tx-btn tx-btn--secondary" type="button" data-open="dlgModal">เปิด Modal</button><button class="tx-btn tx-btn--secondary" type="button" data-open="dlgDrawer">เปิด Drawer</button></div>
+          <dialog class="tx-modal" id="dlgModal" aria-labelledby="dlgModalT">
+            <div class="tx-modal__head"><h2 id="dlgModalT">ยกเลิกใบกำกับภาษีนี้?</h2><button class="tx-btn tx-btn--ghost tx-btn--sm tx-btn--icon" type="button" data-close aria-label="ปิด"><span class="ic" style="--i:url(../../asset/icon/lucide/x.svg)" aria-hidden="true"></span></button></div>
+            <div class="tx-modal__body">ระบบจะออกใบลดหนี้และแจ้ง<span class="nb">กรมสรรพากร</span>ให้อัตโนมัติ การยกเลิกนี้ย้อนกลับไม่ได้</div>
+            <div class="tx-modal__foot"><button class="tx-btn tx-btn--secondary" type="button" data-close>ไม่ยกเลิก</button><button class="tx-btn tx-btn--danger" type="button" data-close>ยกเลิกเอกสาร</button></div>
+          </dialog>
+          <dialog class="tx-drawer" id="dlgDrawer" aria-labelledby="dlgDrawerT">
+            <div class="tx-modal__head"><h2 id="dlgDrawerT">ขอใบเสนอราคา</h2><button class="tx-btn tx-btn--ghost tx-btn--sm tx-btn--icon" type="button" data-close aria-label="ปิด"><span class="ic" style="--i:url(../../asset/icon/lucide/x.svg)" aria-hidden="true"></span></button></div>
+            <div class="tx-modal__body" style="display:grid;gap:16px">
+              <div class="tx-field"><label class="tx-label" for="d1">ชื่อบริษัท</label><input class="tx-input" id="d1"></div>
+              <div class="tx-field"><label class="tx-label" for="d2">อีเมล</label><input class="tx-input" id="d2" type="email"></div>
+            </div>
+            <div class="tx-modal__foot"><button class="tx-btn tx-btn--secondary" type="button" data-close>ยกเลิก</button><button class="tx-btn tx-btn--primary" type="button" data-close>ส่งคำขอ</button></div>
+          </dialog>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>Modal กว้างไม่เกิน 520 · Drawer เปิดจากขวา กว้างไม่เกิน 440 (เต็มจอบนมือถือ) · <code>--shadow-overlay</code> + scrim</li>
+            <li>head (ชื่อ + ปุ่มปิด) · body · foot (ปุ่มรองซ้าย ปุ่มหลักขวา · บนมือถือปุ่มหลักอยู่บน)</li>
+            <li>เปิดด้วย <code>showModal()</code> · ปิดแล้วคืน focus ไปปุ่มที่เปิด · ปิดได้ด้วย Esc และคลิก scrim</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c6" aria-labelledby="c6t">
+        <div class="story-h"><span class="story-n">C6</span><div><h2 id="c6t">Navbar, tabs &amp; segmented</h2><p>Tab ที่เลือกเป็นตัวอักษรแดง + เส้นแดง + ตัวนับพื้น tint แบบแอป · segmented ที่เลือกเป็นกรอบแดงพื้น tint</p></div></div>
+        <div class="story-body">
+          <div class="demo" style="padding:0;overflow:hidden"><nav class="tx-nav" aria-label="ตัวอย่าง navbar">
+            <a class="tx-nav__logo" href="#c6"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt="eTaxGo หน้าแรก"></a>
+            <div class="tx-nav__links"><a href="#c6" aria-current="page">ฟีเจอร์</a><a href="#c6">ราคา</a><a href="#c6">ลูกค้า</a><a href="#c6">คู่มือ</a></div>
+            <button class="tx-btn tx-btn--ghost tx-btn--sm" type="button">เข้าสู่ระบบ</button>
+            <button class="tx-btn tx-btn--primary tx-btn--sm" type="button">ทดลองใช้ฟรี</button>
+            <button class="tx-btn tx-btn--ghost tx-btn--icon tx-nav__menu" type="button" aria-label="เปิดเมนู"><span class="ic" style="--i:url(../../asset/icon/lucide/menu.svg)" aria-hidden="true"></span></button>
+          </nav></div>
+          <div class="demo"><p class="demo-label">Tabs · ใช้ลูกศรซ้าย/ขวาสลับได้</p>
+            <div class="tx-tabs" role="tablist" aria-label="ประเภทเอกสาร">
+              <button class="tx-tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">ทั้งหมด <span class="tx-count">492</span></button>
+              <button class="tx-tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ใบกำกับภาษี (TIV) <span class="tx-count">277</span></button>
+              <button class="tx-tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">ใบเสร็จรับเงิน (RCT) <span class="tx-count">177</span></button>
+              <button class="tx-tab" role="tab" id="t4" aria-selected="false" disabled tabindex="-1">ใบแจ้งหนี้ (INV) <span class="tx-count">0</span></button>
+            </div>
+            <div class="tx-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1">เอกสารทุกประเภทในเดือนนี้</div>
+            <div class="tx-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>ใบกำกับภาษีอิเล็กทรอนิกส์ที่ส่งถึง<span class="nb">กรมสรรพากร</span></div>
+            <div class="tx-tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>ใบเสร็จรับเงินสำหรับธุรกิจบริการ</div>
+          </div>
+          <div class="demo"><p class="demo-label">Segmented · รายเดือน / รายปี</p>
+            <div class="tx-seg" role="group" aria-label="รอบการชำระ"><button type="button" aria-pressed="true">รายเดือน</button><button type="button" aria-pressed="false">รายปี</button></div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>Navbar sticky สูง <code>--nav-h</code> 72/64 พื้นขาว เส้นล่าง · โลโก้สูง 28 · หน้าปัจจุบันใช้ <code>aria-current="page"</code> + เส้นแดง 2px · ต่ำกว่า 640 เปลี่ยนเป็นปุ่มเมนู</li>
+            <li>Tabs: ARIA tabs pattern (roving tabindex, ลูกศร, Home/End) · tab ที่ล้นจะ scroll แนวนอน</li>
+            <li>Segmented: 2–4 ตัวเลือก · ตัวที่เลือกใช้กรอบแดง + พื้น tint + ตัวอักษร #C4161F</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="story" id="c7" aria-labelledby="c7t">
+        <div class="story-h"><span class="story-n">C7</span><div><h2 id="c7t">Data table &amp; list row</h2><p>แบบตารางเอกสารในแอป: ตารางอยู่ในการ์ด หัวตารางพื้น #F1F5F9 ตัวหนาสีหมึก แถวสูง 56</p></div></div>
+        <div class="story-body">
+          <div class="demo demo--canvas"><div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="demo-label" style="margin:0">State</p>
+            <div class="tx-seg" role="group" aria-label="สถานะตาราง" id="tblState"><button type="button" aria-pressed="true" data-s="data">ข้อมูล</button><button type="button" aria-pressed="false" data-s="loading">Loading</button><button type="button" aria-pressed="false" data-s="empty">Empty</button><button type="button" aria-pressed="false" data-s="error">Error</button></div></div>
+            <div class="tx-table-wrap"><table class="tx-table" aria-label="ตัวอย่างตารางเอกสาร">
+              <thead><tr><th scope="col">เลขที่เอกสาร</th><th scope="col">วันที่</th><th scope="col">ประเภท</th><th scope="col" class="num">รวมทั้งสิ้น</th><th scope="col">สถานะ</th></tr></thead>
+              <tbody id="tblBody"></tbody>
+            </table></div>
+          </div>
+          <div class="demo demo--canvas"><p class="demo-label">List row</p>
+            <div class="tx-list">
+              <a class="tx-list__row" href="#c7"><span class="ic" style="--i:url(../../asset/icon/lucide/file-text.svg)" aria-hidden="true"></span><span><b>คู่มือเริ่มต้นใช้งาน e-Tax Invoice</b><small>PDF · 2.4 MB</small></span><span class="ic ic--sm" style="--i:url(../../asset/icon/lucide/download.svg)" aria-hidden="true"></span></a>
+              <a class="tx-list__row" href="#c7"><span class="ic" style="--i:url(../../asset/icon/lucide/file-text.svg)" aria-hidden="true"></span><span><b>เงื่อนไขการเป็นผู้ให้บริการ</b><small>PDF · 860 KB</small></span><span class="ic ic--sm" style="--i:url(../../asset/icon/lucide/download.svg)" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>ตารางกว้างเกินจอให้ scroll แนวนอนใน <code>.tx-table-wrap</code> ห้ามให้ทั้งหน้า scroll แนวนอน</li>
+            <li>จำนวนเงินชิดขวา ฿ + ทศนิยม 2 ตำแหน่ง tabular-nums · วันที่บนเว็บใช้แบบ F4.4</li>
+            <li>Loading: skeleton 3 แถวขนาดเท่าแถวจริง · Empty: ไอคอน + หัวข้อ + เหตุผล + action · Error: alert + ปุ่มลองใหม่</li>
+            <li>แถวที่คลิกได้ hover พื้น #F8FAFC · แถวที่เลือกใช้ <code>aria-selected</code> + พื้น tint</li>
+          </ul></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* sidebar: mark the story in view */
+  var links = [].slice.call(document.querySelectorAll('.lib-side a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.story').forEach(function (s) { io.observe(s); });
+  }
+
+  /* motion demo */
+  document.getElementById('motionBtn').addEventListener('click', function () { document.getElementById('motionDemo').classList.toggle('go'); });
+
+  /* button loading demo */
+  var lb = document.getElementById('loadBtn'), lm = document.getElementById('loadMsg');
+  lb.addEventListener('click', function () {
+    lb.classList.add('is-loading'); lb.setAttribute('aria-busy', 'true'); lm.textContent = 'กำลังส่ง…';
+    setTimeout(function () { lb.classList.remove('is-loading'); lb.removeAttribute('aria-busy'); lm.textContent = 'ส่งแล้ว (ตัวอย่าง)'; }, 1600);
+  });
+
+  /* dialogs: return focus to the opener; click on the scrim closes */
+  var opener = null;
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () { opener = b; document.getElementById(b.dataset.open).showModal(); });
+  });
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', function () { if (opener) opener.focus(); });
+  });
+
+  /* tabs: ARIA tabs pattern, roving tabindex */
+  var tabs = [].slice.call(document.querySelectorAll('.tx-tab:not(:disabled)'));
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return; e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length]);
+    });
+  });
+
+  /* segmented controls */
+  document.querySelectorAll('.tx-seg').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (g.id === 'tblState') table(b.dataset.s);
+    });
+  });
+
+  /* table states */
+  var body = document.getElementById('tblBody');
+  var ICON = function (n) { return '<span class="ic" style="--i:url(../../asset/icon/lucide/' + n + '.svg)" aria-hidden="true"></span>'; };
+  var OK = '<span class="tx-badge tx-badge--success">' + ICON('circle-check') + 'สำเร็จ</span>';
+  function table(s) {
+    body.parentNode.setAttribute('aria-busy', s === 'loading');
+    if (s === 'data') body.innerHTML =
+      '<tr><td>RCT20261100044</td><td>25 พ.ย. 2569</td><td>ใบเสร็จรับเงิน</td><td class="num">฿107.00</td><td>' + OK + '</td></tr>' +
+      '<tr aria-selected="true"><td>TIV20261100121</td><td>24 พ.ย. 2569</td><td>ใบกำกับภาษี</td><td class="num">฿52,430.50</td><td><span class="tx-badge tx-badge--warning">' + ICON('clock') + 'รอส่ง</span></td></tr>' +
+      '<tr><td>CN20261100007</td><td>23 พ.ย. 2569</td><td>ใบลดหนี้</td><td class="num">฿1,284.00</td><td>' + OK + '</td></tr>';
+    else if (s === 'loading') body.innerHTML = [1, 2, 3].map(function () {
+      return '<tr><td><span class="tx-skel" style="width:120px"></span></td><td><span class="tx-skel" style="width:80px"></span></td><td><span class="tx-skel" style="width:88px"></span></td><td class="num"><span class="tx-skel" style="width:72px;margin-left:auto"></span></td><td><span class="tx-skel" style="width:64px"></span></td></tr>';
+    }).join('');
+    else if (s === 'empty') body.innerHTML = '<tr><td colspan="5" style="height:auto;white-space:normal"><div class="tx-empty">' + ICON('folder') + '<b>ยังไม่มีเอกสารในช่วงนี้</b><p>ลองเปลี่ยนช่วงวันที่ หรือสร้างเอกสารใบแรก</p><button class="tx-btn tx-btn--secondary tx-btn--sm" type="button">ล้างตัวกรอง</button></div></td></tr>';
+    else body.innerHTML = '<tr><td colspan="5" style="height:auto;white-space:normal;padding:16px"><div class="tx-alert" role="alert">' + ICON('circle-alert') + '<span>โหลดข้อมูลไม่สำเร็จ <a class="tx-link" href="#c7" style="margin-left:8px">ลองใหม่</a></span></div></td></tr>';
+  }
+  table('data');
+})();
+</script>
+</body>
+</html>

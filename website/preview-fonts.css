@@ -1,0 +1,9 @@
+/* ══════════════════════════════════════════════════════════════════════
+   LOCAL PREVIEW ONLY — do NOT paste into Thrive.
+   Thrive registers each Gofive weight as its own font family; this file
+   recreates those families locally so wp/ fragments can be previewed.
+   ══════════════════════════════════════════════════════════════════════ */
+@font-face { font-family:'gofive-text';   src:url('fonts/Gofive-Text.woff2')      format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'gofive-medium'; src:url('fonts/Gofive-Medium.woff2')    format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'gofive-bold';   src:url('fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'gofive-bold';   src:url('fonts/Gofive-Bold.woff2')      format('woff2'); font-weight:700; font-display:swap; }

@@ -1,0 +1,3 @@
+{
+  "_comment": "One entry per page that gets a wp/ handoff; run python3 tools/wp-handoff.py <page>. Example: \"etaxgo-home\": { \"wrapper\": \".eh-page\", \"prefix\": \"eh\", \"langs\": [\"th\", \"en\"], \"strip\": [\"#loader\", \"nav.site-nav\", \"footer.site-footer\"] }"
+}
