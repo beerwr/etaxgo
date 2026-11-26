@@ -6,10 +6,11 @@
 <title>Oops! We Lost · eTaxGo</title>
 <meta name="robots" content="noindex">
 <style>
-  @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
-  @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
   @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-  :root{ --ink:#252F40; --ink-body:rgba(37,47,64,.68); --red:#EB1C26; }
+  @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+  @font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  :root{ --ink:#252F40; --ink-body:rgba(37,47,64,.68); --red-text:#C4161F; --red-text-hover:#9B0F17; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100dvh;display:grid;place-items:center;
@@ -19,10 +20,14 @@
   }
   .art{display:block;width:min(735px,90%);height:auto;margin:0 auto}
   .copy{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:27px}
-  h1{font-weight:700;font-size:clamp(32px,6vw,50px);line-height:1.2}
-  p{max-width:440px;font-weight:400;font-size:clamp(16px,3vw,20px);line-height:1.5;color:var(--ink-body)}
-  p a{color:var(--red);text-decoration:none;text-underline-position:from-font;white-space:nowrap;font-weight:600;transition:color .15s ease}
-  p a:hover,p a:focus-visible{color:#C71F22;text-decoration:underline}
+  h1{font-weight:700;font-size:32px;line-height:1.2}
+  p{max-width:440px;font-weight:400;font-size:16px;line-height:1.5;color:var(--ink-body);text-wrap:balance}
+  p a{color:var(--red-text);text-decoration:none;text-underline-position:from-font;white-space:nowrap;font-weight:600;transition:color .15s ease}
+  p a:hover,p a:focus-visible{color:var(--red-text-hover);text-decoration:underline}
+  p a:focus-visible{outline:2px solid #EB1C26;outline-offset:2px;border-radius:2px}
+  @media (min-width:640px){ h1{font-size:40px} p{font-size:18px} }
+  @media (min-width:1024px){ h1{font-size:50px} p{font-size:20px} }
+  @media (prefers-reduced-motion:reduce){ p a{transition:none} }
 </style>
 </head>
 <body>

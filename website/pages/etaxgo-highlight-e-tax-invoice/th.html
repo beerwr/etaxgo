@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) ครบในระบบเดียว · eTaxGo</title>
+<meta name="description" content="eTaxGo จัดทำ ลงลายมือชื่อดิจิทัล ส่งให้ลูกค้า และนำส่งกรมสรรพากรให้อัตโนมัติ ผู้ให้บริการระดับ Service Provider Advanced ขอคำปรึกษาฟรี พร้อม Demo ออนไลน์">
+<link rel="icon" href="../../asset/etaxgo/brand/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../asset/etaxgo/brand/logo/apple-touch-icon.png">
+<style>
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+/* ── Tokens: copied from website/pages/design-system/tokens.css (v2.0) ── */
+:root {
+  /* ── F1.2 Color · primitives ─────────────────────────────────────── */
+  --red-50:  #FDE8E9;  /* app --brand-light · tints, active nav, count chips */
+  --red-500: #EB1C26;  /* brand (user + app) · white 4.44 = large text only */
+  --red-700: #C4161F;  /* app --brand-dark · hover · white 6.03 · red text < 24px */
+  --red-800: #9B0F17;  /* app --brand-darkest · pressed · white 8.49 */
+
+  --slate-900: #0F172A;  /* app --ink · 17.85 · 17.06 on slate-50 */
+  --slate-600: #475569;  /* app --ink-sub · 7.58 · 7.24 on slate-50 */
+  --gray-500:  #6B7280;  /* app --ink-mute · 4.83 · 4.62 on slate-50 · 4.41 on slate-100 (don't) */
+  --gray-400:  #9CA3AF;  /* disabled text only */
+  --slate-300: #CBD5E1;  /* strong rule */
+  --gray-200:  #E5E7EB;  /* app --border · 1.24 */
+  --slate-100: #F1F5F9;  /* table head, chips, sunk */
+  --slate-50:  #F8FAFC;  /* app --surface · page/section background */
+  --white:     #FFFFFF;  /* app --card */
+
+  --green-700: #047857;  --green-50: #CCF3E9;  /* app bg; text darkened from app #00C291 (1.92) → 4.59 */
+  --amber-800: #92400E;  --amber-50: #FEF3C7;  /* 6.37 */
+  --red-dng-700: #B91C1C; --red-dng-50: #FEE2E2; /* danger 5.30 · app --destructive #EF4444 is 3.76, icons only */
+  --blue-700:  #1D4ED8;  --blue-50:  #DBEAFE;  /* 5.49 */
+
+  /* ── F1.2 Color · semantic (components use ONLY these) ───────────── */
+  --c-bg:            var(--white);
+  --c-bg-subtle:     var(--slate-50);       /* alternate sections, app canvas */
+  --c-bg-sunk:       var(--slate-100);      /* table head, pressed rows, skeleton */
+  --c-surface:       var(--white);          /* cards sit on bg-subtle with --shadow-card */
+  --c-overlay-scrim: rgba(15,23,42,.48);
+
+  --c-text:          var(--slate-900);
+  --c-text-2:        var(--slate-600);
+  --c-text-muted:    var(--gray-500);
+  --c-text-disabled: var(--gray-400);       /* disabled only: exempt from AA */
+  --c-text-on-accent:#FFFFFF;
+
+  --c-border:        var(--gray-200);       /* card, tile, table, input (as the app) */
+  --c-border-strong: var(--slate-300);      /* input hover, secondary button hover */
+  --c-border-input:  var(--gray-200);       /* app value · 1.24 < 3:1, accepted as the app (user, 2026-11-26) */
+
+  --c-accent:        var(--red-500);
+  --c-accent-hover:  var(--red-700);
+  --c-accent-press:  var(--red-800);
+  --c-accent-text:   var(--red-700);        /* red text and links under 24px */
+  --c-accent-tint:   var(--red-50);
+  --c-accent-ring:   rgba(235,28,38,.12);   /* app input focus halo */
+
+  --c-success: var(--green-700);   --c-success-bg: var(--green-50);
+  --c-warning: var(--amber-800);   --c-warning-bg: var(--amber-50);
+  --c-danger:  var(--red-dng-700); --c-danger-bg:  var(--red-dng-50);
+  --c-info:    var(--blue-700);    --c-info-bg:    var(--blue-50);
+
+  --c-focus: var(--red-500);       /* focus outline: brand red (app), 4.44 on white ≥ 3:1 */
+
+  /* inverse surface: footer and one closing CTA band only */
+  --c-inverse-bg:     var(--slate-900);
+  --c-inverse-text:   #FFFFFF;              /* 17.85 */
+  --c-inverse-text-2: var(--slate-300);     /* 12.02 */
+  --c-inverse-muted:  #94A3B8;              /* 6.96 */
+  --c-inverse-border: rgba(255,255,255,.12);
+  --c-inverse-focus:  #FFFFFF;
+
+  /* links */
+  --c-link:        var(--c-accent-text);
+  --c-link-hover:  var(--red-800);
+  --link-offset:   3px;
+
+  /* ── F1.3 Typography ─────────────────────────────────────────────── */
+  --font-sans: 'Gofive', 'Noto Sans Thai', system-ui, sans-serif;   /* same stack as the app */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;  /* code samples only */
+
+  /* size / line-height pairs, fixed per breakpoint (marketing scale; the app's 20/30 h = our h4-lg) */
+  --fs-display: 48px; --lh-display: 64px;   /* hero H1 · tablet 40/56 · mobile 32/44 */
+  --fs-h1: 40px;      --lh-h1: 56px;        /* section header · tablet 32/44 · mobile 26/36 */
+  --fs-h2: 32px;      --lh-h2: 44px;        /* tablet 26/36 · mobile 24/34 */
+  --fs-h3: 24px;      --lh-h3: 32px;
+  --fs-h4: 20px;      --lh-h4: 30px;        /* app card/page title */
+  --fs-body-lg: 18px; --lh-body-lg: 28px;
+  --fs-body: 16px;    --lh-body: 24px;
+  --fs-sm: 14px;      --lh-sm: 21px;        /* app UI text: buttons, inputs, tables */
+  --fs-xs: 12px;      --lh-xs: 18px;
+  --fs-stat: 28px;    --lh-stat: 36px;      /* figures in stat tiles */
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --ls-label: .08em;    /* uppercase English eyebrows only */
+  --ls-tight: -.01em;   /* display, h1, h2 (app h: -0.2px at 20px) */
+
+  --measure: 680px;        /* max width of running text */
+  --measure-narrow: 560px; /* section descriptions, hero lead */
+  --para-gap: 16px;
+
+  /* ── F2.2 Spacing (empeo, 4px base) ──────────────────────────────── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --sp-20: 80px; --sp-30: 120px; --sp-45: 180px;
+
+  /* ── F2.4 Layout (empeo) ─────────────────────────────────────────── */
+  --container: 1280px;     /* 1200px content measure */
+  --gutter: 40px;          /* 16px under 640 */
+  --grid-gap: 24px;        /* 20 tablet · 16 mobile */
+  --sec-pad: 180px;        /* 120 tablet · 80 mobile */
+  --card-pad: 24px;        /* 20 under 640 */
+  --row-h: 56px;           /* table row (app ~60) */
+  --nav-h: 72px;           /* sticky navbar · 64 under 1024 */
+  --scroll-offset: 96px;   /* = nav-h + 24 · scroll-margin-top for anchors */
+
+  /* ── F2.5 Media ratios ───────────────────────────────────────────── */
+  --ratio-wide: 16 / 9;    /* product screenshots, video */
+  --ratio-std: 4 / 3;      /* feature split visuals */
+  --ratio-square: 1 / 1;   /* icons, avatars, logos */
+  --ratio-og: 1200 / 630;  /* social share images */
+
+  /* ── F3.1 Radius (app) ───────────────────────────────────────────── */
+  --r-xs: 4px;     /* checkbox, small tag */
+  --r-md: 8px;     /* app --radius-input · button, input, tile, tab chip */
+  --r-lg: 10px;    /* app --radius · card, table, modal, screenshot frame */
+  --r-xl: 16px;    /* large feature panels, hero visual */
+  --r-round: 999px;/* badges, count chips, avatar, radio */
+
+  /* ── F3.2 Elevation (app) ────────────────────────────────────────── */
+  --line: 1px solid var(--c-border);
+  --shadow-card:    0 0 12px rgba(0,0,0,.10);         /* app --shadow-card · resting cards */
+  --shadow-hover:   0 8px 24px rgba(15,23,42,.10);    /* linked card hover */
+  --shadow-float:   0 8px 24px rgba(15,23,42,.12);    /* menus, popovers, toasts */
+  --shadow-overlay: 0 24px 64px rgba(15,23,42,.20);   /* modal, drawer */
+
+  /* ── F3.3 Motion ─────────────────────────────────────────────────── */
+  --dur-fast: 120ms;   /* hover, press, colour */
+  --dur-base: 180ms;   /* tabs, toggles, card lift */
+  --dur-slow: 280ms;   /* modal, drawer, reveal */
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+
+  /* ── F4.1 Focus ──────────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--c-focus);
+  --focus-offset: 2px;
+
+  /* ── F3.4 Layers ─────────────────────────────────────────────────── */
+  --z-sticky: 10; --z-nav: 50; --z-menu: 60; --z-overlay: 100; --z-toast: 200;
+}
+
+/* F2.1 Breakpoints (media queries can't read variables; these are the only values):
+   mobile < 640 · tablet 640–1023 · desktop ≥ 1024 · wide ≥ 1280 */
+@media (max-width: 1023px) {
+  :root { --grid-gap: 20px; --sec-pad: 120px; --nav-h: 64px; --scroll-offset: 88px; }
+}
+@media (max-width: 639px) {
+  :root { --gutter: 16px; --grid-gap: 16px; --sec-pad: 80px; --card-pad: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+/* ═══════════════ Base ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--c-text);background:var(--c-bg);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+ul,ol{list-style:none}
+.nb{white-space:nowrap}
+h1,h2,h3,summary,blockquote,.usecase__pain,.lead__sub,.tx-stat span,.foot__parent,.cta p,.tx-sechead p{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:var(--z-toast);background:var(--c-surface);padding:10px 16px;border-radius:var(--r-md);box-shadow:var(--shadow-float);font-weight:600;color:var(--c-text)}
+.skip:focus{top:12px;outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+[id]{scroll-margin-top:var(--scroll-offset)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* icons (Lucide, CSS mask) */
+.ic{display:inline-block;width:20px;height:20px;flex-shrink:0;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-arrow-right{--i:url(../../asset/icon/lucide/arrow-right.svg)}
+.i-badge-check{--i:url(../../asset/icon/lucide/badge-check.svg)}
+.i-building{--i:url(../../asset/icon/lucide/building-2.svg)}
+.i-check{--i:url(../../asset/icon/lucide/circle-check.svg)}
+.i-chevron-down{--i:url(../../asset/icon/lucide/chevron-down.svg)}
+.i-alert{--i:url(../../asset/icon/lucide/circle-alert.svg)}
+.i-file-check{--i:url(../../asset/icon/lucide/file-check.svg)}
+.i-lock{--i:url(../../asset/icon/lucide/lock-keyhole.svg)}
+.i-mail{--i:url(../../asset/icon/lucide/mail.svg)}
+.i-map-pin{--i:url(../../asset/icon/lucide/map-pin.svg)}
+.i-menu{--i:url(../../asset/icon/lucide/menu.svg)}
+.i-phone{--i:url(../../asset/icon/lucide/phone.svg)}
+.i-plug{--i:url(../../asset/icon/lucide/plug.svg)}
+.i-refresh{--i:url(../../asset/icon/lucide/refresh-cw.svg)}
+.i-scroll{--i:url(../../asset/icon/lucide/scroll-text.svg)}
+.i-send{--i:url(../../asset/icon/lucide/send.svg)}
+.i-shield{--i:url(../../asset/icon/lucide/shield-check.svg)}
+.i-cart{--i:url(../../asset/icon/lucide/shopping-cart.svg)}
+.i-workflow{--i:url(../../asset/icon/lucide/workflow.svg)}
+.i-x{--i:url(../../asset/icon/lucide/x.svg)}
+.i-headset{--i:url(../../asset/icon/lucide/headset.svg)}
+
+/* ═══════════════ DS components used on this page (copied from the Design Library) ═══════════════ */
+.tx-container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.tx-section{padding:var(--sec-pad) 0}
+.tx-section--subtle{background:var(--c-bg-subtle)}
+
+.tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text)}
+.tx-sechead{max-width:var(--measure)}
+.tx-sechead--center{margin:0 auto;text-align:center}
+.tx-sechead h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
+.tx-sechead h2 em{font-style:normal;color:var(--c-accent)}
+.tx-sechead p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure-narrow)}
+.tx-sechead--center p{margin-left:auto;margin-right:auto}
+.tx-sechead + *{margin-top:var(--sp-12)}
+
+.tx-link{color:var(--c-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--link-offset);transition:color var(--dur-fast)}
+.tx-link:hover{color:var(--c-link-hover);text-decoration-thickness:2px}
+.tx-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:2px}
+
+.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
+  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);
+  text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-btn .ic{width:18px;height:18px}
+.tx-btn--lg{--h:48px;--px:24px;--fs:var(--fs-body)}
+.tx-btn--primary{background:var(--c-accent);color:var(--c-text-on-accent)}
+.tx-btn--primary:hover{background:var(--c-accent-hover)}
+.tx-btn--primary:active{background:var(--c-accent-press)}
+.tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+.tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
+.tx-btn--secondary:active{background:var(--c-bg-sunk)}
+.tx-btn--ghost{background:transparent;color:var(--c-text-2)}
+.tx-btn--ghost:hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.tx-btn--icon{width:var(--h);padding:0}
+.tx-btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-btn.is-loading{color:transparent;pointer-events:none}
+.tx-btn.is-loading .ic{visibility:hidden}
+.tx-btn.is-loading::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:tx-spin .7s linear infinite}
+@keyframes tx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .tx-btn.is-loading::after{animation:none} }
+
+.tx-inverse{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+.tx-inverse .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tx-inverse .tx-btn--secondary:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.tx-inverse .tx-btn:focus-visible,.tx-inverse .tx-link:focus-visible{outline-color:var(--c-inverse-focus)}
+.tx-inverse .tx-link{color:#fff}
+.tx-inverse .tx-link:hover{color:#fff}
+
+.tx-field{display:grid;gap:6px;width:100%}
+.tx-label{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:500;color:var(--c-text)}
+.tx-label .req{color:var(--c-accent-text);margin-left:2px}
+.tx-input{width:100%;height:40px;padding:0 12px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.tx-input::placeholder{color:var(--c-text-muted)}
+.tx-input:hover{border-color:var(--c-border-strong)}
+.tx-input:focus-visible{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 3px var(--c-accent-ring)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 3px rgba(185,28,28,.12)}
+.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tx-select{appearance:none;padding-right:40px;background:var(--c-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right 12px center/16px no-repeat}
+.tx-error{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-danger);font-weight:500}
+.tx-error[hidden]{display:none}
+.tx-error .ic{width:14px;height:14px;margin-top:2px}
+.tx-check{display:inline-flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);line-height:var(--lh-sm);cursor:pointer;min-height:24px}
+.tx-check input{appearance:none;flex-shrink:0;width:18px;height:18px;margin-top:1px;border:1px solid var(--c-border-strong);border-radius:var(--r-xs);background:var(--c-surface);display:grid;place-items:center;cursor:pointer;transition:background-color var(--dur-fast),border-color var(--dur-fast)}
+.tx-check input:hover{border-color:var(--c-accent)}
+.tx-check input:checked{background:var(--c-accent);border-color:var(--c-accent)}
+.tx-check input[type="checkbox"]:checked::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.tx-check input:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-check input[aria-invalid="true"]{border-color:var(--c-danger)}
+
+.tx-card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow-card);display:block;color:inherit;text-decoration:none}
+.tx-card--feature{padding:var(--card-pad)}
+.tx-card--feature h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;margin-top:16px}
+.tx-card--feature p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center}
+.tx-icobox .ic{width:22px;height:22px}
+.tx-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--grid-gap)}
+.tx-tiles{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:var(--grid-gap)}
+.tx-tile{border:var(--line);border-radius:var(--r-md);padding:24px 12px;text-align:center}
+.tx-stat b{display:block;font-size:var(--fs-stat);line-height:var(--lh-stat);font-weight:700;font-variant-numeric:tabular-nums}
+.tx-stat span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted);margin-top:4px}
+
+.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
+.tx-badge .ic{width:14px;height:14px}
+.tx-badge--brand{color:var(--c-accent-text);background:var(--c-accent-tint)}
+
+.tx-checks{display:grid;gap:8px}
+.tx-checks li{position:relative;padding-left:28px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.tx-checks li::before{content:'';position:absolute;top:2px;left:0;width:18px;height:18px;background:var(--c-success);-webkit-mask:url(../../asset/icon/lucide/circle-check.svg) center/contain no-repeat;mask:url(../../asset/icon/lucide/circle-check.svg) center/contain no-repeat}
+
+.tx-alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-alert--success{background:var(--c-success-bg);color:var(--c-success)}
+.tx-alert > span:last-child{color:var(--c-text)}
+
+/* ── Navbar (C6) ── */
+.tx-nav{position:sticky;top:0;z-index:var(--z-nav);background:var(--c-surface);border-bottom:var(--line)}
+.tx-nav__in{display:flex;align-items:center;gap:32px;height:var(--nav-h)}
+.tx-nav__logo{display:block;border-radius:var(--r-xs)}
+.tx-nav__logo img{height:28px;width:auto}
+.tx-nav__logo:focus-visible{outline:var(--focus-ring);outline-offset:4px}
+.tx-nav__links{display:flex;gap:4px;flex:1}
+.tx-nav__links a{position:relative;display:flex;align-items:center;height:var(--nav-h);padding:0 12px;font-size:var(--fs-sm);font-weight:500;color:var(--c-text-2);text-decoration:none;transition:color var(--dur-fast)}
+.tx-nav__links a::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--c-accent);transform:scaleX(0);transition:transform var(--dur-base) var(--ease-out)}
+.tx-nav__links a:hover{color:var(--c-text)}
+.tx-nav__links a:hover::after{transform:none}
+.tx-nav__links a:focus-visible{outline:var(--focus-ring);outline-offset:-4px;border-radius:var(--r-md)}
+.tx-nav__end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.tx-nav__menu{display:none}
+.tx-nav__panel{display:none}
+
+/* ═══════════════ Page: etaxgo-highlight-e-tax-invoice ═══════════════ */
+
+/* Hero: copy + lead form side by side from 1024 */
+.hero{padding:var(--sp-20) 0 var(--sp-30)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:64px;align-items:start}
+.hero h1{font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--ls-tight);margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--c-accent)}
+.hero__lead{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2);margin-top:16px;max-width:var(--measure-narrow)}
+.hero .tx-checks{margin-top:24px;gap:12px}
+.hero .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text)}
+.hero .tx-checks li::before{top:3px}
+.hero__trust{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px;padding-top:24px;border-top:var(--line)}
+.hero__trust li{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.hero__trust li b{display:block;color:var(--c-text);font-weight:600}
+.hero__trust .ic{width:20px;height:20px;color:var(--c-accent)}
+
+.lead{padding:32px}
+.lead h2{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.lead__sub{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.lead form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.lead .tx-field--full{grid-column:1 / -1}
+.lead .tx-check{grid-column:1 / -1;color:var(--c-text-2)}
+.lead .tx-btn{grid-column:1 / -1;width:100%}
+.lead__note{grid-column:1 / -1;display:flex;justify-content:center;gap:6px;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);text-align:center}
+.lead__done{margin-top:24px}
+.lead__done[hidden]{display:none}
+.lead__done b{display:block;color:var(--c-text);font-weight:600}
+
+/* Stats */
+.stats{padding:var(--sp-20) 0}
+.stats__note{text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted);margin-top:24px}
+
+/* Use cases: 4 cards → 4 at ≥1280, 2×2 below, 1 on mobile */
+.usecases,.steps{--cols:4}
+.standards,.onboard{--cols:3}
+.usecase{display:flex;flex-direction:column}
+.usecase__pain{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted);margin-top:6px}
+.usecase .tx-checks{margin-top:16px;padding-top:16px;border-top:var(--line)}
+
+/* How it works */
+.steps{counter-reset:s}
+.step{position:relative}
+.step__n{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-round);background:var(--c-accent-tint);color:var(--c-accent-text);font-weight:700;font-variant-numeric:tabular-nums}
+.step h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;margin-top:16px}
+.step p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.law{margin-top:var(--sp-12);border:var(--line);border-radius:var(--r-lg);padding:24px}
+.law h3{display:flex;align-items:center;gap:8px;font-size:var(--fs-body);line-height:var(--lh-body);font-weight:700}
+.law h3 .ic{color:var(--c-accent)}
+.law dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.law dl div{padding:16px;border-radius:var(--r-md);background:var(--c-bg-subtle)}
+.law dt{font-weight:600}
+.law dd{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:2px}
+
+/* Testimonial */
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.voice__quotes{display:grid;gap:16px}
+.voice__quotes blockquote{padding:20px 24px;border:var(--line);border-left:3px solid var(--c-accent);border-radius:var(--r-md);font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:500}
+.voice__who{display:flex;align-items:center;gap:12px;margin-top:8px}
+.voice__avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-round);background:var(--c-bg-sunk);color:var(--c-text);font-weight:700}
+.voice__who b{display:block;font-weight:600}
+.voice__who b + span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
+.voice__support{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* Onboarding */
+.onboard .tx-card--feature h3{margin-top:16px}
+.onboard__docs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* FAQ */
+.faq{max-width:840px;margin-left:auto;margin-right:auto}
+.faq details{border-bottom:var(--line)}
+.faq details:first-child{border-top:var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 4px;cursor:pointer;list-style:none;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;border-radius:var(--r-md)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--c-accent-text)}
+.faq summary:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.faq summary .ic{color:var(--c-text-muted);transition:transform var(--dur-base) var(--ease-out)}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq details p{padding:0 4px 24px;color:var(--c-text-2);max-width:var(--measure)}
+
+/* Closing CTA band (inverse) */
+.cta{padding:var(--sp-20) 0;text-align:center}
+.cta h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight)}
+.cta p{color:var(--c-inverse-text-2);margin:12px auto 0;max-width:var(--measure-narrow)}
+.cta__btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* Footer (inverse) */
+.foot{border-top:1px solid var(--c-inverse-border);padding:48px 0}
+.foot__in{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.foot__logo{display:inline-block;border-radius:var(--r-xs)}
+.foot__logo img{height:28px;width:auto}
+.foot__logo:focus-visible{outline:2px solid var(--c-inverse-focus);outline-offset:4px}
+.foot__parent{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-muted);margin-top:12px;max-width:360px}
+.foot__contact{display:grid;gap:10px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2)}
+.foot__contact li{display:flex;gap:10px;align-items:flex-start}
+.foot__contact .ic{width:18px;height:18px;margin-top:2px;color:var(--c-inverse-muted)}
+.foot__contact a{color:var(--c-inverse-text-2);text-decoration:none;border-radius:2px}
+.foot__contact a:hover{color:#fff;text-decoration:underline;text-underline-offset:var(--link-offset)}
+.foot__contact a:focus-visible{outline:2px solid var(--c-inverse-focus);outline-offset:2px}
+.foot__copy{margin-top:32px;padding-top:24px;border-top:1px solid var(--c-inverse-border);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-inverse-muted)}
+
+/* ═══════════════ Breakpoints ═══════════════ */
+@media (max-width: 1279px){
+  .usecases{--cols:2}
+}
+@media (max-width: 1023px){
+  :root{--fs-display:40px;--lh-display:56px;--fs-h1:32px;--lh-h1:44px;--fs-h2:26px;--lh-h2:36px}
+  .tx-nav__links,.tx-nav__phone{display:none}
+  .tx-nav__menu{display:inline-flex}
+  .tx-nav__panel{position:absolute;left:0;right:0;top:100%;background:var(--c-surface);border-bottom:var(--line);box-shadow:var(--shadow-float);padding:8px var(--gutter) 16px}
+  .tx-nav__panel.is-open{display:block}
+  .tx-nav__panel a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;font-weight:500;color:var(--c-text);text-decoration:none;border-radius:var(--r-md)}
+  .tx-nav__panel a:hover{background:var(--c-bg-subtle)}
+  .tx-nav__panel a:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
+  .tx-nav__panel a .ic{width:18px;height:18px;color:var(--c-text-muted)}
+  .hero{padding:var(--sp-16) 0 var(--sp-20)}
+  .hero__grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero__copy{max-width:680px}
+  .lead{max-width:640px}
+  .steps{--cols:2}
+  .law dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .standards{--cols:2}
+  .voice{grid-template-columns:minmax(0,1fr);gap:40px}
+  .onboard{--cols:3}
+}
+@media (max-width: 767px){
+  .onboard{--cols:1}
+}
+@media (max-width: 639px){
+  :root{--fs-display:32px;--lh-display:44px;--fs-h1:26px;--lh-h1:36px;--fs-h2:24px;--lh-h2:34px}
+  .tx-nav__cta{display:none}
+  .hero{padding:var(--sp-10) 0 var(--sp-16)}
+  .hero__lead{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .lead{padding:24px 20px}
+  .lead form{grid-template-columns:minmax(0,1fr)}
+  .stats{padding:var(--sp-16) 0}
+  .tx-tiles{--cols:2}
+  .tx-stat b{font-size:24px;line-height:32px}
+  .usecases,.steps,.standards{--cols:1}
+  .law dl{grid-template-columns:minmax(0,1fr)}
+  .voice__quotes blockquote{font-size:var(--fs-body);line-height:var(--lh-body);padding:16px 20px}
+  .faq summary{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .cta__btns .tx-btn{width:min(280px,100%)}
+  .cta__btns{flex-direction:column;align-items:center}
+  .foot__in{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#lead">ข้ามไปที่ฟอร์มขอคำปรึกษา</a>
+
+<header class="tx-nav">
+  <div class="tx-container tx-nav__in">
+    <a class="tx-nav__logo" href="https://www.etaxgo.com/" aria-label="eTaxGo หน้าแรก">
+      <img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="109" height="28" alt="eTaxGo">
+    </a>
+    <nav class="tx-nav__links" aria-label="ส่วนต่าง ๆ ของหน้า">
+      <a href="#usecases">เหมาะกับใคร</a>
+      <a href="#how">ทำงานอย่างไร</a>
+      <a href="#standards">มาตรฐาน</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </nav>
+    <div class="tx-nav__end">
+      <a class="tx-btn tx-btn--ghost tx-nav__phone" href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
+      <a class="tx-btn tx-btn--primary tx-nav__cta" href="#lead" data-focus-form>ขอคำปรึกษาฟรี</a>
+      <button class="tx-btn tx-btn--ghost tx-btn--icon tx-nav__menu" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="เปิดเมนู"><span class="ic i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <nav class="tx-nav__panel" id="navPanel" aria-label="เมนู">
+    <a href="#usecases">เหมาะกับใคร</a>
+    <a href="#how">ทำงานอย่างไร</a>
+    <a href="#standards">มาตรฐาน</a>
+    <a href="#faq">คำถามที่พบบ่อย</a>
+    <a href="#lead" data-focus-form>ขอคำปรึกษาฟรี</a>
+    <a href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
+  </nav>
+</header>
+
+<main>
+  <!-- ═══ Hero + lead form ═══ -->
+  <section class="hero tx-section--subtle" id="top" aria-labelledby="hero-h1">
+    <div class="tx-container hero__grid">
+      <div class="hero__copy">
+        <span class="tx-badge tx-badge--brand"><span class="ic i-badge-check" aria-hidden="true"></span>ETDA · Service Provider Advanced</span>
+        <h1 id="hero-h1">ออกใบกำกับภาษีอิเล็กทรอนิกส์ <em><span class="nb">ครบ จบ</span> ในระบบเดียว</em></h1>
+        <p class="hero__lead">eTaxGo จัดทำใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) และใบรับอิเล็กทรอนิกส์ (e-Receipt) ลงลายมือชื่อดิจิทัล ส่งให้ลูกค้า และนำส่ง<span class="nb">กรมสรรพากร</span>ให้อัตโนมัติ สำหรับธุรกิจตั้งแต่ <span class="nb">SME ถึงองค์กรขนาดใหญ่</span></p>
+        <ul class="tx-checks">
+          <li>ใบกำกับภาษี ใบเสร็จรับเงิน ใบเพิ่มหนี้ <span class="nb">ใบลดหนี้ ครบในที่เดียว</span></li>
+          <li>เชื่อมระบบบัญชีหรือ ERP, Shopee, <span class="nb">Lazada และ LINE ได้</span></li>
+          <li>นำส่งสรรพากรอัตโนมัติ พร้อม<span class="nb">จัดเก็บเอกสารไม่จำกัด</span></li>
+        </ul>
+        <ul class="hero__trust">
+          <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>มาตรฐานความปลอดภัยข้อมูล</span></li>
+          <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b class="num">10+ ปี</b>ให้บริการ e-Tax</span></li>
+        </ul>
+      </div>
+
+      <div class="tx-card lead" id="lead">
+        <h2 id="lead-h">ขอคำปรึกษาฟรี</h2>
+        <p class="lead__sub">ฝากข้อมูลไว้ ทีมผู้เชี่ยวชาญ e-Tax จะติดต่อกลับเพื่อประเมินระบบที่เหมาะกับธุรกิจของคุณ</p>
+        <form id="leadForm" novalidate aria-labelledby="lead-h">
+          <div class="tx-field tx-field--full">
+            <label class="tx-label" for="f-name">ชื่อ-นามสกุล<span class="req" aria-hidden="true">*</span></label>
+            <input class="tx-input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="tx-error" id="e-name" hidden><span class="ic i-alert" aria-hidden="true"></span>กรุณากรอกชื่อ-นามสกุล</p>
+          </div>
+          <div class="tx-field">
+            <label class="tx-label" for="f-phone">เบอร์โทรศัพท์<span class="req" aria-hidden="true">*</span></label>
+            <input class="tx-input tx-input--num" id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required pattern="0[0-9]{8,9}" aria-describedby="e-phone">
+            <p class="tx-error" id="e-phone" hidden><span class="ic i-alert" aria-hidden="true"></span>กรอกเบอร์โทร 9–10 หลัก ขึ้นต้นด้วย 0</p>
+          </div>
+          <div class="tx-field">
+            <label class="tx-label" for="f-email">อีเมลบริษัท<span class="req" aria-hidden="true">*</span></label>
+            <input class="tx-input" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p class="tx-error" id="e-email" hidden><span class="ic i-alert" aria-hidden="true"></span>กรอกอีเมลให้ครบ เช่น name@company.com</p>
+          </div>
+          <div class="tx-field">
+            <label class="tx-label" for="f-company">ชื่อบริษัท<span class="req" aria-hidden="true">*</span></label>
+            <input class="tx-input" id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+            <p class="tx-error" id="e-company" hidden><span class="ic i-alert" aria-hidden="true"></span>กรุณากรอกชื่อบริษัท</p>
+          </div>
+          <div class="tx-field">
+            <label class="tx-label" for="f-volume">จำนวนเอกสารต่อเดือน</label>
+            <select class="tx-input tx-select" id="f-volume" name="volume">
+              <option value="">ไม่แน่ใจ</option>
+              <option>น้อยกว่า 100 ฉบับ</option>
+              <option>100–1,000 ฉบับ</option>
+              <option>1,001–10,000 ฉบับ</option>
+              <option>มากกว่า 10,000 ฉบับ</option>
+            </select>
+          </div>
+          <label class="tx-check">
+            <input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent">
+            <span>ยินยอมให้ eTaxGo (Gofive) ติดต่อกลับและใช้ข้อมูลตาม<a class="tx-link" href="https://www.etaxgo.com/privacy-policy/" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว<span class="sr-only"> (เปิดในแท็บใหม่)</span></a></span>
+          </label>
+          <p class="tx-error tx-field--full" id="e-consent" hidden><span class="ic i-alert" aria-hidden="true"></span>กรุณาติ๊กยินยอมก่อนส่งข้อมูล</p>
+          <button class="tx-btn tx-btn--primary tx-btn--lg" type="submit">ขอคำปรึกษาฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></button>
+          <p class="lead__note">ไม่มีค่าใช้จ่าย · มี Demo ออนไลน์ · จ.–ศ. <span class="num nb">09:00–18:00 น.</span></p>
+        </form>
+        <div class="tx-alert tx-alert--success lead__done" id="leadDone" role="status" tabindex="-1" hidden>
+          <span class="ic i-check" aria-hidden="true"></span>
+          <span><b>ได้รับข้อมูลเรียบร้อยแล้ว</b>ทีมงาน eTaxGo จะติดต่อกลับในเวลาทำการ (จ.–ศ. <span class="num nb">09:00–18:00 น.</span>) หากต้องการคุยทันที โทร <a class="tx-link num nb" href="tel:027845855">02-784-5855</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Stats ═══ -->
+  <section class="stats" aria-label="ตัวเลขการให้บริการ">
+    <div class="tx-container">
+      <ul class="tx-tiles">
+        <li class="tx-tile tx-stat"><b>10+</b><span>ปีในการให้บริการ</span></li>
+        <li class="tx-tile tx-stat"><b>100+</b><span>องค์กรที่ไว้วางใจ</span></li>
+        <li class="tx-tile tx-stat"><b>1.5M</b><span>ธุรกรรมต่อเดือน</span></li>
+        <li class="tx-tile tx-stat"><b>150M</b><span>ธุรกรรมที่ดำเนินการแล้ว</span></li>
+      </ul>
+      <p class="stats__note">ให้บริการธุรกิจหลากหลายอุตสาหกรรม: ธนาคาร ประกันภัย ค้าปลีก การผลิต การศึกษา <span class="nb">และการดูแลสุขภาพ</span></p>
+    </div>
+  </section>
+
+  <!-- ═══ Use cases ═══ -->
+  <section class="tx-section tx-section--subtle" id="usecases" aria-labelledby="uc-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow">ออกแบบมาสำหรับโจทย์ของคุณ</span>
+        <h2 id="uc-h">ไม่ว่าธุรกิจแบบไหน ก็ออก e-Tax <em>ในแบบที่ใช่</em></h2>
+        <p>เลือกวิธีออกเอกสารที่เข้ากับระบบงานเดิม ไม่ต้องเปลี่ยนวิธีทำงานทั้งหมด</p>
+      </div>
+      <ul class="tx-grid usecases">
+        <li class="tx-card tx-card--feature usecase">
+          <span class="tx-icobox"><span class="ic i-cart" aria-hidden="true"></span></span>
+          <h3>ร้านค้าออนไลน์</h3>
+          <p class="usecase__pain">ลูกค้าขอใบกำกับภาษี แต่แอดมินต้องออกเองทีละใบ</p>
+          <ul class="tx-checks">
+            <li>เชื่อม Shopee และ Lazada</li>
+            <li>ลูกค้าสแกน QR ขอผ่าน <span class="nb">LINE ได้เอง 24 ชม.</span></li>
+            <li>ส่งไฟล์ให้ลูกค้าทาง LINE หรืออีเมลอัตโนมัติ</li>
+          </ul>
+        </li>
+        <li class="tx-card tx-card--feature usecase">
+          <span class="tx-icobox"><span class="ic i-plug" aria-hidden="true"></span></span>
+          <h3>ฝ่ายบัญชีและ IT</h3>
+          <p class="usecase__pain">ปิดบัญชีทุกเดือน ยังต้องคีย์ใบกำกับซ้ำ</p>
+          <ul class="tx-checks">
+            <li>เชื่อม ERP ผ่าน REST API มาตรฐาน</li>
+            <li>ดึงใบกำกับจาก FlowAccount แล้วนำส่งสรรพากรอัตโนมัติ</li>
+            <li>นำเข้าจาก Excel ได้ครั้งละหลายรายการ</li>
+          </ul>
+        </li>
+        <li class="tx-card tx-card--feature usecase">
+          <span class="tx-icobox"><span class="ic i-shield" aria-hidden="true"></span></span>
+          <h3>ผู้บริหารและ Compliance</h3>
+          <p class="usecase__pain">ต้องมั่นใจว่า e-Tax ทุกฉบับถูกต้องตามข้อกำหนด</p>
+          <ul class="tx-checks">
+            <li>Service Provider Advanced รับรองโดย สพธอ.</li>
+            <li>PDF/A-3 พร้อมลายมือชื่อดิจิทัล</li>
+            <li>รับรองมาตรฐาน ISO/IEC 27001</li>
+          </ul>
+        </li>
+        <li class="tx-card tx-card--feature usecase">
+          <span class="tx-icobox"><span class="ic i-building" aria-hidden="true"></span></span>
+          <h3>หลายบริษัท หลายสาขา</h3>
+          <p class="usecase__pain">เอกสารภาษีกระจายหลายที่ ติดตามสถานะยาก</p>
+          <ul class="tx-checks">
+            <li>เพิ่มบริษัทและสาขาได้ไม่จำกัด</li>
+            <li>นำเข้า Excel <span class="nb">สูงสุด 200 รายการต่อไฟล์</span></li>
+            <li>ติดตามสถานะและ<span class="nb">ค้นหาย้อนหลังในที่เดียว</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ How it works ═══ -->
+  <section class="tx-section" id="how" aria-labelledby="how-h">
+    <div class="tx-container">
+      <div class="tx-sechead">
+        <span class="tx-eyebrow">ทำงานอย่างไร</span>
+        <h2 id="how-h">ส่งข้อมูลขายเข้ามา <em>ที่เหลือ eTaxGo จัดการให้</em></h2>
+        <p>ตั้งแต่ตรวจสอบข้อมูล ลงลายมือชื่อดิจิทัล ไปจนถึงนำส่ง<span class="nb">กรมสรรพากร</span>และจัดเก็บ</p>
+      </div>
+      <ol class="tx-grid steps">
+        <li class="step"><span class="step__n">1</span><h3>นำเข้าเอกสาร</h3><p>API, Excel, สร้างบน Portal หรือดึงจาก <span class="nb">Shopee, Lazada และ LINE</span></p></li>
+        <li class="step"><span class="step__n">2</span><h3>ตรวจสอบและแปลงข้อมูล</h3><p>ตรวจความถูกต้อง แล้วแปลงเป็น XML ตามมาตรฐานสรรพากร</p></li>
+        <li class="step"><span class="step__n">3</span><h3>ลงลายมือชื่อดิจิทัล</h3><p>รับรองเอกสารโดย Service Provider <span class="nb">ไม่ต้องลงทุนระบบ CA เอง</span></p></li>
+        <li class="step"><span class="step__n">4</span><h3>ส่งและจัดเก็บ</h3><p>ส่งลูกค้าทางอีเมล SMS หรือ LINE นำส่งสรรพากร <span class="nb">และเก็บในคลังเอกสาร</span></p></li>
+      </ol>
+      <div class="law">
+        <h3><span class="ic i-scroll" aria-hidden="true"></span>เอกสารที่รองรับตามประมวลรัษฎากร</h3>
+        <dl>
+          <div><dt>ใบกำกับภาษี</dt><dd>มาตรา 86/4</dd></div>
+          <div><dt>ใบเสร็จรับเงิน</dt><dd>มาตรา 105 ทวิ</dd></div>
+          <div><dt>ใบเพิ่มหนี้</dt><dd>มาตรา 86/9</dd></div>
+          <div><dt>ใบลดหนี้</dt><dd>มาตรา 86/10</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Standards ═══ -->
+  <section class="tx-section tx-section--subtle" id="standards" aria-labelledby="std-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow">มาตรฐานและการรับรอง</span>
+        <h2 id="std-h">ถูกต้องตามข้อกำหนดภาครัฐ <em>ตรวจสอบได้ทุกเอกสาร</em></h2>
+        <p>ผ่านการตรวจสอบตามมาตรฐานความปลอดภัยและการแลกเปลี่ยนข้อมูลอิเล็กทรอนิกส์</p>
+      </div>
+      <ul class="tx-grid standards">
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-badge-check" aria-hidden="true"></span></span><h3>Service Provider Advanced</h3><p>ผ่านการรับรองจากสำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (สพธอ.) เป็นผู้ให้บริการจัดทำ ส่งมอบ และนำส่งข้อมูล<span class="nb">อิเล็กทรอนิกส์ (ขมธอ. 21-2562)</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-lock" aria-hidden="true"></span></span><h3>ISO/IEC 27001</h3><p>ระบบบริหารความปลอดภัยของข้อมูล (ISMS) สำหรับระบบประมวลผลข้อมูล</p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-file-check" aria-hidden="true"></span></span><h3>PDF/A-3 และลายมือชื่อดิจิทัล</h3><p>รูปแบบไฟล์ตามข้อกำหนด ตรวจสอบต้นฉบับ<span class="nb">ได้ด้วยเทคโนโลยี PKI</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-send" aria-hidden="true"></span></span><h3>ebXML / AdES</h3><p>แลกเปลี่ยนข้อมูลตามข้อเสนอแนะมาตรฐาน ขมธอ. 14-2560 พร้อมลายมือชื่อแบบ Advanced</p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-workflow" aria-hidden="true"></span></span><h3>ISO/IEC 29110</h3><p>กระบวนการพัฒนาซอฟต์แวร์ตามมาตรฐาน ให้ระบบทำงานได้อย่างมีประสิทธิภาพ</p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-refresh" aria-hidden="true"></span></span><h3>อัปเดตตามเกณฑ์ใหม่</h3><p>ทีมงานปรับระบบเมื่อกรมสรรพากรเปลี่ยนเกณฑ์ <span class="nb">ไม่ต้องตามแก้เอง</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ Testimonial ═══ -->
+  <section class="tx-section" aria-labelledby="voice-h">
+    <div class="tx-container voice">
+      <div class="tx-sechead">
+        <span class="tx-eyebrow">เสียงจากลูกค้า</span>
+        <h2 id="voice-h">ทีมบัญชีใช้งานง่าย <em>และมีทีมดูแลตลอด</em></h2>
+        <p>ทีม Customer Success ดูแลตั้งแต่วางระบบจนใช้งานจริง ติดต่อได้ทั้ง Live chat และ Call center</p>
+        <div class="voice__support">
+          <span class="tx-badge"><span class="ic i-headset" aria-hidden="true"></span>Live chat</span>
+          <span class="tx-badge"><span class="ic i-phone" aria-hidden="true"></span>Call center</span>
+        </div>
+      </div>
+      <figure class="voice__quotes">
+        <blockquote>“หน้าจอการใช้งาน และ UI ของ eTaxGo ใช้งานง่าย”</blockquote>
+        <blockquote>“ประทับใจด้านการ Support ของ eTaxGo รวดเร็ว”</blockquote>
+        <blockquote>“Feature ตอบโจทย์ และครอบคลุมการใช้งาน”</blockquote>
+        <figcaption class="voice__who">
+          <span class="voice__avatar" aria-hidden="true">G</span>
+          <span><b>Salin Saweangrujithum (Gail)</b><span>Senior Accounting Manager, <span class="nb">Rocks Group</span></span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ Onboarding ═══ -->
+  <section class="tx-section tx-section--subtle" aria-labelledby="ob-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow">หลังจากฝากข้อมูล</span>
+        <h2 id="ob-h">เริ่มต้นง่าย ๆ <em>ใน 3 ขั้นตอน</em></h2>
+      </div>
+      <ol class="tx-grid onboard">
+        <li class="tx-card tx-card--feature"><span class="step__n">1</span><h3>ทีมงานติดต่อกลับ</h3><p>ผู้เชี่ยวชาญโทรสอบถามรูปแบบธุรกิจ ปริมาณเอกสาร <span class="nb">และระบบที่ใช้อยู่</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="step__n">2</span><h3>ประเมินระบบและ Demo ออนไลน์</h3><p>ดูการทำงานจริง และรับคำแนะนำแผนที่เหมาะกับ<span class="nb">ปริมาณเอกสารของคุณ</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="step__n">3</span><h3>เตรียมเอกสารและขึ้นระบบ</h3><p>ใช้เอกสารเพียงไม่กี่อย่าง</p>
+          <div class="onboard__docs">
+            <span class="tx-badge">หนังสือรับรองบริษัท</span>
+            <span class="tx-badge">ภ.พ.20</span>
+            <span class="tx-badge">สำเนาบัตรประชาชนผู้มีอำนาจลงนาม</span>
+            <span class="tx-badge">สำเนาบัตรประชาชนผู้ประสานงาน</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="tx-section" id="faq" aria-labelledby="faq-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow">FAQ</span>
+        <h2 id="faq-h">คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>ขอคำปรึกษามีค่าใช้จ่ายไหม<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>ไม่มีค่าใช้จ่าย ทีมงานจะติดต่อกลับเพื่อสอบถามความต้องการ พร้อม Demo ออนไลน์และแนะนำแผนที่เหมาะกับธุรกิจ โดยไม่มีข้อผูกมัด</p>
+        </details>
+        <details>
+          <summary>e-Tax Invoice &amp; e-Receipt ต่างจากใบกำกับภาษีกระดาษอย่างไร<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>เป็นการจัดทำ ส่งมอบ และเก็บรักษาเอกสารเป็นไฟล์อิเล็กทรอนิกส์ ลงลายมือชื่อดิจิทัลแทนการเซ็นด้วยปากกา และนำส่งข้อมูลให้กรมสรรพากร ช่วยลดค่ากระดาษ ค่าจัดส่ง และพื้นที่จัดเก็บ</p>
+        </details>
+        <details>
+          <summary>ใช้ร่วมกับโปรแกรมบัญชีหรือ ERP ที่ใช้อยู่ได้ไหม<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>ได้ eTaxGo เชื่อมต่อผ่าน REST API (JSON) ดึงเอกสารจาก FlowAccount และ Microsoft Dynamics 365 ได้ หรือจะนำเข้าจาก Excel ก็ได้เช่นกัน</p>
+        </details>
+        <details>
+          <summary>ต้องลงทุนซื้อใบรับรองหรือระบบลงลายมือชื่อเองไหม<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>ไม่จำเป็น eTaxGo ในฐานะ Service Provider จัดการลงลายมือชื่อดิจิทัลและนำส่งสรรพากรให้ครบวงจร ช่วยลดภาระค่าใช้จ่ายด้าน HSM และใบรับรองอิเล็กทรอนิกส์</p>
+        </details>
+        <details>
+          <summary>เอกสารจะถูกนำส่งกรมสรรพากรเมื่อไร<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>ตั้งค่ารอบการนำส่งได้ เช่น ส่งภายในวันที่สร้างเอกสาร ภายใน 3 วันหลังสร้าง หรือภายในวันที่ 10 ของเดือนถัดไป และติดตาม<span class="nb">สถานะการนำส่งได้ในระบบ</span></p>
+        </details>
+        <details>
+          <summary>ข้อมูลเอกสารปลอดภัยแค่ไหน<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>ระบบได้รับรองมาตรฐาน ISO/IEC 27001 และผ่านการตรวจสอบเป็นผู้ให้บริการตามข้อเสนอแนะมาตรฐาน ขมธอ. 21-2562 ว่าด้วยความมั่นคง<span class="nb">ปลอดภัยของผู้ให้บริการ</span></p>
+        </details>
+        <details>
+          <summary>ราคาเริ่มต้นเท่าไร<span class="ic i-chevron-down" aria-hidden="true"></span></summary>
+          <p>เริ่มต้น <span class="nb num">990 บาท</span>ต่อเดือน มีทั้งหมด 7 แผนตามปริมาณเอกสาร ทุกแผนรวม DocOne ระบบจัดเก็บไฟล์ PDF และ XML แบบไม่จำกัด ทีมงานช่วยแนะนำแผนที่คุ้มที่สุดให้ได้</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ Closing CTA + footer (inverse) ═══ -->
+<div class="tx-inverse">
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="tx-container">
+      <h2 id="cta-h">พร้อมเปลี่ยนมาใช้ e-Tax แล้วหรือยัง</h2>
+      <p>ให้ทีมผู้เชี่ยวชาญช่วยประเมินระบบที่เหมาะกับธุรกิจของคุณ ฟรี</p>
+      <div class="cta__btns">
+        <a class="tx-btn tx-btn--primary tx-btn--lg" href="#lead" data-focus-form>ขอคำปรึกษาฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+        <a class="tx-btn tx-btn--secondary tx-btn--lg" href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="tx-container">
+      <div class="foot__in">
+        <div>
+          <a class="foot__logo" href="https://www.etaxgo.com/" aria-label="eTaxGo หน้าแรก"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="122" height="28" alt="eTaxGo"></a>
+          <p class="foot__parent">ให้บริการโดย Gofive Co., Ltd. บริษัทในเครือ T.K.S. Technology PCL</p>
+        </div>
+        <ul class="foot__contact">
+          <li><span class="ic i-phone" aria-hidden="true"></span><a class="num" href="tel:027845855">02-784-5855</a></li>
+          <li><span class="ic i-mail" aria-hidden="true"></span><a href="mailto:hello@etaxgo.com">hello@etaxgo.com</a></li>
+          <li><span class="ic i-map-pin" aria-hidden="true"></span><span>Central Park Offices ชั้น 32 ถนนพระราม 4<br>สีลม บางรัก กรุงเทพฯ 10500</span></li>
+        </ul>
+      </div>
+      <p class="foot__copy">© 2026 Gofive Co., Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  /* Mobile/tablet menu */
+  var btn = document.querySelector('.tx-nav__menu'), panel = document.getElementById('navPanel');
+  function setMenu(open) {
+    panel.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+    btn.querySelector('.ic').className = 'ic ' + (open ? 'i-x' : 'i-menu');
+  }
+  btn.addEventListener('click', function () { setMenu(!panel.classList.contains('is-open')); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
+
+  /* CTAs that point at the form move focus to its first field */
+  document.querySelectorAll('[data-focus-form]').forEach(function (a) {
+    a.addEventListener('click', function () { setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, 400); });
+  });
+
+  /* Lead form: validate on blur and on submit (DESIGN.md C2) */
+  var form = document.getElementById('leadForm');
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function valid(el) {
+    if (el.type === 'checkbox') return el.checked;
+    var v = el.value.trim();
+    if (el.type === 'email') return emailRe.test(v);
+    if (el.type === 'tel') return /^0\d{8,9}$/.test(v.replace(/[\s-]/g, ''));
+    return v.length > 0;
+  }
+  function check(el) {
+    var ok = valid(el), err = document.getElementById(el.getAttribute('aria-describedby'));
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (err) err.hidden = ok;
+    return ok;
+  }
+  var required = form.querySelectorAll('[required]');
+  required.forEach(function (el) {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', function () { if (el.value || el.type === 'checkbox' || el.getAttribute('aria-invalid') === 'true') check(el); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    required.forEach(function (el) { if (!check(el) && !first) first = el; });
+    if (first) { first.focus(); return; }
+    var submit = form.querySelector('[type="submit"]');
+    submit.classList.add('is-loading'); submit.setAttribute('aria-busy', 'true');
+    /* Dev: POST to the CRM / form endpoint here; the preview only shows the success state. */
+    setTimeout(function () {
+      form.hidden = true;
+      var done = document.getElementById('leadDone');
+      done.hidden = false; done.focus();
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>

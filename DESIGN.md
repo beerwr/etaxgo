@@ -187,5 +187,4 @@ Number columns right-aligned with the unit in the header. Screenshots may show t
 ## 4. Open decisions (user)
 
 1. **The app's own dates are mixed.** Card headers use พ.ศ.; tables use `25/11/2026`. The web uses F4.4 only. Raise this with the app team if one format is wanted everywhere.
-2. **404 hover colour.** The shipped 404 handoff uses `#C71F22` on hover; the brand hover is `#C4161F`. Change it only when the handoff is next touched.
-3. **Logo SVG.** The logo arrived as PNG only and has been converted to WebP. A vector SVG is still wanted, as is a colour version of the stacked logo.
+2. **Logo SVG.** The logo arrived as PNG only and has been converted to WebP. A vector SVG is still wanted, as is a colour version of the stacked logo.
