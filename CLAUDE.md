@@ -86,7 +86,7 @@ website/                         deployed (Vercel outputDirectory)
   preview-fonts.css              local preview of Thrive font families (never paste into Thrive)
   legacy/                        old files, not used in production
 docs/pages/  docs/guides/        notes (not deployed)
-tools/                           handoff-check, contrast-check, context-check, index-thumbs, wp-handoff (+ wp-pages.json)
+tools/                           handoff-check, contrast-check, context-check, index-thumbs, inline-icons, wp-handoff (+ wp-pages.json)
 ```
 
 **Page folders:** `etaxgo-home`, `etaxgo-features-<name>`, `etaxgo-highlight-<name>`, `etaxgo-pricing`, … (same scheme as empeo). Assets: `asset/<page-folder>-page/`, flat, no `th/` `en/` subfolders. From a page: `../../asset/<page-folder>-page/hero-visual-01.webp`.

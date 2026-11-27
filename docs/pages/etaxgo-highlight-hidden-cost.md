@@ -11,3 +11,22 @@ The first two builds missed most of the Artifact: its sections fade in on scroll
 - Lead form: Artifact fields (name, phone, company email, company, documents per month). The Artifact's volume options could not be read, so the reference page's options are used. The consent checkbox is replaced by the Design System's implied-consent line under the button, keeping the Artifact's wording and privacy-policy link. The form is not connected to a CRM; submit only shows the success state.
 - Per-tab CTAs come from the Artifact where it shows one (online store, multi-company). The ERP and standards tabs had no visible CTA, so they use "ขอคำปรึกษาเรื่องการเชื่อมระบบ" and "ขอคำปรึกษาเรื่องมาตรฐาน".
 - Unverified claims kept from the Artifact: starting price ฿990/month, 3–5 days/month, 10+ years, 100+ organisations, 1.5M transactions/month, 150M transactions, ISO/IEC 27001 and 29110, the Rocks Group quotes, contact 02-784-5855 and hello@etaxgo.com.
+
+## Round 4 (2026-11-27)
+
+- New photos made with Magnific (AI-generated, not real customer photos) in `website/asset/etaxgo-highlight-hidden-cost-page/`: `hero-paper-desk.webp` (desktop hero), `hero-paper-desk-mobile.webp` (mobile hero), `photo-paper-archive.webp` (hidden cost section).
+- Icons added to the hidden-cost figures and the four stats.
+- Stats moved out of the ink "why" block into their own section with the reference page's `.stats` design. Standards and the customer quotes became their own sections in the reference page's standards-card and voice-card designs.
+- "เปลี่ยนมาใช้ e-Tax ได้ใน 3 ขั้นตอน" uses the reference onboarding design: ink sheet, document badges, numbered stepper.
+- Footer removed (the reference page has none); FAQ is a plain section as on the reference page.
+
+- **Icons (user, 2026-11-27):** every icon points to the repo Lucide files in `website/asset/icon/lucide/` (`--i:url(../../asset/icon/lucide/<name>.svg)`), like the e-Tax Invoice page; `tools/inline-icons.py` embeds them from those files as marked data URIs so the page also shows icons over file:// (user, 2026-11-27). No hand-written `data:` SVG.
+
+## Round 5 (2026-11-27)
+
+- Eyebrows follow the reference page: plain red English `.tx-eyebrow`, no pill or icon.
+- Stats: icons removed, number + label only (reference `.stats`).
+- Standards: empeo security-band design (empeo-highlight-payroll-outsourcing `.security`): centred heading and paragraph, then a row of marks. ISO/IEC 27001 and ISO/IEC 29110 badges are copied from the empeo assets; confirm they cover eTaxGo before publishing. ETDA and "อัปเดตตามเกณฑ์สรรพากร" have no logo file, so they are shown as text marks.
+- Hidden cost: archive photo removed; the three figures are a short one-line strip and the calculator is the focus (bigger type and padding).
+- CTA: added `photo-cta-consultant.webp` (Magnific, AI-generated) under the contact links.
+- Icons are inlined as data URIs at build time so they show when the file is opened from disk.
