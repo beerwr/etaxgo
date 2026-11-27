@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "website/pages/etaxgo-highlight-hidden-cost/th.html"
+        ],
+        "createdAt": "2026-11-27T08:20:11.089Z",
+        "reason": "The user-approved eTaxGo Design System v2 accepts white button labels on brand red (#EB1C26); its 4.44:1 contrast exception is documented in DESIGN.md F1.2 and C1."
+      }
+    ]
+  }
+}

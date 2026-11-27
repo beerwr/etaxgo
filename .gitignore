@@ -15,3 +15,6 @@ website/CLAUDE.md
 
 # Self-check proof screenshots (local only)
 screenshots/
+
+# Impeccable session cache (local only)
+.impeccable/hook.cache.json

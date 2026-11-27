@@ -1,0 +1,13 @@
+# eTaxGo hidden cost landing page
+
+## Rebuild from the full Artifact (2026-11-27)
+
+The first two builds missed most of the Artifact: its sections fade in on scroll and its audience tabs render on click, so the earlier read saw only the hero, the calculator note, and the online-store tab. The page was rebuilt after scrolling the whole Artifact and opening every tab.
+
+- Content source: Claude Artifact `eTaxGo LP — Variant B (Story-led)`. Section order and copy follow it: hero → value strip → hidden cost (3 figures + slider calculator) → solutions (4 tabs, each with its own visual) → how it works (4 steps) → why eTaxGo (stats, standards, customer voices) → 3 steps to start → FAQ (6) → lead form → footer.
+- Visual source: `website/pages/etaxgo-highlight-e-tax-invoice/th.html`. Its full CSS (Design System v2 tokens and components), nav, photo hero, reveal motion, FAQ accordion, dropdown, and lead-form validation are copied in; page-only styles are appended under `Page: etaxgo-highlight-hidden-cost`.
+- Product visuals follow the real app in `new-etaxgo-main repo`: the hero window uses the labels of `apps/web` DocumentCountCard (ใบกำกับภาษี, ใบเสร็จรับเงิน, ใบลดหนี้ (CN), ใบเพิ่มหนี้ (DN)), DocumentTable columns, StatusBadge states (สำเร็จ, กำลังดำเนินการ) and colours. The LINE example uses the `apps/liff` RequestForm pattern (seller stripe, badge "ขอใบกำกับภาษีอิเล็กทรอนิกส์", บุคคลธรรมดา / นิติบุคคล toggle). Numbers and document numbers in the mockups are example data and labelled as such.
+- Calculator: slider 100–20,000 documents (default 1,000), cost per document ฿1.25 (paper 0.60 + ink 0.50 + storage 0.15) plus ฿20 when "ส่งเอกสารให้ลูกค้าทางไปรษณีย์ / แมสเซนเจอร์" is ticked; shows month and year totals as in the Artifact.
+- Lead form: Artifact fields (name, phone, company email, company, documents per month). The Artifact's volume options could not be read, so the reference page's options are used. The consent checkbox is replaced by the Design System's implied-consent line under the button, keeping the Artifact's wording and privacy-policy link. The form is not connected to a CRM; submit only shows the success state.
+- Per-tab CTAs come from the Artifact where it shows one (online store, multi-company). The ERP and standards tabs had no visible CTA, so they use "ขอคำปรึกษาเรื่องการเชื่อมระบบ" and "ขอคำปรึกษาเรื่องมาตรฐาน".
+- Unverified claims kept from the Artifact: starting price ฿990/month, 3–5 days/month, 10+ years, 100+ organisations, 1.5M transactions/month, 150M transactions, ISO/IEC 27001 and 29110, the Rocks Group quotes, contact 02-784-5855 and hello@etaxgo.com.
