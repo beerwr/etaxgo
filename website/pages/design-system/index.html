@@ -142,7 +142,6 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--c-bg-sunk);pa
 
 /* ── Eyebrow / section head ── */
 .tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text)}
-.tx-eyebrow--en{font-size:var(--fs-xs);line-height:var(--lh-xs);letter-spacing:var(--ls-label);text-transform:uppercase}
 .tx-sechead{max-width:var(--measure)}
 .tx-sechead--center{margin:0 auto;text-align:center}
 .tx-sechead h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
@@ -202,19 +201,51 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--c-bg-sunk);pa
 .tx-inverse .tx-link:hover{color:#fff}
 
 /* ── Form controls ── */
-.tx-field{display:grid;gap:6px;width:100%;max-width:360px}
-.tx-label{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:500;color:var(--c-text)}
+/* C2 field: floating label, from the empeo register form (user, 2026-11-26). The label rests inside the 44px box and rises
+   onto the top border at 12px when the field is focused, filled, autofilled, or is a dropdown. Every .tx-input needs a placeholder
+   (a hint, or " ") because the rest state keys off :placeholder-shown. On a non-white surface set --tx-field-bg. */
+.tx-field{position:relative;display:grid;gap:6px;width:100%;max-width:360px}
+.tx-label{position:absolute;top:0;left:0;z-index:2;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  font-size:var(--fs-sm);line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s var(--dur-base)}
 .tx-label .req{color:var(--c-accent-text);margin-left:2px}
-.tx-input{width:100%;height:40px;padding:0 12px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.tx-field:has(.tx-input:autofill) > .tx-label,
+.tx-field:has(.tx-dd) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{
+  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:var(--tx-field-bg,var(--c-surface));
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-dd__btn[aria-expanded="true"]) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{color:var(--c-accent-text)}
+.tx-field:has([aria-invalid="true"]) > .tx-label{color:var(--c-danger)}
+.tx-field:has(.tx-input:disabled) > .tx-label{color:var(--c-text-disabled)}
+.tx-input{width:100%;height:44px;padding:0 16px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-lg);font-size:var(--fs-sm);line-height:20px;color:var(--c-text);
   transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-textarea.tx-input{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
-.tx-input::placeholder{color:var(--c-text-muted)}
+textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
+.tx-input::placeholder{color:var(--c-text-muted);transition:opacity var(--dur-base) var(--ease-out)}
+.tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
 .tx-input:hover,.tx-input.is-hover{border-color:var(--c-border-strong)}
-.tx-input:focus-visible,.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 3px var(--c-accent-ring)}
-.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 3px rgba(185,28,28,.12)}
+input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__btn[aria-expanded="true"],.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
 .tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
 .tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.tx-select{appearance:none;padding-right:40px;background:var(--c-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") right 12px center/16px no-repeat}
+.tx-input:-webkit-autofill,.tx-input:-webkit-autofill:hover{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset;-webkit-text-fill-color:var(--c-text);caret-color:var(--c-text)}
+.tx-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset,0 0 0 .5px var(--c-accent)}
+@media (pointer:coarse){.tx-input{font-size:16px}} /* iOS zooms into inputs under 16px */
+/* Dropdown: follows the app's Select (components/ui/select.tsx): 40px trigger, popup radius 8 + 4px padding, 36px options radius 6, red tint on hover and selected, check on selected */
+.tx-dd{position:relative}
+.tx-dd__btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.tx-dd__btn:hover{background:var(--c-bg-subtle)}
+.tx-dd__val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-dd__btn .ic{width:16px;height:16px;flex-shrink:0;color:var(--c-text-muted);transition:transform var(--dur-fast) var(--ease-out)}
+.tx-dd__btn[aria-expanded="true"]{border-color:var(--c-accent)}
+.tx-dd__btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.tx-dd__list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:var(--shadow-float);padding:4px;max-height:280px;overflow-y:auto;transform-origin:top center;animation:tx-dd-pop var(--dur-fast) var(--ease-out)}
+.tx-dd__list[hidden]{display:none}
+.tx-dd__list:focus{outline:none}
+.tx-dd__opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px;border-radius:6px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-dd__opt:hover,.tx-dd__opt.is-active{background:var(--c-accent-tint);color:var(--c-accent-text)}
+.tx-dd__opt[aria-selected="true"]{background:var(--c-accent-tint);color:var(--c-accent-text);font-weight:500}
+.tx-dd__opt .ic{width:20px;height:20px;flex-shrink:0;color:var(--c-accent-text);visibility:hidden}
+.tx-dd__opt[aria-selected="true"] .ic{visibility:visible}
+@keyframes tx-dd-pop{from{opacity:0;transform:scale(.95)}}
 .tx-help{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
 .tx-error{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-danger);font-weight:500}
 .tx-error .ic{width:14px;height:14px;margin-top:2px}
@@ -398,6 +429,8 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
   .motion-demo.go .motion-box{transform:translateX(160px)}
 }
 @media (prefers-reduced-motion:reduce){
+  .tx-dd__list{animation:none}
+  .tx-dd__btn .ic{transition:none}
   .tx-btn.is-loading::after,.tx-skel{animation:none}
   .tx-modal[open],.tx-drawer[open]{animation:none}
 }
@@ -506,7 +539,7 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
             <div class="sw"><i style="background:var(--slate-300)"></i><div><b>Border strong</b><code>#CBD5E1</code><em>hover ของ input/ปุ่ม</em></div></div>
             <div class="sw"><i style="background:var(--gray-200)"></i><div><b>Border</b><code>--c-border #E5E7EB</code><em>การ์ด ตาราง input</em></div></div>
             <div class="sw"><i style="background:var(--slate-100)"></i><div><b>Sunk</b><code>--c-bg-sunk #F1F5F9</code><em>หัวตาราง chip</em></div></div>
-            <div class="sw"><i style="background:var(--slate-50)"></i><div><b>Subtle</b><code>--c-bg-subtle #F8FAFC</code><em>พื้น section สลับ</em></div></div>
+            <div class="sw"><i style="background:var(--gray-50)"></i><div><b>Subtle</b><code>--c-bg-subtle #F7F7F7</code><em>พื้น section สลับ</em></div></div>
           </div>
           <p class="demo-label" style="margin-top:24px">States (ข้อความบนพื้นของตัวเอง)</p>
           <div class="sw-grid">
@@ -546,7 +579,7 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
             <div class="type-row"><span>sm 14/21 (UI แอป)</span><div style="font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)">ปุ่ม ช่องกรอก ตาราง และคำอธิบายในการ์ด</div></div>
             <div class="type-row"><span>xs 12/18</span><div style="font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)">ข้อความช่วยเหลือ คำอธิบายภาพ</div></div>
             <div class="type-row"><span>eyebrow TH 14/21 · 600</span><div><span class="tx-eyebrow">ใบกำกับภาษีอิเล็กทรอนิกส์</span></div></div>
-            <div class="type-row"><span>eyebrow EN 12/18 · 600 · .08em</span><div><span class="tx-eyebrow tx-eyebrow--en">e-Tax Invoice &amp; e-Receipt</span></div></div>
+            <div class="type-row"><span>eyebrow 14/21 · 600 · English, sentence case</span><div><span class="tx-eyebrow" lang="en">How it works</span></div></div>
             <div class="type-row"><span>stat 28/36 · 700 · tnum</span><div class="tx-stat"><b>฿16,258,713.50</b></div></div>
           </div>
           <div class="tbl-wrap" style="margin-top:12px"><table class="tbl-spec">
@@ -806,7 +839,7 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
           <tr><th>State</th><th>กฎ</th></tr>
           <tr><td>hover</td><td>ปุ่มแดง → #C4161F · ปุ่มขาว → พื้น #F8FAFC + เส้น #CBD5E1 · การ์ดลิงก์ → <code>--shadow-hover</code> · ไม่ยกหรือขยาย</td></tr>
           <tr><td>pressed</td><td>ปุ่มแดง → #9B0F17 · อื่นๆ → พื้น #F1F5F9</td></tr>
-          <tr><td>focus-visible</td><td>ปุ่ม ลิงก์ tab: เส้น 2px #EB1C26 offset 2px · ช่องกรอก: เส้นขอบแดง + วงแดงจาง 3px (เหมือนแอป) · บนพื้นหมึกเป็นเส้นขาว</td></tr>
+          <tr><td>focus-visible</td><td>ปุ่ม ลิงก์ tab: เส้น 2px #EB1C26 offset 2px · ช่องกรอก: เส้นขอบแดง + วง .5px (C2) · บนพื้นหมึกเป็นเส้นขาว</td></tr>
           <tr><td>disabled</td><td>พื้น #F1F5F9 ตัวอักษร #9CA3AF cursor not-allowed · ไม่ใช้ opacity</td></tr>
           <tr><td>loading</td><td>ขนาดคงเดิม แสดง spinner + <code>aria-busy="true"</code> · ตารางใช้ skeleton</td></tr>
           <tr><td>error</td><td>เส้น #B91C1C + วงแดงจาง + ไอคอน + ข้อความที่บอกวิธีแก้ · <code>aria-invalid</code> + <code>aria-describedby</code></td></tr>
@@ -942,15 +975,15 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
       </section>
 
       <section class="story" id="c2" aria-labelledby="c2t">
-        <div class="story-h"><span class="story-n">C2</span><div><h2 id="c2t">Input &amp; form controls</h2><p><code>.tx-field</code> = label + control + helper/error · สูง 40 มุม 8 ตัวอักษร 14 · focus แดงแบบแอป</p></div></div>
+        <div class="story-h"><span class="story-n">C2</span><div><h2 id="c2t">Input &amp; form controls</h2><p><code>.tx-field</code> = label + control + helper/error · ชื่อช่องลอย (แบบ empeo register) · สูง 44 มุม 10 ตัวอักษร 14</p></div></div>
         <div class="story-body">
           <div class="demo"><div class="states" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-            <div class="tx-field"><label class="tx-label" for="i1">Email <span class="req" aria-hidden="true">*</span></label><input class="tx-input" id="i1" type="email" placeholder="you@company.co.th" required><span class="tx-help">ใช้อีเมลบริษัท</span></div>
+            <div class="tx-field"><label class="tx-label" for="i1">อีเมลบริษัท<span class="req" aria-hidden="true">*</span></label><input class="tx-input" id="i1" type="email" placeholder="name@company.com" required><span class="tx-help">ว่าง: ชื่อช่องอยู่ในกล่อง · คลิกแล้วลอยขึ้นขอบบน</span></div>
             <div class="tx-field"><label class="tx-label" for="i2">Hover</label><input class="tx-input is-hover" id="i2" value="บริษัท ตัวอย่าง จำกัด"></div>
             <div class="tx-field"><label class="tx-label" for="i3">Focus</label><input class="tx-input is-focus" id="i3" value="บริษัท ตัวอย่าง จำกัด"></div>
             <div class="tx-field"><label class="tx-label" for="i4">เลขประจำตัวผู้เสียภาษี</label><input class="tx-input tx-input--num" id="i4" value="0-1234-56789-01" aria-invalid="true" aria-describedby="i4e" inputmode="numeric"><span class="tx-error" id="i4e"><span class="ic" style="--i:url(../../asset/icon/lucide/circle-alert.svg)" aria-hidden="true"></span>ต้องมี 13 หลัก ตอนนี้มี 12 หลัก</span></div>
             <div class="tx-field"><label class="tx-label" for="i5">Disabled</label><input class="tx-input" id="i5" value="ล็อกโดยระบบ" disabled></div>
-            <div class="tx-field"><label class="tx-label" for="i6">จำนวนเอกสารต่อเดือน</label><select class="tx-input tx-select" id="i6"><option>ไม่เกิน 100 ฉบับ</option><option>101–1,000 ฉบับ</option><option>มากกว่า 1,000 ฉบับ</option></select></div>
+            <div class="tx-field"><label class="tx-label" id="i6l" for="i6">จำนวนเอกสารต่อเดือน</label><div class="tx-dd" data-dd><input type="hidden" id="i6v" name="volume" value="100-1000"><button class="tx-input tx-dd__btn" type="button" id="i6" aria-haspopup="listbox" aria-expanded="false" aria-controls="i6-list" aria-labelledby="i6l i6"><span class="tx-dd__val">100–1,000 ฉบับ</span><span class="ic" style="--i:url(../../asset/icon/lucide/chevron-down.svg)" aria-hidden="true"></span></button><ul class="tx-dd__list" id="i6-list" role="listbox" aria-labelledby="i6l" tabindex="-1" hidden><li class="tx-dd__opt" role="option" id="i6-o0" data-value="" aria-selected="false">ไม่แน่ใจ<span class="ic" style="--i:url(../../asset/icon/lucide/check.svg)" aria-hidden="true"></span></li><li class="tx-dd__opt" role="option" id="i6-o1" data-value="<100" aria-selected="false">น้อยกว่า 100 ฉบับ<span class="ic" style="--i:url(../../asset/icon/lucide/check.svg)" aria-hidden="true"></span></li><li class="tx-dd__opt" role="option" id="i6-o2" data-value="100-1000" aria-selected="true">100–1,000 ฉบับ<span class="ic" style="--i:url(../../asset/icon/lucide/check.svg)" aria-hidden="true"></span></li><li class="tx-dd__opt" role="option" id="i6-o3" data-value=">1000" aria-selected="false">มากกว่า 1,000 ฉบับ<span class="ic" style="--i:url(../../asset/icon/lucide/check.svg)" aria-hidden="true"></span></li></ul></div><span class="tx-help">ลองกด หรือใช้ลูกศร Enter Esc</span></div>
             <div class="tx-field" style="grid-column:1/-1;max-width:520px"><label class="tx-label" for="i7">ข้อความถึงทีมขาย</label><textarea class="tx-input" id="i7" placeholder="บอกเราว่าใช้ระบบบัญชีอะไรอยู่"></textarea></div>
           </div></div>
           <div class="demo"><p class="demo-label">Checkbox &amp; radio</p><div class="row" style="gap:24px">
@@ -961,11 +994,12 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
             <label class="tx-check"><input type="radio" name="r">e-Receipt</label>
           </div></div>
           <div class="rules"><h3>Rules</h3><ul>
-            <li>Label มองเห็นได้เสมอ (14/500) ห้ามใช้ placeholder แทน · ช่องบังคับใส่ * สีแดง + <code>required</code></li>
-            <li>Focus: เส้นขอบ #EB1C26 + วง 3px rgba(235,28,38,.12) เหมือนแอป · error ใช้สี danger แบบเดียวกัน</li>
+            <li>ชื่อช่องอยู่ในกล่องตอนว่าง (14/400 สีจาง) และลอยขึ้นขอบบนที่ 12px เมื่อ focus มีค่า autofill หรือเป็น dropdown · ทุก <code>.tx-input</code> ต้องมี <code>placeholder</code> (คำแนะนำ หรือ " ") · คำแนะนำแสดงเฉพาะตอน focus · ช่องบังคับใส่ * สีแดง + <code>required</code></li>
+            <li>Focus: เส้นขอบ #EB1C26 + วง .5px (รวมดูหนา 1.5px) และชื่อช่องเป็น #C4161F · error ใช้สี danger แบบเดียวกัน · ไม่มีวงจาง 3px แล้ว</li>
             <li>Error บอกวิธีแก้ และเชื่อมด้วย <code>aria-describedby</code> · validate ตอน blur และ submit</li>
+            <li>Dropdown <code>.tx-dd</code> ตาม Select ของแอป: ปุ่ม 44px ลูกศรหมุนตอนเปิด · popup ห่าง 4px มุม 8 padding 4 · ตัวเลือก 36px มุม 6 · hover และที่เลือกเป็นพื้น #FDE8E9 ตัวอักษร #C4161F + เครื่องหมายถูก · <code>role="listbox"</code> ใช้ลูกศร Home/End Enter/Space Esc Tab ได้ · ห้ามใช้ <code>&lt;select&gt;</code> บนเว็บ</li>
             <li>เลขผู้เสียภาษีและจำนวนเงินใช้ <code>.tx-input--num</code> + <code>inputmode="numeric"</code> (ฟอนต์ Gofive แบบแอป ไม่ใช้ mono)</li>
-            <li>เส้นขอบ #E5E7EB = 1.24 ต่ำกว่า 3:1 · ยอมรับให้ใช้ตามแอป (user, 2026-11-26) · label ที่มองเห็นได้เสมอช่วยบอกตำแหน่งช่องกรอก</li>
+            <li>เส้นขอบ #E5E7EB = 1.24 ต่ำกว่า 3:1 · ยอมรับให้ใช้ตามแอป (user, 2026-11-26) · ชื่อช่องที่มองเห็นได้เสมอ (ในกล่องหรือบนขอบ) ช่วยบอกตำแหน่งช่องกรอก</li>
           </ul></div>
         </div>
       </section>
@@ -974,7 +1008,7 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
         <div class="story-h"><span class="story-n">C3</span><div><h2 id="c3t">Card, tiles &amp; section head</h2><p>การ์ดขาว มุม 10 เงาบาง วางบนพื้น #F8FAFC แบบ dashboard ของแอป</p></div></div>
         <div class="story-body">
           <div class="demo"><p class="demo-label">Section head (.tx-sechead)</p>
-            <div class="tx-sechead"><span class="tx-eyebrow tx-eyebrow--en">e-Tax Invoice &amp; e-Receipt</span><h2>สร้างเอกสารภาษี<em>อิเล็กทรอนิกส์</em> ได้ทุกที่ ทุกเวลา</h2><p>ลงลายมือชื่อดิจิทัลและส่งข้อมูลถึง<span class="nb">กรมสรรพากร</span>อัตโนมัติ</p></div>
+            <div class="tx-sechead"><span class="tx-eyebrow" lang="en">e-Tax Invoice &amp; e-Receipt</span><h2>สร้างเอกสารภาษี<em>อิเล็กทรอนิกส์</em> ได้ทุกที่ ทุกเวลา</h2><p>ลงลายมือชื่อดิจิทัลและส่งข้อมูลถึง<span class="nb">กรมสรรพากร</span>อัตโนมัติ</p></div>
           </div>
           <div class="demo demo--canvas"><p class="demo-label">Feature cards (.tx-grid --cols:3 · a.tx-card)</p>
             <div class="tx-grid" style="--cols:3">
@@ -1044,8 +1078,8 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
           <dialog class="tx-drawer" id="dlgDrawer" aria-labelledby="dlgDrawerT">
             <div class="tx-modal__head"><h2 id="dlgDrawerT">ขอใบเสนอราคา</h2><button class="tx-btn tx-btn--ghost tx-btn--sm tx-btn--icon" type="button" data-close aria-label="ปิด"><span class="ic" style="--i:url(../../asset/icon/lucide/x.svg)" aria-hidden="true"></span></button></div>
             <div class="tx-modal__body" style="display:grid;gap:16px">
-              <div class="tx-field"><label class="tx-label" for="d1">ชื่อบริษัท</label><input class="tx-input" id="d1"></div>
-              <div class="tx-field"><label class="tx-label" for="d2">อีเมล</label><input class="tx-input" id="d2" type="email"></div>
+              <div class="tx-field"><label class="tx-label" for="d1">ชื่อบริษัท</label><input class="tx-input" id="d1" placeholder="ชื่อบริษัทตามทะเบียน"></div>
+              <div class="tx-field"><label class="tx-label" for="d2">อีเมล</label><input class="tx-input" id="d2" type="email" placeholder="name@company.com"></div>
             </div>
             <div class="tx-modal__foot"><button class="tx-btn tx-btn--secondary" type="button" data-close>ยกเลิก</button><button class="tx-btn tx-btn--primary" type="button" data-close>ส่งคำขอ</button></div>
           </dialog>
@@ -1119,6 +1153,48 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 
 <script>
 (function () {
+  /* Dropdown (listbox) */
+  document.querySelectorAll('[data-dd]').forEach(function (dd) {
+    var btn = dd.querySelector('.tx-dd__btn'), list = dd.querySelector('.tx-dd__list');
+    var input = dd.querySelector('input[type="hidden"]'), val = dd.querySelector('.tx-dd__val');
+    var opts = [].slice.call(list.querySelectorAll('[role="option"]')), active = 0;
+    function setActive(i) {
+      active = Math.max(0, Math.min(opts.length - 1, i));
+      opts.forEach(function (o, k) { o.classList.toggle('is-active', k === active); });
+      list.setAttribute('aria-activedescendant', opts[active].id);
+      opts[active].scrollIntoView({ block: 'nearest' });
+    }
+    function selected() { for (var k = 0; k < opts.length; k++) if (opts[k].getAttribute('aria-selected') === 'true') return k; return 0; }
+    function open() { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); setActive(selected()); list.focus(); }
+    function close(refocus) {
+      if (list.hidden) return;
+      list.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      opts.forEach(function (o) { o.classList.remove('is-active'); });
+      if (refocus) btn.focus();
+    }
+    function choose(i) {
+      opts.forEach(function (o, k) { o.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      input.value = opts[i].getAttribute('data-value'); val.textContent = opts[i].textContent.trim();
+      close(true);
+    }
+    btn.addEventListener('click', function () { list.hidden ? open() : close(false); });
+    btn.addEventListener('keydown', function (e) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].indexOf(e.key) > -1) { e.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (k === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (k === 'Home') { e.preventDefault(); setActive(0); }
+      else if (k === 'End') { e.preventDefault(); setActive(opts.length - 1); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(active); }
+      else if (k === 'Escape') { e.preventDefault(); close(true); }
+      else if (k === 'Tab') { close(false); }
+    });
+    list.addEventListener('click', function (e) { var o = e.target.closest('[role="option"]'); if (o) choose(opts.indexOf(o)); });
+    document.addEventListener('pointerdown', function (e) { if (!dd.contains(e.target)) close(false); });
+  });
+
   /* sidebar: mark the story in view */
   var links = [].slice.call(document.querySelectorAll('.lib-side a'));
   if ('IntersectionObserver' in window) {

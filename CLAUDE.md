@@ -47,15 +47,16 @@ Large files: never read them whole. `grep -n '<class or id>' <file> | cut -c1-20
 ## Brand
 
 - Name is written **eTaxGo** (lowercase e, capital T and G).
+- **No middle dots (·) in visible copy (user, 2026-11-27):** they read as AI-written. Write a sentence, use separate lines or list items, or a pipe in `<title>`. Code comments may keep them.
 - **Primary red (user, 2026-11-26):** main `#EB1C26`, hover `#C4161F`, pressed `#9B0F17` (hover and pressed match the eTaxGo app; they replaced the earlier `#F96252` / `#C71F22`). Contrast with white: 4.44, 6.03, 8.49. White text on main is 4.44, which passes AA only at large sizes; the user accepted it for button labels at every size, as the app does (2026-11-26). Small red text uses `#C4161F`.
-- **UI reference (user, 2026-11-26):** the website follows the eTaxGo web app (`app.uat.etaxgo.com`, sign-in required): slate ink, `#F8FAFC` canvas, `#E5E7EB` borders, radius 8/10, soft card shadow, red focus. Where an app colour fails AA as text, an AA-safe neighbour is used (`DESIGN.md` §1).
+- **UI reference (user, 2026-11-26):** the website follows the eTaxGo web app (`app.uat.etaxgo.com`, sign-in required): slate ink, `#F7F7F7` canvas (neutral grey, not the app's bluish `#F8FAFC`: user, 2026-11-26), `#E5E7EB` borders, radius 8/10, soft card shadow, red focus. Where an app colour fails AA as text, an AA-safe neighbour is used (`DESIGN.md` §1).
 - **Borrowed from empeo (user, 2026-11-26):** spacing scale and iconography (Lucide set). eTaxGo's own design system must group its Foundation categories clearly.
 - **Font:** Gofive (local `.woff2`) everywhere.
 - **Parent company:** Gofive Co., Ltd., a subsidiary of T.K.S. Technology PCL (SET-listed).
 
 ## Design system
 
-**v2, follow the app** (user, 2026-11-26; replaced the earlier "Official Ledger" proposal): white cards with radius 10 and a soft shadow on `#F8FAFC`, red used for one primary CTA per section. Values live only in `tokens.css`; every page copies its `:root` block. Component classes use the `tx-` prefix. Foundation is grouped F1 Brand · F2 Layout · F3 Style · F4 Quality; open decisions are listed at the end of `DESIGN.md`.
+**v2, follow the app** (user, 2026-11-26; replaced the earlier "Official Ledger" proposal): white cards with radius 10 and a soft shadow on `#F7F7F7`, red used for one primary CTA per section. Values live only in `tokens.css`; every page copies its `:root` block. Component classes use the `tx-` prefix. Foundation is grouped F1 Brand · F2 Layout · F3 Style · F4 Quality; open decisions are listed at the end of `DESIGN.md`.
 
 ## Gofive font
 
