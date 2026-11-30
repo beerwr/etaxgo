@@ -3,517 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>eTaxGo | Dev sitemap</title>
+  <title>eTaxGo | Dev</title>
   <meta name="robots" content="noindex">
-  <style>
-    @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
-    @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
-    @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-    @font-face { font-family:'Gofive'; src:url('fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --flame: #EB1C26; /* eTaxGo red (from the 404 handoff) — replace when the DS lands */
-      --charcoal: #1C1C22;
-      --iron: #383842;
-      --lead: #525260;
-      --anchor: #6A6A7C;
-      --silver: #D2D2DA;
-      --cloud: #ECECF1;
-      --soft-cloud: #F6F6F8;
-      --warm-cloud: #FAF9F8;
-      --seashell: #FDECEC;
-      --peach-puff: #FAD2D3;
-      
-      --shadow-md: 0 8px 24px rgba(0,0,0,.08);
-    }
-
-    html, body {
-      font-family: 'Gofive', sans-serif;
-      background: #fff;
-      color: var(--charcoal);
-      min-height: 100vh;
-    }
-
-    .page-wrap { max-width: 1280px; margin: 0 auto; padding: 48px 40px 80px; }
-
-    /* Header */
-    .site-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-    .site-logo { height: 28px; width: auto; display: block; margin-bottom: 24px; }
-    .site-wordmark { height: auto; font-size: 22px; line-height: 28px; font-weight: 700; color: var(--flame); }
-    .site-title { font-size: 40px; line-height: 56px; font-weight: 700; letter-spacing: -0.01em; }
-    .site-count { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--lead); }
-    .site-count b { color: var(--charcoal); font-weight: 600; }
-
-    /* Dev resources: one quiet panel, a row per file */
-    .dev-res { min-width: 340px; border: 1px solid var(--cloud); border-radius: 16px; padding: 6px; }
-    .dev-res-label { padding: 6px 10px 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--anchor); letter-spacing: .02em; }
-    .dev-row { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 10px; border-radius: 10px; }
-    .dev-row + .dev-row { border-top: 1px solid var(--soft-cloud); }
-    .res-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--seashell); color: var(--flame); display: grid; place-items: center; flex-shrink: 0; }
-    .res-text { flex: 1; min-width: 0; }
-    .res-name { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
-    .res-desc { display: block; font-size: 12px; line-height: 16px; color: var(--lead); }
-    .dl-btn {
-      position: relative; width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      display: grid; place-items: center; color: var(--lead); text-decoration: none;
-      transition: background .18s, color .18s;
-    }
-    .dl-btn::before { content: ''; position: absolute; inset: -4px; } /* 44px tap area */
-    .dl-btn:hover { background: var(--soft-cloud); color: var(--charcoal); }
-
-    /* Toolbar: title + count on the left, sort select and view switch on the right */
-    .toolbar {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      margin: 0 -40px 32px; padding: 12px 40px;
-      background: rgba(255,255,255,.9); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
-      border-bottom: 1px solid var(--cloud);
-    }
-    .toolbar-title { display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 26px; font-weight: 700; }
-    .toolbar-num { padding: 2px 8px; border-radius: 999px; background: var(--soft-cloud); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--lead); }
-    .controls { display: flex; align-items: center; gap: 8px; }
-    .sort { position: relative; }
-    .sort-trigger {
-      display:flex; align-items:center; gap:10px; height:44px; padding:0 12px;
-      min-width:184px; border:1px solid var(--cloud); border-radius:12px;
-      background:#fff; color:var(--charcoal); cursor:pointer; font:500 14px/1 'Gofive',sans-serif;
-      transition:border-color .18s, background .18s;
-    }
-    .sort-trigger:hover { border-color:var(--silver); background:var(--warm-cloud); }
-    .sort-trigger[aria-expanded="true"] { border-color:var(--flame); }
-    .sort-trigger svg { flex-shrink:0; color:var(--lead); }
-    .sort-trigger .ic-r { margin-left:auto; transition:transform .18s; }
-    .sort-trigger[aria-expanded="true"] .ic-r { transform:rotate(180deg); }
-    .sort-menu {
-      position:absolute; top:calc(100% + 8px); right:0; z-index:20; width:224px; max-width:calc(100vw - 32px);
-      padding:6px; border:1px solid var(--cloud); border-radius:14px; background:#fff;
-      box-shadow:0 12px 32px rgba(28,28,34,.12);
-    }
-    .sort-menu[hidden] { display:none; }
-    .sort-option {
-      display:flex; align-items:center; justify-content:space-between; gap:20px; width:100%; min-height:44px;
-      padding:10px 12px; border:0; border-radius:8px; cursor:pointer; text-align:left;
-      background:transparent; color:var(--iron); font:500 14px/20px 'Gofive',sans-serif;
-    }
-    .sort-option:hover,.sort-option:focus-visible { background:var(--soft-cloud); outline:none; }
-    .sort-option[aria-checked="true"] { background:var(--seashell); color:#C4161F; }
-    .sort-option svg { width:16px; height:16px; visibility:hidden; flex-shrink:0; }
-    .sort-option[aria-checked="true"] svg { visibility:visible; }
-    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px; background: var(--soft-cloud); }
-    .seg[hidden] { display: none; }
-    .seg button {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 34px; padding: 0 12px; border: 0; border-radius: 9px; cursor: pointer;
-      background: transparent; color: var(--lead); font: 500 14px/1 'Gofive', sans-serif; white-space: nowrap;
-      transition: background .18s, color .18s, box-shadow .18s;
-    }
-    .seg button:hover { color: var(--charcoal); }
-    .seg button[aria-pressed="true"] { background: #fff; color: var(--charcoal); box-shadow: 0 1px 3px rgba(28,28,34,.12); }
-    .seg button:focus-visible, .sort-trigger:focus-visible, .dl-btn:focus-visible, .vbar button:focus-visible, .vbar a:focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; }
-
-    /* Groups */
-    .group + .group { margin-top: 56px; }
-    .group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
-    .group-title { font-size: 20px; line-height: 28px; font-weight: 700; }
-    .group-count { font-size: 14px; color: var(--anchor); }
-
-    /* Shots (Dribbble-style cards) */
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
-    .card { position: relative; display: flex; flex-direction: column; gap: 12px; }
-    .shot {
-      position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
-      background: var(--soft-cloud); box-shadow: inset 0 0 0 1px var(--cloud);
-    }
-    .shot img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
-      transition: transform .4s cubic-bezier(.22,1,.36,1);
-    }
-    .shot::after { /* hairline over the image so white pages keep an edge */
-      content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(28,28,34,.08); pointer-events: none;
-    }
-    .shot-ov {
-      position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-      padding: 16px; background: linear-gradient(180deg, rgba(28,28,34,0) 45%, rgba(28,28,34,.72) 100%);
-      color: #fff; opacity: 0; transition: opacity .25s ease;
-    }
-    .shot-ov-name { font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .shot-ov-go {
-      flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--charcoal);
-      display: grid; place-items: center; transform: translateY(6px); transition: transform .25s ease;
-    }
-    .card:hover .shot img { transform: scale(1.04); }
-    .card:hover .shot-ov, .card:focus-within .shot-ov { opacity: 1; }
-    .card:hover .shot-ov-go, .card:focus-within .shot-ov-go { transform: none; }
-    .tag-wip {
-      position: absolute; top: 12px; left: 12px; z-index: 1; padding: 4px 10px; border-radius: 999px;
-      background: var(--charcoal); color: #fff; font-size: 12px; line-height: 16px; font-weight: 600;
-    }
-
-    .meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .meta-text { min-width: 0; }
-    .card-name { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--charcoal); }
-    .card-details { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-top:4px; }
-    .card-badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size:12px; line-height:18px; font-weight:500; white-space:nowrap; }
-    .card-badge--features { background:#FDECEC; color:#C4161F; }
-    .card-badge--system { background:#ECECF1; color:#383842; }
-    .card-badge--highlight { background:#E9E9FC; color:#4949AD; }
-    .card-date { margin-top: 0; font-size: 13px; line-height: 20px; color: var(--lead); }
-
-    /* The whole card is the link; the language toggle sits above it */
-    .card-link { position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
-    .card-link:focus-visible { outline: none; }
-    .card:has(.card-link:focus-visible) .shot { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--flame); }
-
-    /* Page viewer: the opened page, with the TH/EN switch in its top bar */
-    .viewer { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: var(--soft-cloud); }
-    .viewer[hidden] { display: none; }
-    .vbar { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--cloud); }
-    .vbtn {
-      display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer;
-      background: transparent; color: var(--iron); font: 500 14px/1 'Gofive', sans-serif; text-decoration: none; flex-shrink: 0;
-      transition: background .18s, color .18s;
-    }
-    .vbtn:hover { background: var(--soft-cloud); color: var(--charcoal); }
-    .vtitle { flex: 1; min-width: 0; font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .vlang button { min-width: 48px; justify-content: center; }
-    .vframe { flex: 1; width: 100%; border: 0; background: #fff; }
-    body.is-viewing { overflow: hidden; }
-
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .site-footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--cloud); font-size: 13px; color: var(--anchor); text-align: center; }
-
-    @media (max-width: 1023px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-      .site-title { font-size: 32px; line-height: 44px; }
-    }
-    @media (max-width: 639px) {
-      .page-wrap { padding: 32px 16px 60px; }
-      .site-title { font-size: 26px; line-height: 36px; }
-      .site-logo { margin-bottom: 16px; }
-      .grid { grid-template-columns: 1fr; gap: 32px; }
-      .dev-res { width: 100%; min-width: 0; }
-      .toolbar { margin: 0 -16px 24px; padding: 10px 16px; gap: 8px; }
-      .toolbar-title { display: none; }
-      .controls { width: 100%; }
-      .sort { flex: 1; }
-      .sort-trigger { width: 100%; min-width:0; }
-      .sort-menu { left:0; right:auto; }
-      .seg button { padding: 0 10px; }
-      .seg-txt { display: none; }
-      .vbar { padding: 0 8px; gap: 4px; }
-      .vbtn-txt { display: none; }
-    }
-    @media (hover: none) {
-      .shot-ov { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .shot img, .shot-ov, .shot-ov-go, .seg button, .sort-trigger, .dl-btn, .vbtn { transition: none; }
-      .card:hover .shot img { transform: none; }
-    }
-  </style>
+  <link rel="icon" href="/asset/etaxgo/brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="/gallery.css">
 </head>
-<body>
-  <div class="page-wrap">
+<body data-mode="dev">
+  <header class="bar">
+    <div class="wrap">
+      <img class="bar-logo" src="/asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" alt="eTaxGo" height="24">
+      <span class="bar-label bar-label--dev">Dev</span>
+    </div>
+  </header>
 
-    <header class="site-header">
-      <div>
-        <p class="site-logo site-wordmark">eTaxGo</p>
-        <h1 class="site-title">eTaxGo Pages</h1>
-        <p class="site-count" id="count"></p>
+  <main class="wrap">
+    <div class="head">
+      <h1>สำหรับทีม dev</h1>
+      <p>Design Library, กติกาโปรเจกต์ และไฟล์ของทุกหน้า</p>
+    </div>
+
+    <h2 class="sec-title">Dev Resources</h2>
+    <div class="res">
+      <div class="res-card">
+        <span class="res-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+        <span class="res-text"><span class="res-name">Design Library</span><br><span class="res-desc">Foundation และ Component (v2 ตามแอป)</span></span>
+        <span class="res-acts">
+          <a class="res-btn" href="/pages/design-system/index.html" target="_blank" rel="noopener" aria-label="เปิด Design Library" title="เปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a class="res-btn" href="/pages/design-system/index.html" download="etaxgo-design-library.html" aria-label="ดาวน์โหลด Design Library" title="ดาวน์โหลด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
+        </span>
       </div>
-      <div class="dev-res" role="group" aria-labelledby="devResLabel">
-        <div class="dev-res-label" id="devResLabel">Dev Resources</div>
-        <div class="dev-row">
-          <span class="res-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-          <span class="res-text"><span class="res-name">Design Library</span><span class="res-desc">v2 ตามแอป eTaxGo · Foundation และ Component</span></span>
-          <a class="dl-btn" href="/pages/design-system/index.html" target="_blank" rel="noopener" aria-label="เปิด Design Library" title="เปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-          <a class="dl-btn" href="/pages/design-system/index.html" download="etaxgo-design-library.html" aria-label="ดาวน์โหลด Design Library" title="ดาวน์โหลด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-        </div>
-        <div class="dev-row">
-          <span class="res-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
-          <span class="res-text"><span class="res-name">CLAUDE.md</span><span class="res-desc">กติกาโปรเจกต์และ Design Token</span></span>
-          <a class="dl-btn" href="/CLAUDE.md" target="_blank" rel="noopener" aria-label="เปิด CLAUDE.md" title="เปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-          <a class="dl-btn" href="/CLAUDE.md" download="CLAUDE.md" aria-label="ดาวน์โหลด CLAUDE.md" title="ดาวน์โหลด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-        </div>
+      <div class="res-card">
+        <span class="res-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+        <span class="res-text"><span class="res-name">CLAUDE.md</span><br><span class="res-desc">กติกาโปรเจกต์และ Design Token</span></span>
+        <span class="res-acts">
+          <a class="res-btn" href="/CLAUDE.md" target="_blank" rel="noopener" aria-label="เปิด CLAUDE.md" title="เปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a class="res-btn" href="/CLAUDE.md" download="CLAUDE.md" aria-label="ดาวน์โหลด CLAUDE.md" title="ดาวน์โหลด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
+        </span>
       </div>
-    </header>
-
-    <section class="page-group" aria-labelledby="pagesTitle">
-      <div class="toolbar">
-        <h2 class="toolbar-title" id="pagesTitle">ทุกหน้า <span class="toolbar-num" id="pageNum"></span></h2>
-        <div class="controls">
-          <div class="sort" id="sortControl">
-            <button type="button" class="sort-trigger" id="sortTrigger" aria-haspopup="menu" aria-expanded="false" aria-controls="sortMenu" aria-label="เรียงตาม: อัปเดตล่าสุด">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M18 8v12M15 17l3 3 3-3"/></svg>
-              <span id="sortLabel">อัปเดตล่าสุด</span>
-              <svg class="ic-r" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="sort-menu" id="sortMenu" role="menu" aria-label="เรียงลำดับหน้า" hidden>
-              <button type="button" class="sort-option" role="menuitemradio" aria-checked="true" data-sort="date" tabindex="-1"><span>อัปเดตล่าสุด</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 9 16 19 6"/></svg></button>
-              <button type="button" class="sort-option" role="menuitemradio" aria-checked="false" data-sort="name" tabindex="-1"><span>ชื่อ A–Z</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 9 16 19 6"/></svg></button>
-            </div>
-          </div>
-          <div class="seg" role="group" aria-label="มุมมอง">
-            <button type="button" data-view="gallery" aria-label="Gallery"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="seg-txt">Gallery</span></button>
-            <button type="button" data-view="week" aria-label="รายสัปดาห์"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 14h10"/></svg><span class="seg-txt">รายสัปดาห์</span></button>
-            <button type="button" data-view="month" aria-label="รายเดือน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span class="seg-txt">รายเดือน</span></button>
-          </div>
-        </div>
+      <div class="res-card">
+        <span class="res-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span>
+        <span class="res-text"><span class="res-name">pages.json</span><br><span class="res-desc">รายการหน้า สถานะ และวันที่อัปเดต</span></span>
+        <span class="res-acts">
+          <a class="res-btn" href="/pages.json" target="_blank" rel="noopener" aria-label="เปิด pages.json" title="เปิด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          <a class="res-btn" href="/pages.json" download="pages.json" aria-label="ดาวน์โหลด pages.json" title="ดาวน์โหลด"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a>
+        </span>
       </div>
-      <div id="pages"></div>
-      <noscript>
-        <p>เปิด JavaScript เพื่อดูรายการหน้า หรือเข้า <a href="/pages/etaxgo-404/en.html">eTaxGo 404</a></p>
-      </noscript>
-    </section>
+    </div>
 
-    <footer class="site-footer">
-      eTaxGo &nbsp;·&nbsp; Gofive Co., Ltd.
-    </footer>
+    <h2 class="sec-title">หน้าเว็บ</h2>
+    <p class="sec-sub" id="summary">กำลังโหลด</p>
 
-  </div>
+    <div class="filters">
+      <div class="chips" id="chips" role="group" aria-label="กรองตามสถานะ"></div>
+      <label class="sort">
+        <span class="visually-hidden">เรียงตาม</span>
+        <select id="sort">
+          <option value="date">อัปเดตล่าสุด</option>
+          <option value="name">ชื่อ ก–ฮ</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+
+    <div id="pages" aria-live="polite"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">ภาพตัวอย่างอัปเดตอัตโนมัติทุกครั้งที่มีการแก้หน้า <a href="/">กลับไปหน้ารีวิวสำหรับ marketing</a></div>
+  </footer>
 
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
     <div class="vbar">
-      <button type="button" class="vbtn" id="vClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span class="vbtn-txt">ทุกหน้า</span></button>
-      <h2 class="vtitle" id="vTitle"></h2>
-      <div class="seg" id="vSub" role="group" aria-label="หน้าในโปรเจกต์" hidden></div>
-      <div class="seg vlang" id="vLang" role="group" aria-label="ภาษา">
-        <button type="button" data-lang="th">TH</button>
-        <button type="button" data-lang="en">EN</button>
+      <button type="button" class="vbtn" id="vClose" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <div class="vhead">
+        <h2 class="vtitle" id="vTitle"></h2>
+        <span class="badge vbadge" id="vStatus"></span>
       </div>
-      <a class="vbtn" id="vNew" href="#" target="_blank" rel="noopener" aria-label="เปิดในแท็บใหม่"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="vbtn-txt">แท็บใหม่</span></a>
+      <div class="vtools">
+        <div class="seg" id="vSub" role="group" aria-label="หน้าในชุดนี้" hidden></div>
+        <div class="seg vdevice" id="vDevice" role="group" aria-label="ขนาดหน้าจอ">
+          <button type="button" data-device="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Desktop</button>
+          <button type="button" data-device="mobile" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Mobile</button>
+        </div>
+        <div class="seg" id="vLang" role="group" aria-label="ภาษา">
+          <button type="button" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <a class="vbtn" id="vNew" href="#" target="_blank" rel="noopener" aria-label="เปิดในแท็บใหม่"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
     </div>
-    <iframe class="vframe" id="vFrame" title=""></iframe>
+    <div class="vstage"><iframe class="vframe" id="vFrame" title=""></iframe></div>
   </div>
 
-  <script>
-  /* Dev view of every page, hidden ones included. The page list lives in /pages.json (format: CLAUDE.md, Deploy checklist). */
-  // EN-only page (th: null): its EN file becomes the primary link and no language toggle is shown.
-  fetch('/pages.json', { cache: 'no-cache' }).then(r => r.json()).then(PAGES => {
-  PAGES.forEach(p => { if (!p.th) { p.th = p.en; p.en = null; p.enOnly = true; } });
-
-  (function () {
-    const GALLERY = PAGES.filter(p => !p.parent);
-    const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-    const MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-    const root = document.getElementById('pages');
-    const store = {
-      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-    };
-    const state = {
-      sort: store.get('idx-sort') === 'name' ? 'name' : 'date',
-      view: ['gallery', 'week', 'month'].includes(store.get('idx-view')) ? store.get('idx-view') : 'gallery'
-    };
-    const pad = n => String(n).padStart(2, '0');
-    const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-    const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    const fmt = d => d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
-    const weekStart = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }; // Monday
-    const groupKey = p => state.view === 'week' ? iso(weekStart(parse(p.updated))) : p.updated.slice(0, 7);
-    const slug = p => p.th.replace('/pages/', '').replace('.html', '').replace(/\//g, '-');
-    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-    function sorted() {
-      const list = GALLERY.slice();
-      if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'en'));
-      else list.sort((a, b) => b.updated.localeCompare(a.updated) || a.name.localeCompare(b.name, 'en'));
-      return list;
-    }
-
-    // A card is one link that opens the page in the viewer; TH/EN is chosen inside the viewer.
-    function card(p) {
-      const category = p.th.startsWith('/pages/etaxgo-features-') ? 'Features' :
-        p.th.startsWith('/pages/etaxgo-highlight-') ? 'Highlight' :
-        p.th.startsWith('/pages/etaxgo-404') || p.th.startsWith('/pages/design-system') ? 'System' : null;
-      const go = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>';
-      return '<article class="card">' +
-        '<div class="shot">' +
-          '<img src="/asset/index-thumbs/' + slug(p) + '.webp?v=' + encodeURIComponent(p.thumbVersion || p.updated) + '" width="960" height="720" loading="lazy" decoding="async" alt="">' +
-          (p.status === 'review' || p.status === 'changes' ? '<span class="tag-wip">WIP</span>' : '') +
-          '<span class="shot-ov" aria-hidden="true"><span class="shot-ov-name">เปิดหน้า</span><span class="shot-ov-go">' + go + '</span></span>' +
-        '</div>' +
-        '<div class="meta">' +
-          '<div class="meta-text"><h3 class="card-name">' + esc(p.name) + '</h3>' +
-          '<div class="card-details">' + (category ? '<span class="card-badge card-badge--' + category.toLowerCase() + '">' + category + '</span>' : '') +
-          '<div class="card-date">อัปเดต ' + fmt(parse(p.updated)) + '</div></div></div>' +
-        '</div>' +
-        '<a class="card-link" href="' + esc(p.th) + '" data-slug="' + slug(p) + '" aria-label="เปิด ' + esc(p.name) + '"></a>' +
-      '</article>';
-    }
-
-    function render() {
-      const list = sorted();
-      if (state.view === 'gallery') {
-        root.innerHTML = '<div class="grid">' + list.map(card).join('') + '</div>';
-      } else {
-        // Groups are always newest first; cards inside follow the chosen sort.
-        const keys = [...new Set(GALLERY.map(groupKey))].sort().reverse();
-        root.innerHTML = keys.map(key => {
-          const items = list.filter(p => groupKey(p) === key);
-          let title;
-          if (state.view === 'week') {
-            const s = parse(key), e = new Date(s); e.setDate(e.getDate() + 6);
-            title = 'สัปดาห์ ' + s.getDate() + ' ' + MONTHS[s.getMonth()] + (s.getFullYear() !== e.getFullYear() ? ' ' + s.getFullYear() : '') + ' – ' + fmt(e);
-          } else {
-            const [y, m] = key.split('-').map(Number);
-            title = MONTHS_FULL[m - 1] + ' ' + y;
-          }
-          return '<section class="group"><div class="group-head"><h2 class="group-title">' + title +
-            '</h2><span class="group-count">' + items.length + ' หน้า</span></div>' +
-            '<div class="grid">' + items.map(card).join('') + '</div></section>';
-        }).join('');
-      }
-      document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-    }
-
-    const sortControl = document.getElementById('sortControl');
-    const sortTrigger = document.getElementById('sortTrigger');
-    const sortMenu = document.getElementById('sortMenu');
-    const sortLabel = document.getElementById('sortLabel');
-    const sortOptions = [...sortMenu.querySelectorAll('[data-sort]')];
-    function syncSort() {
-      const selected = sortOptions.find(b => b.dataset.sort === state.sort);
-      sortLabel.textContent = selected.querySelector('span').textContent;
-      sortTrigger.setAttribute('aria-label', 'เรียงตาม: ' + sortLabel.textContent);
-      sortOptions.forEach(b => b.setAttribute('aria-checked', b === selected));
-    }
-    function closeSort(focus = false) {
-      sortMenu.hidden = true;
-      sortTrigger.setAttribute('aria-expanded', 'false');
-      if (focus) sortTrigger.focus();
-    }
-    function openSort(index = sortOptions.findIndex(b => b.dataset.sort === state.sort)) {
-      sortMenu.hidden = false;
-      sortTrigger.setAttribute('aria-expanded', 'true');
-      sortOptions[index].focus();
-    }
-    sortTrigger.addEventListener('click', () => sortMenu.hidden ? openSort() : closeSort());
-    sortTrigger.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault(); openSort(e.key === 'ArrowUp' ? sortOptions.length - 1 : 0);
-      }
-    });
-    sortMenu.addEventListener('click', e => {
-      const option = e.target.closest('[data-sort]');
-      if (!option) return;
-      state.sort = option.dataset.sort;
-      store.set('idx-sort', state.sort);
-      syncSort(); render(); closeSort(true);
-    });
-    sortMenu.addEventListener('keydown', e => {
-      const index = sortOptions.indexOf(document.activeElement);
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeSort(true); }
-      else if (['ArrowDown','ArrowUp','Home','End'].includes(e.key)) {
-        e.preventDefault();
-        const next = e.key === 'Home' ? 0 : e.key === 'End' ? sortOptions.length - 1 :
-          (index + (e.key === 'ArrowDown' ? 1 : -1) + sortOptions.length) % sortOptions.length;
-        sortOptions[next].focus();
-      }
-    });
-    document.addEventListener('pointerdown', e => { if (!sortControl.contains(e.target)) closeSort(); });
-    sortControl.addEventListener('focusout', e => { if (!sortControl.contains(e.relatedTarget)) closeSort(); });
-    syncSort();
-    document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-      state.view = b.dataset.view; store.set('idx-view', state.view); render();
-    }));
-
-    /* ---------- Viewer: the page opens inside, TH/EN switch in its top bar ---------- */
-    const viewer = document.getElementById('viewer');
-    const vFrame = document.getElementById('vFrame');
-    const vTitle = document.getElementById('vTitle');
-    const vLang = document.getElementById('vLang');
-    const vSub = document.getElementById('vSub');
-    const parentOf = p => p.parent ? PAGES.find(parent => parent.th === p.parent) : p;
-    const vNew = document.getElementById('vNew');
-    const vClose = document.getElementById('vClose');
-    const bySlug = s => PAGES.find(p => slug(p) === s);
-    let cur = null, curLang = 'th', returnSlug = null;
-
-    function show(p, lang) {
-      curLang = p.en && lang === 'en' ? 'en' : 'th';
-      const href = curLang === 'en' ? p.en : p.th;
-      if (cur !== p || vFrame.getAttribute('src') !== href) vFrame.src = href;
-      cur = p;
-      const parent = parentOf(p);
-      const children = PAGES.filter(child => child.parent === parent.th);
-      vSub.hidden = children.length === 0;
-      vSub.innerHTML = children.length ? [parent, ...children].map(item =>
-        '<button type="button" data-page="' + slug(item) + '" aria-pressed="' + (item === p) + '">' +
-        (item.sub || (item === parent ? 'หน้าหลัก' : 'หน้าย่อย')) + '</button>'
-      ).join('') : '';
-      vTitle.textContent = parent.name;
-      vFrame.title = p.name + ' (' + curLang.toUpperCase() + ')';
-      vNew.href = href;
-      vLang.hidden = !p.en;
-      vLang.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === curLang));
-      if (viewer.hidden) {
-        viewer.hidden = false;
-        document.body.classList.add('is-viewing');
-        vClose.focus();
-      }
-    }
-    function hide() {
-      if (viewer.hidden) return;
-      viewer.hidden = true;
-      document.body.classList.remove('is-viewing');
-      vFrame.removeAttribute('src');
-      cur = null;
-      const link = returnSlug && root.querySelector('.card-link[data-slug="' + returnSlug + '"]');
-      if (link) link.focus();
-    }
-    const hashOf = (p, lang) => '#' + slug(p) + (lang === 'en' ? '/en' : '');
-    function fromHash() {
-      const [s, l] = location.hash.slice(1).split('/');
-      const p = s && bySlug(s);
-      if (p) { returnSlug = slug(parentOf(p)); show(p, l); } else hide();
-    }
-
-    root.addEventListener('click', e => {
-      const a = e.target.closest('.card-link');
-      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // keep new-tab clicks native
-      e.preventDefault();
-      returnSlug = a.dataset.slug;
-      const p = bySlug(returnSlug);
-      history.pushState(null, '', hashOf(p, 'th'));
-      pushed = true;
-      show(p, 'th');
-    });
-    vSub.addEventListener('click', e => {
-      const b = e.target.closest('[data-page]');
-      if (!b) return;
-      const p = bySlug(b.dataset.page);
-      history.replaceState(null, '', hashOf(p, 'th'));
-      show(p, 'th');
-    });
-    vLang.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b || !cur || b.dataset.lang === curLang) return;
-      history.replaceState(null, '', hashOf(cur, b.dataset.lang));
-      show(cur, b.dataset.lang);
-    });
-    let pushed = false;
-    function close() {
-      if (pushed) { pushed = false; history.back(); return; } // popstate hides it; Back stays in sync
-      history.replaceState(null, '', location.pathname + location.search);
-      hide();
-    }
-    vClose.addEventListener('click', close);
-    const onKey = e => { if (e.key === 'Escape' && !viewer.hidden) close(); };
-    document.addEventListener('keydown', onKey);
-    // The page inside is same-origin, so Esc still closes the viewer when focus is in the iframe.
-    vFrame.addEventListener('load', () => { try { vFrame.contentWindow.addEventListener('keydown', onKey); } catch (_) {} });
-    window.addEventListener('popstate', () => { pushed = false; fromHash(); });
-
-    const withEn = GALLERY.filter(p => p.en).length;
-    document.getElementById('pageNum').textContent = GALLERY.length;
-    document.getElementById('count').innerHTML = '<b>' + GALLERY.length + '</b> หน้า · <b>' + withEn + '</b> มี EN · กดการ์ดเพื่อเปิด แล้วสลับ TH/EN ได้ที่แถบด้านบน';
-    render();
-    fromHash();
-  })();
-  });
-  </script>
+  <script src="/gallery.js"></script>
 </body>
 </html>

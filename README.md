@@ -11,7 +11,7 @@ npx serve -p 3940 website
 ```
 
 - `http://localhost:3940/`: review gallery (the same page is the deployed root)
-- `http://localhost:3940/dev`: dev view of every page, plus the Design Library and `CLAUDE.md`
+- `http://localhost:3940/dev`: dev view with Dev Resources (Design Library, `CLAUDE.md`, `pages.json`) and the files behind every page
 
 ## Repo layout
 
@@ -19,6 +19,7 @@ npx serve -p 3940 website
 website/                deployed as-is by Vercel
   index.html            review gallery for marketing
   dev.html              dev view (/dev)
+  gallery.css, .js      shared by both galleries
   pages.json            page list read by both galleries
   pages/<page-folder>/  th.html, en.html, wp/ (WordPress handoff)
   pages/design-system/  Design Library and tokens.css

@@ -76,7 +76,8 @@ Local `.woff2` files in `website/fonts/`. Always declare all four weights; max w
 ```
 website/                         deployed (Vercel outputDirectory)
   index.html                     marketing review gallery (the deployed root; docs/pages/index-gallery.md)
-  dev.html                       dev view of every page, hidden ones included (/dev)
+  dev.html                       dev view (/dev): Dev Resources (Design Library, CLAUDE.md, pages.json) and every page with its files
+  gallery.css, gallery.js        shared by index.html and dev.html
   pages.json                     page list read by both galleries
   pages/<page-folder>/           th.html, en.html, wp/ (th/index.html, en/index.html, style.css, script.js)
   pages/etaxgo-404/              en.html, en-page-not-found.html, handoff/ (self-contained dev package)
@@ -99,7 +100,7 @@ tools/                           handoff-check, contrast-check, context-check, i
 
 ## Deploy checklist
 
-1. **Page list:** every page in `website/pages/` has an entry in `website/pages.json`: `name` (what marketing calls it), `type` (`landing` | `system`), `status` (`review` | `changes` | `approved` | `live`, set by hand), `th` / `en` (path or `null`), `updated`, `change` (one line on what changed for the reviewer, or `""`), `thumbVersion`; optional `parent` + `sub` (a variant shown inside its parent's viewer) and `hidden: true` (kept out of the review gallery, still in `/dev`; design-system pages, user 2026-11-30). Thumbnails and `updated` refresh themselves: on every push to `main` the GitHub Action `thumbs.yml` recaptures each page whose HTML or `asset/<page-folder>-page/` changed and commits the image, `thumbVersion` and `updated` back (so a push deploys twice). Don't edit `thumbVersion` or `updated` by hand; set `status` and `change` when a page goes to review. The Ledger-vs-app and A/B directions pages were deleted on 2026-11-30.
+1. **Page list:** every page in `website/pages/` has an entry in `website/pages.json`: `name` (what marketing calls it), `type` (`landing` | `system`), `status` (`review` | `changes` | `approved` | `live`, set by hand), `th` / `en` (path or `null`), `updated`, `change` (one line on what changed for the reviewer, or `""`), `thumbVersion`; optional `parent` + `sub` (a variant shown inside its parent's viewer). Thumbnails and `updated` refresh themselves: on every push to `main` the GitHub Action `thumbs.yml` recaptures each page whose HTML or `asset/<page-folder>-page/` changed and commits the image, `thumbVersion` and `updated` back (so a push deploys twice). Don't edit `thumbVersion` or `updated` by hand; set `status` and `change` when a page goes to review. Design-system pages are not in `pages.json` (user, 2026-11-30): the Design Library is linked from Dev Resources on `/dev`. The Ledger-vs-app and A/B directions pages were deleted on 2026-11-30.
 2. A TH page has an EN page, and both are in the commit.
 3. Preview TH and EN; TH/EN CSS parity.
 4. No 404s, no Figma URLs.
