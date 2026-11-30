@@ -1,0 +1,72 @@
+# Refresh the review gallery thumbnails (website/index.html) whenever a page changes.
+# Captures only the pages whose HTML or asset folder changed in the push, writes the
+# new thumbVersion and updated date into website/pages.json, and commits them back.
+# Pushes made with GITHUB_TOKEN never start another workflow run, so this cannot loop.
+name: Refresh page thumbnails
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/pages/**'
+      - 'website/asset/**'
+      - 'website/pages.json'
+      - 'tools/index-thumbs.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thumbs
+  cancel-in-progress: false
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright and Pillow
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Serve the website
+        run: |
+          npx --yes serve -p 3940 website > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3940/ > /dev/null && break; sleep 1; done
+
+      - name: Capture changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        # A manual run recaptures every page; a push recaptures only what it changed.
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python tools/index-thumbs.py http://localhost:3940
+          else
+            python tools/index-thumbs.py http://localhost:3940 --changed "$BEFORE..${{ github.sha }}"
+          fi
+
+      - name: Commit thumbnails
+        run: |
+          git add website/asset/index-thumbs website/pages.json
+          if git diff --cached --quiet; then
+            echo "Thumbnails already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh page thumbnails"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -2,5 +2,14 @@
   "buildCommand": "cat CLAUDE.md DESIGN.md docs/guides/*.md > website/CLAUDE.md",
   "outputDirectory": "website",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/dev", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/pages.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    {
+      "source": "/asset/index-thumbs/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ]
 }
