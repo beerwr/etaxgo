@@ -28,5 +28,11 @@ The first two builds missed most of the Artifact: its sections fade in on scroll
 - Stats: icons removed, number + label only (reference `.stats`).
 - Standards: empeo security-band design (empeo-highlight-payroll-outsourcing `.security`): centred heading and paragraph, then a row of marks. ISO/IEC 27001 and ISO/IEC 29110 badges are copied from the empeo assets; confirm they cover eTaxGo before publishing. ETDA and "อัปเดตตามเกณฑ์สรรพากร" have no logo file, so they are shown as text marks.
 - Hidden cost: archive photo removed; the three figures are a short one-line strip and the calculator is the focus (bigger type and padding).
-- CTA: added `photo-cta-consultant.webp` (Magnific, AI-generated) under the contact links.
+- CTA: a consultant photo was tried and removed at the user's request; the section has copy + form only.
 - Icons are inlined as data URIs at build time so they show when the file is opened from disk.
+
+## Solutions visuals (2026-11-27)
+
+- Each tab: a real photo (the reference page's `photo-usecase-*.webp`) with the real product UI on top. Online store: the LINE/LIFF request mock (from `apps/liff` RequestForm). Accounting / ERP: crop of the real monthly summary screen + an API chip. Government standards: crop of the real "ส่งกรมสรรพากร" screen (pending / RD reply / approved / rejected). Multi-company: crop of the real dashboard with the company and branch switcher.
+- UI crops live in `website/asset/etaxgo-highlight-hidden-cost-page/ui-*.webp`; they bleed off the right edge so the text stays readable. Visual column is 7/12 from 1024 px.
+- Borders removed across the page (user, 2026-11-27): fills and soft shadows instead; form inputs keep their outline. The slider and checkbox are custom-styled with no border.
