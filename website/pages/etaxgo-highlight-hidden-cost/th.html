@@ -1195,7 +1195,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 /* Standards: empeo security band (empeo-highlight-payroll-outsourcing .security) */
 .security-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px}
 .security-text{max-width:760px}
-.security-text p{max-width:680px}
+.security-text p{max-width:720px}
 .security-inner .tx-sechead + *{margin-top:0}
 .security-logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:40px}
 .security-logos img{height:72px;width:auto;display:block}
@@ -1205,7 +1205,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .security-mark span:not(.ic){font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-2)}
 @media (max-width:639px){.security-logos{gap:16px}.security-logos img{height:56px}.security-mark{height:auto;padding:12px 16px;width:100%}}
 /* CTA photo (user, 2026-11-27: "CTA Section ขอภาพด้วย") */
-.endlead__grid{align-items:start}
 .endlead__photo{margin:32px 0 0;border-radius:var(--r-2xl);overflow:hidden;aspect-ratio:16 / 9;box-shadow:0 0 0 1px var(--c-inverse-border)}
 .endlead__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:30% center}
 /* Hidden cost: figures as a quiet strip, the calculator is the hero of the section (user, 2026-11-27) */
@@ -1225,6 +1224,101 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .calc__total small{font-size:36px}
 @media (max-width:1023px){.pain--mini{grid-template-columns:1fr}.pain--mini li + li{border-left:0;border-top:var(--line)}.calc__in,.calc__out{padding:40px}}
 @media (max-width:639px){.pain--mini li{padding:14px 4px}.calc__in,.calc__out{padding:24px}.calc__in h3{font-size:20px;line-height:30px}.calc__total{font-size:44px;line-height:52px}.calc__total small{font-size:24px}.calc__row output{font-size:28px;line-height:36px}}
+.security-logos img.security-logo--etda{height:88px}
+@media (max-width:639px){.security-logos img.security-logo--etda{height:72px}}
+
+/* ═══ No border lines (user, 2026-11-27: "ไม่เอา borderline พยายามใช้สีและเงาแทน")
+   Separation comes from tinted fills and soft shadows. Form inputs keep their outline: an input with no edge is hard to find. ═══ */
+:root{--shadow-soft:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);--shadow-lift:0 2px 4px rgba(15,23,42,.04),0 16px 40px rgba(15,23,42,.10)}
+/* nav: shadow instead of the bottom rule once it turns solid */
+.tx-nav{border-bottom:0}
+.tx-nav--overlay::before{border-bottom:0;box-shadow:0 1px 16px rgba(15,23,42,.08)}
+/* hero */
+.hero .tx-badge{border:0;background:rgba(255,255,255,.14)}
+.hero__actions .tx-btn--secondary{border-color:transparent;background:rgba(255,255,255,.14)}
+.hero__actions .tx-btn--secondary:hover{border-color:transparent;background:rgba(255,255,255,.22)}
+.app__bar{border-bottom:0}
+.app__counts li{border:0;background:#F1F5F9}
+.app__table td{border-top:0}
+.app__table tbody tr:nth-child(even) td{background:#F8FAFC}
+/* value strip: tinted band, no rules */
+.strip{border-bottom:0;background:var(--c-bg-subtle)}
+.strip__item + .strip__item{border-left:0}
+/* hidden cost */
+.pain--mini{border-top:0;border-bottom:0;gap:var(--grid-gap)}
+.pain--mini li{border-radius:var(--r-xl);background:var(--c-bg-subtle);padding:20px 24px}
+.pain--mini li + li{border-left:0}
+.calc{box-shadow:0 24px 64px rgba(196,22,31,.14),var(--shadow-soft)}
+/* solutions */
+.sol__tab{border-color:transparent;box-shadow:var(--shadow-soft)}
+.sol__tab:hover{border-color:transparent;box-shadow:var(--shadow-lift)}
+.sol__tab[aria-selected="true"]{border-color:transparent}
+.sol__vis{border:0;background:linear-gradient(160deg,#F7F7F7 0%,#EFEFF2 100%)}
+.phone__top{border-bottom:0;background:#F8FAFC}
+.liff__f{border:0;background:#F1F5F9}
+.code__res{border-top:0;background:#111a2e}
+.tree ul{border-left:0;padding-left:0}
+/* how it works */
+.how li{border:0;box-shadow:var(--shadow-soft)}
+@media (hover:hover){.how li:hover{box-shadow:var(--shadow-lift)}}
+/* stats: spacing only */
+.stats__item{border-left:0;padding-left:0}
+/* standards */
+.security-mark{box-shadow:var(--shadow-soft)}
+/* testimonial */
+.voice__card{box-shadow:var(--shadow-soft);background:var(--c-surface)}
+/* onboarding badges on the ink sheet */
+.sheet--ink .onboard-docs .tx-badge{box-shadow:none;background:rgba(255,255,255,.10)}
+.onboard__step:not(:last-child)::after{border-top-color:rgba(255,255,255,.16)}
+/* FAQ */
+@media (hover:hover){.sheet .faq-item:not(.open):hover{box-shadow:var(--shadow-soft)}}
+@media (max-width:1023px){.strip__item + .strip__item{border-top:0}.pain--mini li + li{border-top:0}}
+@media (max-width:767px){.onboard__step:not(:last-child)::after{border-left-color:rgba(255,255,255,.16)}}
+/* calculator slider: custom track, no native border (user screenshot, 2026-11-27). JS sets --p = filled share */
+.calc__range{-webkit-appearance:none;appearance:none;height:8px;margin-top:24px;margin-bottom:12px;border:0;border-radius:999px;outline:0;background:linear-gradient(90deg,var(--c-accent) 0 var(--p,5%),#ECECF1 var(--p,5%) 100%)}
+.calc__range::-webkit-slider-runnable-track{height:8px;border:0;border-radius:999px;background:transparent}
+.calc__range::-moz-range-track{height:8px;border:0;border-radius:999px;background:#ECECF1}
+.calc__range::-moz-range-progress{height:8px;border-radius:999px;background:var(--c-accent)}
+.calc__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab;transition:transform var(--dur-fast) var(--ease-out)}
+.calc__range::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab}
+.calc__range:active::-webkit-slider-thumb{transform:scale(1.1);cursor:grabbing}
+.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:8px}
+/* checkbox: tinted fill instead of the native grey outline */
+.calc__opt input{-webkit-appearance:none;appearance:none;flex-shrink:0;width:22px;height:22px;margin:0;border:0;border-radius:6px;background:#ECECF1;display:grid;place-items:center;transition:background var(--dur-fast) var(--ease-out)}
+.calc__opt input:checked{background:var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/14px no-repeat}
+.calc__opt input:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+/* Solutions visuals: real photo + real product UI on top (user, 2026-11-27: "ภาพจริง หรือ Exact UI") */
+.sol__vis--photo{position:relative;overflow:hidden;min-height:440px;padding:0;background:#E5E7EB;display:block}
+.sol__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sol__vis--photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0) 30%,rgba(15,23,42,.45) 100%);pointer-events:none}
+.sol__layer{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.sol__layer--phone{left:auto;right:28px;bottom:-60px;width:auto}
+.sol__layer--phone .phone{width:240px;box-shadow:0 24px 56px rgba(15,23,42,.35)}
+.uicard{margin:0;width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 56px rgba(15,23,42,.30)}
+.uicard__bar{display:flex;gap:6px;height:24px;align-items:center;padding:0 12px;background:#F1F5F9}
+.uicard__bar i{width:8px;height:8px;border-radius:50%;background:#CBD5E1}
+.uicard img{display:block;width:100%;height:auto}
+.sol__chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#0F172A;color:#E2E8F0;font:12px/18px var(--font-mono);box-shadow:0 12px 28px rgba(15,23,42,.35)}
+.sol__chip .ic{width:14px;height:14px;color:#FCA5A5}
+.sol__chip .badge{font-family:var(--font-sans)}
+@media (max-width:639px){
+  .sol__vis--photo{min-height:340px}
+  .sol__layer{left:12px;right:12px;bottom:12px}
+  .sol__layer--phone{left:auto;right:12px;bottom:-80px}
+  .sol__layer--phone .phone{width:210px}
+  .sol__chip{font-size:11px}
+}
+#sol-p0 .sol__photo{object-position:92% center}
+#sol-p0 .sol__layer--phone{right:auto;left:28px;bottom:-110px}
+@media (max-width:639px){#sol-p0 .sol__layer--phone{left:12px;bottom:-130px}}
+/* bigger visual column; product UI peeks in from the bottom-right edge so it stays readable */
+@media (min-width:1024px){.sol__panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:40px}}
+.sol__vis--photo{min-height:480px}
+.sol__layer:not(.sol__layer--phone){left:12%;right:-6%;bottom:auto;top:30%}
+#sol-p1 .sol__layer{top:16%;left:30%}
+#sol-p1 .sol__chip{position:absolute;left:-22%;bottom:auto;top:62%}
+.sol__layer .uicard{border-radius:12px 0 0 0}
+@media (max-width:639px){.sol__layer:not(.sol__layer--phone){left:8%;right:-20%;top:28%}#sol-p1 .sol__layer{left:8%;top:14%}#sol-p1 .sol__chip{left:4%;top:auto;bottom:24px;position:fixed;position:absolute}}
 
 </style>
 </head>
@@ -1380,8 +1474,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
             </ul>
             <a class="tx-btn tx-btn--primary tx-btn--lg" href="#lead" data-focus-form>ขอคำปรึกษาสำหรับร้านออนไลน์<span class="ic i-arrow-right" aria-hidden="true"></span></a>
           </div>
-          <div class="sol__vis" aria-hidden="true">
-            <div class="phone">
+          <div class="sol__vis sol__vis--photo"><img class="sol__photo" src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-shop.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""><div class="sol__layer sol__layer--phone" aria-hidden="true"><div class="phone">
               <div class="phone__top"><span class="ic i-msg"></span>LINE · ร้านของคุณ</div>
               <div class="phone__chat">
                 <div class="bub bub--me">ขอใบกำกับภาษีเต็มรูปค่ะ</div>
@@ -1397,8 +1490,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
                 </div>
                 <div class="bub bub--ok"><span class="ic i-check"></span>ส่งใบกำกับภาษีให้แล้วค่ะ (PDF)</div>
               </div>
-            </div>
-          </div>
+            </div></div></div>
         </div>
 
         <div class="sol__panel" role="tabpanel" id="sol-p1" aria-labelledby="sol-t1" tabindex="0" hidden>
@@ -1413,20 +1505,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
             </ul>
             <a class="tx-btn tx-btn--primary tx-btn--lg" href="#lead" data-focus-form>ขอคำปรึกษาเรื่องการเชื่อมระบบ<span class="ic i-arrow-right" aria-hidden="true"></span></a>
           </div>
-          <div class="sol__vis" aria-hidden="true">
-            <div class="code">
-              <div class="code__bar"><i></i><i></i><i></i><span>erp → eTaxGo</span></div>
-<pre><span class="c">// ส่งเอกสารจาก ERP เข้า eTaxGo</span>
-<span class="m">POST</span> /api/v1/documents
-{
-  <span class="k">"documentType"</span>: <span class="s">"TaxInvoice"</span>,
-  <span class="k">"documentNo"</span>: <span class="s">"INV-6911-0412"</span>,
-  <span class="k">"buyer"</span>: { <span class="k">"taxId"</span>: <span class="s">"0105xxxxxxxxx"</span> },
-  <span class="k">"sendToRD"</span>: <span class="b">true</span>
-}</pre>
-              <div class="code__res"><span class="ic i-check"></span>ออก e-Tax และนำส่งสรรพากรอัตโนมัติ</div>
-            </div>
-          </div>
+          <div class="sol__vis sol__vis--photo"><img class="sol__photo" src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-accounting.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""><div class="sol__layer"><figure class="uicard"><div class="uicard__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-monthly-summary.webp" width="1108" height="1022" loading="lazy" decoding="async" alt="หน้าสรุปรายเดือนของ eTaxGo แสดงจำนวนเอกสาร ราคาก่อน VAT, VAT และยอดรวมรายวัน พร้อมปุ่ม Export .xlsx"></figure><span class="sol__chip" aria-hidden="true"><span class="ic i-plug"></span>POST /api/v1/documents<span class="badge badge--ok"><span class="ic i-check"></span>ส่ง RD แล้ว</span></span></div></div>
         </div>
 
         <div class="sol__panel" role="tabpanel" id="sol-p2" aria-labelledby="sol-t2" tabindex="0" hidden>
@@ -1441,13 +1520,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
             </ul>
             <a class="tx-btn tx-btn--primary tx-btn--lg" href="#lead" data-focus-form>ขอคำปรึกษาเรื่องมาตรฐาน<span class="ic i-arrow-right" aria-hidden="true"></span></a>
           </div>
-          <div class="sol__vis" aria-hidden="true">
-            <ul class="certs">
-              <li><span class="strip__ic"><span class="ic i-badge-check"></span></span><div><b>Service Provider Advanced</b><span>ETDA · ขมธอ. 21-2562</span></div><em class="badge badge--ok"><span class="ic i-check"></span>รับรอง</em></li>
-              <li><span class="strip__ic"><span class="ic i-lock"></span></span><div><b>ISO/IEC 27001</b><span>Information Security Management</span></div><em class="badge badge--ok"><span class="ic i-check"></span>รับรอง</em></li>
-              <li><span class="strip__ic"><span class="ic i-file-check"></span></span><div><b>PDF/A-3 + Digital Signature</b><span>ตรวจสอบต้นฉบับด้วย PKI</span></div><em class="badge badge--run"><span class="ic i-check"></span>รองรับ</em></li>
-            </ul>
-          </div>
+          <div class="sol__vis sol__vis--photo"><img class="sol__photo" src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-compliance.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""><div class="sol__layer"><figure class="uicard"><div class="uicard__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-rd-submissions.webp" width="1138" height="560" loading="lazy" decoding="async" alt="หน้าส่งกรมสรรพากรของ eTaxGo แสดงจำนวนเอกสารรอส่ง รอ RD ตอบกลับ อนุมัติ และถูกปฏิเสธ พร้อมสถานะของแต่ละฉบับ"></figure></div></div>
         </div>
 
         <div class="sol__panel" role="tabpanel" id="sol-p3" aria-labelledby="sol-t3" tabindex="0" hidden>
@@ -1462,16 +1535,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
             </ul>
             <a class="tx-btn tx-btn--primary tx-btn--lg" href="#lead" data-focus-form>ประเมินโครงสร้างองค์กรของคุณ<span class="ic i-arrow-right" aria-hidden="true"></span></a>
           </div>
-          <div class="sol__vis" aria-hidden="true">
-            <div class="tree">
-              <div class="tree__root"><span class="ic i-building"></span>บริษัท ตัวอย่าง โฮลดิ้ง จำกัด<small>3 บริษัท</small></div>
-              <ul>
-                <li class="tree__node"><span class="ic i-building"></span>บริษัท A — สำนักงานใหญ่ <span class="badge badge--ok"><span class="ic i-check"></span>412</span></li>
-                <li class="tree__node"><span class="ic i-store"></span>บริษัท A — สาขา 00001 <span class="badge badge--ok"><span class="ic i-check"></span>268</span></li>
-                <li class="tree__node"><span class="ic i-building"></span>บริษัท B — สำนักงานใหญ่ <span class="badge badge--run"><span class="ic i-clock"></span>9</span></li>
-              </ul>
-            </div>
-          </div>
+          <div class="sol__vis sol__vis--photo"><img class="sol__photo" src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-branches.webp" width="1440" height="900" loading="lazy" decoding="async" alt=""><div class="sol__layer"><figure class="uicard"><div class="uicard__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-company-dashboard.webp" width="1240" height="530" loading="lazy" decoding="async" alt="หน้าเอกสารทั้งหมดของ eTaxGo พร้อมตัวเลือกบริษัทและสาขาที่มุมซ้ายบน และจำนวนเอกสารแต่ละประเภท"></figure></div></div>
         </div>
       </div>
     </div>
@@ -1518,12 +1582,13 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
         <div class="tx-sechead tx-sechead--center security-text">
           <span class="tx-eyebrow" lang="en">Standards and certifications</span>
           <h2 id="std-h">มาตรฐานและการรับรอง</h2>
-          <p>eTaxGo เป็น <span class="nb">Service Provider Advanced</span> <span class="nb">โดย ETDA</span> ผู้ให้บริการจัดทำ ส่งมอบ <span class="nb">และนำส่งข้อมูลอิเล็กทรอนิกส์</span> ได้มาตรฐาน <span class="nb">ISO/IEC 27001</span> ด้านความปลอดภัยของข้อมูล <span class="nb">และ ISO/IEC 29110</span> ด้านกระบวนการพัฒนาซอฟต์แวร์ <span class="nb">ทีมงานอัปเดตระบบ</span><span class="nb">ตามเกณฑ์สรรพากร</span><span class="nb">เมื่อข้อกำหนดเปลี่ยน</span></p>
+          <p>รับรองโดย ETDA ระดับ <span class="nb">Service Provider Advanced</span> <span class="nb">ได้มาตรฐาน ISO</span> ด้านความปลอดภัย<span class="nb">และการคุ้มครองข้อมูล</span> <span class="nb">พร้อมอัปเดตตามเกณฑ์สรรพากรเสมอ</span></p>
         </div>
         <ul class="security-logos">
-          <li class="security-mark"><span class="ic i-badge-check" aria-hidden="true"></span><span><b>Service Provider Advanced</b>ETDA · ขมธอ. 21-2562</span></li>
+          <li><img class="security-logo--etda" src="../../asset/etaxgo-highlight-hidden-cost-page/security-etda-sp-advanced.webp" alt="ETDA Trusted Service: ระบบสารสนเทศของผู้ให้บริการจัดทำและนำส่งข้อมูลอิเล็กทรอนิกส์ ระดับ Advanced (สพธอ.66-021)" loading="lazy" width="510" height="234"></li>
           <li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27001.webp" alt="ISO/IEC 27001" loading="lazy" width="120" height="120"></li>
           <li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-29110.webp" alt="TÜV NORD (Thailand) ISO/IEC 29110" loading="lazy" width="120" height="120"></li>
+          <li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27701.webp" alt="BSI ISO/IEC 27701" loading="lazy" width="231" height="120"></li>
           <li class="security-mark"><span class="ic i-refresh" aria-hidden="true"></span><span><b>อัปเดตตามเกณฑ์สรรพากร</b>ปรับระบบให้เมื่อข้อกำหนดเปลี่ยน</span></li>
         </ul>
       </div>
@@ -1624,7 +1689,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
           <a href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
           <a href="mailto:hello@etaxgo.com"><span class="ic i-mail" aria-hidden="true"></span>hello@etaxgo.com</a>
         </div>
-        <figure class="endlead__photo"><img src="../../asset/etaxgo-highlight-hidden-cost-page/photo-cta-consultant.webp" width="1400" height="792" loading="lazy" decoding="async" alt="ทีม Customer Success ของ eTaxGo ให้คำปรึกษาลูกค้าผ่านวิดีโอคอล"></figure>
       </div>
 
       <div class="tx-card lead" id="lead">
