@@ -1,6 +1,6 @@
 # eTaxGo e-Tax Invoice landing page
 
-Lead-generation landing page: "ขอคำปรึกษาฟรี" form above the fold. TH only while iterating (`th.html`); no `en.html` or `wp/` yet.
+Lead-generation landing page: "ขอคำปรึกษาฟรี" form above the fold. **Page exception: TH only** (user, 2026-12-01: "ไม่ทำ en"): no `en.html`; it ships without one, overriding deploy checklist item 2 for this page. `wp/` is generated TH only (user, 2026-12-01: "แต่ทำ wp handoff"): `tools/wp-pages.json` wrapper `.eti-page`, prefix `eti`, nothing stripped (no navbar or footer on this page).
 
 ## Source
 
