@@ -119,8 +119,7 @@
   --sec-pad: 180px;        /* 120 tablet · 80 mobile */
   --card-pad: 24px;        /* 20 under 640 */
   --row-h: 56px;           /* table row (app ~60) */
-  --nav-h: 72px;           /* sticky navbar · 64 under 1024 */
-  --scroll-offset: 96px;   /* = nav-h + 24 · scroll-margin-top for anchors */
+  --scroll-offset: 24px;   /* scroll-margin-top for anchors (no navbar on this page) */
 
   /* ── F2.5 Media ratios ───────────────────────────────────────────── */
   --ratio-wide: 16 / 9;    /* product screenshots, video */
@@ -164,7 +163,7 @@
 /* F2.1 Breakpoints (media queries can't read variables; these are the only values):
    mobile < 640 · tablet 640–1023 · desktop ≥ 1024 · wide ≥ 1280 */
 @media (max-width: 1023px) {
-  :root { --grid-gap: 20px; --sec-pad: 120px; --nav-h: 64px; --scroll-offset: 88px; }
+  :root { --grid-gap: 20px; --sec-pad: 120px; }
 }
 @media (max-width: 639px) {
   :root { --gutter: 16px; --grid-gap: 16px; --sec-pad: 80px; --card-pad: 20px; }
@@ -202,14 +201,12 @@ p,li,dd{text-wrap:pretty}
 .i-alert{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E")/*icon:lucide/circle-alert*/}
 .i-file-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='m9 15 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/file-check*/}
 .i-lock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='16' r='1'/%3E%3Crect x='3' y='10' width='18' height='12' rx='2'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3C/svg%3E")/*icon:lucide/lock-keyhole*/}
-.i-menu{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' x2='20' y1='12' y2='12'/%3E%3Cline x1='4' x2='20' y1='6' y2='6'/%3E%3Cline x1='4' x2='20' y1='18' y2='18'/%3E%3C/svg%3E")/*icon:lucide/menu*/}
 .i-phone{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E")/*icon:lucide/phone*/}
 .i-refresh{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/%3E%3Cpath d='M8 16H3v5'/%3E%3C/svg%3E")/*icon:lucide/refresh-cw*/}
 .i-send{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E")/*icon:lucide/send*/}
 .i-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/shield-check*/}
 .i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/calendar-check*/}
 .i-workflow{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='8' x='3' y='3' rx='2'/%3E%3Cpath d='M7 11v4a2 2 0 0 0 2 2h4'/%3E%3Crect width='8' height='8' x='13' y='13' rx='2'/%3E%3C/svg%3E")/*icon:lucide/workflow*/}
-.i-x{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")/*icon:lucide/x*/}
 .i-file-text{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")/*icon:lucide/file-text*/}
 .i-package{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7'/%3E%3Cpath d='m7.5 4.27 9 5.15'/%3E%3C/svg%3E")/*icon:lucide/package*/}
 .i-users{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")/*icon:lucide/users*/}
@@ -346,20 +343,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .tx-alert > span:last-child{color:var(--c-text)}
 
 /* ── Navbar (C6) ── */
-.tx-nav{position:sticky;top:0;z-index:var(--z-nav);background:var(--c-surface);border-bottom:var(--line)}
-.tx-nav__in{display:flex;align-items:center;gap:32px;height:var(--nav-h)}
-.tx-nav__logo{display:block;border-radius:var(--r-xs)}
-.tx-nav__logo img{height:28px;width:auto}
-.tx-nav__logo:focus-visible{outline:var(--focus-ring);outline-offset:4px}
-.tx-nav__links{display:flex;gap:4px;flex:1}
-.tx-nav__links a{position:relative;display:flex;align-items:center;height:var(--nav-h);padding:0 12px;font-size:var(--fs-sm);font-weight:500;color:var(--c-text);text-decoration:none;transition:color var(--dur-fast)}
-.tx-nav__links a::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--c-accent);transform:scaleX(0);transition:transform var(--dur-base) var(--ease-out)}
-.tx-nav__links a:hover{color:var(--c-accent-text)}
-.tx-nav__links a:hover::after{transform:none}
-.tx-nav__links a:focus-visible{outline:var(--focus-ring);outline-offset:-4px;border-radius:var(--r-md)}
-.tx-nav__end{display:flex;align-items:center;gap:8px;margin-left:auto}
-.tx-nav__menu{display:none}
-.tx-nav__panel{display:none}
 
 /* ═══════════════ Page: etaxgo-highlight-e-tax-invoice ═══════════════ */
 /* Layout after calendly.com (user, 2026-11-26): rounded "sheets" inset from the viewport,
@@ -387,12 +370,12 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .tx-visual::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
 
 /* ── Hero: red sheet, white copy, lead form beside ── */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;margin-top:calc(-1 * var(--nav-h));padding:calc(var(--hero-pt) + var(--nav-h)) 0 112px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;padding:var(--hero-pt) 0 112px}
 .hero::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--hero-scrim);pointer-events:none}
-.hero .tx-container,.tx-nav .tx-container{max-width:1440px}
+.hero .tx-container{max-width:1440px}
 /* the form card is 600 wide from 1280, 460 at 1024–1279 (user, 2026-11-26: "ขยาย box field อีกหน่อย เล็กไป", then "ขยาย width"; was 480 / 420, then 544) */
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:64px;align-items:center}
-/* Desktop: the hero fills the first screen and its text and form sit centred in the space below the bar
+/* Desktop: the hero fills the first screen and its text and form sit centred in the first screen
    (user, 2026-11-26: the form sat low and ran into the bottom edge; then "ยืด margin bottom นิดนึง": bottom padding 104 desktop, 120 tablet, 80 phone). It grows past the screen only when the content needs it. */
 @media (min-width:1024px){
   .hero{--hero-pt:48px;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding-bottom:104px}
@@ -416,7 +399,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 /* implied consent under the button instead of a checkbox (user, 2026-11-27, the empeo pattern) */
 .lead__terms{grid-column:1 / -1;margin-top:-4px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-2)}
 .lead .tx-btn{grid-column:1 / -1;width:100%}
-.lead__note{grid-column:1 / -1;display:flex;justify-content:center;gap:6px;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);text-align:center}
 .lead__done{margin-top:24px}
 .lead__done[hidden]{display:none}
 .lead__done b{display:block;color:var(--c-text);font-weight:600}
@@ -433,7 +415,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
   .lead .tx-dd__opt{min-height:40px;font-size:var(--fs-body);line-height:var(--lh-body)}
   .lead__terms{font-size:var(--fs-sm);line-height:var(--lh-sm)}
   .lead .tx-btn{--h:56px;--fs:var(--fs-body-lg)}
-  .lead__note{font-size:var(--fs-sm);line-height:var(--lh-sm)}
 }
 
 /* ── Integration logos: own white section, real brand logos ── */
@@ -627,15 +608,22 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .wf__rows{display:grid;gap:14px;margin-top:16px}
 .wf__rows li{display:flex;align-items:center;justify-content:space-between;gap:8px;height:18px}
 .wf__rows i{display:block;width:var(--w);height:8px;border-radius:4px;background:var(--gray-200);transform-origin:left center}
-.wf__rows i{animation:wf-import-fill 2.4s var(--ease-out) infinite;animation-delay:calc(var(--i) * 180ms)}
-@keyframes wf-import-fill{0%,8%{transform:scaleX(0)}24%,76%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+/* Step 1 plays once too (user, 2026-12-01: "นำเข้าเอกสารก็ไม่ต้อง play loop ตรง Text ในกระดาษ"): the rows fill once and stay;
+   JS restarts them when step 1 is entered or clicked again */
+.wf[data-step="0"] .wf__rows i{animation:wf-fill-once 600ms var(--ease-out) both;animation-delay:calc(var(--i) * 120ms)}
 .wf:not(.is-visible) .wf__rows i{animation-play-state:paused}
+/* Step 2 plays once (user, 2026-12-01: "trigger animate รอบเดียว ไม่ต้องวนซ้ำ ยกเว้นกดอีกครั้ง"): the rows fill once and stay, then the
+   checks and the XML tag land. From step 2 on the rows stay filled; JS replays the scene when step 2 is entered or clicked again. */
+.wf:not([data-step="0"]) .wf__rows i{animation:none;transform:none}
+.wf[data-step="1"] .wf__rows i{animation:wf-fill-once 600ms var(--ease-out) both;animation-delay:calc(var(--i) * 120ms)}
+@keyframes wf-fill-once{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wf.is-reset,.wf.is-reset *{transition:none !important;animation:none !important}
 .wf__rows .wf__chk{width:16px;height:16px;color:var(--c-success,#047857);opacity:0;transform:scale(.6);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
 .wf:not([data-step="0"]) .wf__chk{opacity:1;transform:none}
-.wf[data-step="1"] .wf__chk{transition-delay:calc(200ms + var(--i) * 160ms)}
+.wf[data-step="1"] .wf__chk{transition-delay:calc(500ms + var(--i) * 120ms)}
 .wf__xml{position:absolute;right:-18px;top:-14px;padding:4px 10px;border-radius:var(--r-round);background:var(--c-accent);color:#fff;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;box-shadow:0 6px 16px rgba(235,28,38,.4);opacity:0;transform:translateY(6px) scale(.9);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
 .wf:not([data-step="0"]) .wf__xml{opacity:1;transform:none}
-.wf[data-step="1"] .wf__xml{transition-delay:900ms}
+.wf[data-step="1"] .wf__xml{transition-delay:1100ms}
 .wf__sign{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--c-border)}
 /* a signature with an underline flourish, drawn in navy pen ink with a thin stroke so it reads as handwriting, not a scribble */
 .wf__sign svg{width:128px;height:40px;fill:none;stroke:#1E3A8A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -656,6 +644,9 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .wf__dst li > span:last-child{position:absolute;left:0;top:58px;width:52px;text-align:center;font-size:12px;line-height:16px;display:flex;justify-content:center}
 .wf__dst li{position:relative}
 .wf[data-step="3"] .wf__dst li{opacity:1;transform:none;transition-delay:calc(200ms + var(--i) * 120ms)}
+/* step 4 lands: each destination lights up red once its document arrives (review 2026-12-01: the scene ended without a "delivered" state) */
+.wf__node{transition:background-color var(--dur-slow) var(--ease-out),box-shadow var(--dur-slow) var(--ease-out)}
+.wf[data-step="3"] .wf__node{background:rgba(235,28,38,.18);box-shadow:inset 0 0 0 1px var(--c-accent);transition-delay:calc(560ms + var(--i) * 120ms)}
 .docs{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .docs__visual{aspect-ratio:1 / 1;border-radius:var(--panel-r);overflow:hidden;background:var(--c-bg-subtle)}
 .docs__visual img{display:block;width:100%;height:100%;object-fit:cover}
@@ -748,35 +739,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 /* Scroll reveal: JS adds .js to <html> and .rv to blocks, so content stays visible without JS */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
 .js .rv.is-in{opacity:1;transform:none}
-.tx-nav{transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
-/* Hides on scroll down, returns on scroll up (user, 2026-11-26). Moves 40px further than its height so the blur fade below it leaves too. */
-.tx-nav.is-hidden{transform:translateY(calc(-100% - 40px))}
-.tx-nav.is-scrolled{box-shadow:0 1px 12px rgba(15,23,42,.08)}
-/* Over the hero (user, 2026-11-26: "navbar ไม่สวย", chose transparent-on-hero): the bar is see-through with a white logo
-   and white links while it sits on the hero photo, then fades to the white bar once the hero has scrolled past (JS adds .is-solid). */
-.tx-nav--overlay{background:transparent;border-bottom:0}
-.tx-nav--overlay::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.84);border-bottom:var(--line);opacity:1;transition:opacity var(--dur-base) var(--ease-out)}
-/* Progressive blur (user, 2026-11-26): three backdrop-blur layers, each stronger and masked shorter, so the blur is heaviest at the
-   top edge and fades out 32px below the bar instead of stopping at a hard line. Under the white bar it frosts the page behind it. */
-.tx-nav__blur{position:absolute;left:0;right:0;top:0;height:calc(100% + 32px);z-index:-2;pointer-events:none}
-.tx-nav__blur i{position:absolute;inset:0}
-.tx-nav__blur i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-.tx-nav__blur i:nth-child(2){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:linear-gradient(#000 35%,transparent 75%);mask:linear-gradient(#000 35%,transparent 75%)}
-.tx-nav__blur i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(#000 15%,transparent 55%);mask:linear-gradient(#000 15%,transparent 55%)}
-@media (prefers-reduced-transparency:reduce){.tx-nav--overlay::before{background:var(--c-surface)}}
-.tx-nav__logo{display:grid}
-.tx-nav__logo img{grid-area:1 / 1;transition:opacity var(--dur-base) var(--ease-out)}
-.tx-nav__logo .is-white{opacity:0}
-.tx-nav--overlay:not(.is-solid){background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,0));box-shadow:none;--c-focus:#fff}
-.tx-nav--overlay:not(.is-solid)::before{opacity:0}
-.tx-nav--overlay:not(.is-solid) .tx-nav__logo .is-white{opacity:1}
-.tx-nav--overlay:not(.is-solid) .tx-nav__logo .is-colour{opacity:0}
-.tx-nav--overlay:not(.is-solid) .tx-nav__links a{color:rgba(255,255,255,.82)}
-.tx-nav--overlay:not(.is-solid) .tx-nav__links a:hover{color:#fff}
-.tx-nav--overlay:not(.is-solid) .tx-nav__links a::after{background:#fff}
-.tx-nav--overlay:not(.is-solid) .tx-btn--ghost{color:#fff}
-.tx-nav--overlay:not(.is-solid) .tx-btn--ghost:hover{background:rgba(255,255,255,.12);color:#fff}
-.tx-nav--overlay .tx-nav__links a,.tx-nav--overlay .tx-btn--ghost{transition:color var(--dur-base) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
   .tx-btn .i-arrow-right{transition:transform var(--dur-fast) var(--ease-out)}
   .tx-btn:hover .i-arrow-right{transform:translateX(3px)}
@@ -791,7 +753,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
   .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none}
   .step::before,.wf *{transition:none !important;animation:none !important}
   .onboard__step::before{transition:none}
-  .tx-dd__opt,.step__btn,.tx-nav__panel a{transition:none}
+  .tx-dd__opt,.step__btn{transition:none}
   .tx-dd__list{animation:none}
   .tx-dd__btn .ic{transition:none}
   .hl-dot,.hl-dot::before,.hl-arrow,.shot__desc,.shot__imgs img,.shot__tab,.shot__tab .ic,.shot__ink,.shot__hot button,.faq-item,.faq-q,.faq-q .ic,.faq-a,.faq-a > div{transition:none}
@@ -810,17 +772,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 }
 @media (max-width: 1023px){
   :root{--fs-display:48px;--lh-display:64px;--fs-h1:36px;--lh-h1:52px;--fs-h2:26px;--lh-h2:36px;--sec-pad:96px;--sheet-r:32px;--panel-r:32px}
-  .tx-nav__links,.tx-nav__phone{display:none}
-  .tx-nav__menu{display:inline-flex}
-  .tx-nav__panel{display:block;position:absolute;left:0;right:0;top:100%;background:var(--c-surface);border-bottom:var(--line);box-shadow:var(--shadow-float);padding:8px var(--gutter) 16px;
-    opacity:0;visibility:hidden;transform:translateY(-8px);
-    transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s linear var(--dur-fast)}
-  .tx-nav__panel.is-open{opacity:1;visibility:visible;transform:none;
-    transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),visibility 0s}
-  .tx-nav__panel a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;font-weight:500;color:var(--c-text);text-decoration:none;border-radius:var(--r-md);transition:background-color var(--dur-fast) var(--ease-out)}
-  .tx-nav__panel a:hover{background:var(--c-bg-subtle)}
-  .tx-nav__panel a:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
-  .tx-nav__panel a .ic{width:18px;height:18px;color:var(--c-text-muted)}
   .hero{background-image:url('../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk-mobile.webp');background-size:100% auto;background-position:center top;--hero-pt:72px;padding-bottom:120px}
   .hero::before{background:var(--hero-scrim-v)}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:80px}
@@ -851,7 +802,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 }
 @media (max-width: 639px){
   :root{--fs-display:34px;--lh-display:48px;--fs-h1:28px;--lh-h1:40px;--fs-h2:24px;--lh-h2:34px;--sec-pad:64px;--sheet-inset:8px;--sheet-r:24px;--panel-r:24px}
-  .tx-nav__cta{display:none}
   .hero{--hero-pt:48px;padding-bottom:80px}
   .hero__grid{gap:72px}
   .lead{padding:24px 20px}
@@ -900,38 +850,31 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
   .cta__btns{width:100%;margin-top:28px}
   .cta__trust{flex-direction:column;align-items:flex-start;width:fit-content;margin-top:32px;padding:24px 8px 0}
   }
+
+/* ═══ Mobile review (user, 2026-12-01: "review both mobile exp", then "Fix all") ═══ */
+/* tap targets: inline links get a taller hit area without moving the text */
+.lead__terms a,.tx-sechead p .tx-link,.faq-more .tx-link{display:inline-block;padding-block:10px;margin-block:-10px}
+@media (max-width:639px){
+  /* stats: 2 × 2 instead of four stacked rows */
+  .stats__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+  .stats__item b{font-size:40px;line-height:48px}
+  /* standards: icon left of the text */
+  .standards .tx-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-items:start}
+  .standards .tx-icobox{grid-row:span 2}
+  .standards .tx-card h3{margin-top:0}
+  .standards .tx-card p{grid-column:2;margin-top:4px}
+}
+/* carousel dots: 32 × 44 hit area at every width, same 8px dot */
+.hl-dot{width:32px;height:44px}
+.hl-dot::before{left:12px;right:12px}
+.hl-dot.is-active{width:56px}
+/* How it works: the workflow visual sits above the steps once they stack, so a tapped step and its scene stay together */
+@media (max-width:1023px){.feat__visual{order:-1}}
 </style>
 </head>
 <body>
 <a class="skip" href="#lead">ข้ามไปที่ฟอร์มขอคำปรึกษา</a>
 
-<header class="tx-nav tx-nav--overlay">
-  <div class="tx-nav__blur" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="tx-container tx-nav__in">
-    <a class="tx-nav__logo" href="https://www.etaxgo.com/" aria-label="eTaxGo หน้าแรก">
-      <img class="is-colour" src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="109" height="28" alt="eTaxGo"><img class="is-white" src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="109" height="28" alt="">
-    </a>
-    <nav class="tx-nav__links" aria-label="ส่วนต่าง ๆ ของหน้า">
-      <a href="#usecases">เหมาะกับใคร</a>
-      <a href="#how">ทำงานอย่างไร</a>
-      <a href="#standards">มาตรฐาน</a>
-      <a href="#faq">คำถามที่พบบ่อย</a>
-    </nav>
-    <div class="tx-nav__end">
-      <a class="tx-btn tx-btn--ghost tx-nav__phone" href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
-      <a class="tx-btn tx-btn--primary tx-nav__cta" href="#lead" data-focus-form>ขอคำปรึกษาฟรี</a>
-      <button class="tx-btn tx-btn--ghost tx-btn--icon tx-nav__menu" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="เปิดเมนู"><span class="ic i-menu" aria-hidden="true"></span></button>
-    </div>
-  </div>
-  <nav class="tx-nav__panel" id="navPanel" aria-label="เมนู">
-    <a href="#usecases">เหมาะกับใคร</a>
-    <a href="#how">ทำงานอย่างไร</a>
-    <a href="#standards">มาตรฐาน</a>
-    <a href="#faq">คำถามที่พบบ่อย</a>
-    <a href="#lead" data-focus-form>ขอคำปรึกษาฟรี</a>
-    <a href="tel:027845855"><span class="ic i-phone" aria-hidden="true"></span><span class="num">02-784-5855</span></a>
-  </nav>
-</header>
 
 <main>
   <!-- ═══ Hero: red sheet + lead form ═══ -->
@@ -950,7 +893,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 
       <div class="tx-card lead hero__form" id="lead">
         <h2 id="lead-h">ขอคำปรึกษาฟรี</h2>
-        <p class="lead__sub">ฝากข้อมูลไว้ ทีมผู้เชี่ยวชาญ <span class="nb">e-Tax</span> จะ<span class="nb">ติดต่อกลับ</span>เพื่อประเมินระบบ<span class="nb">ที่เหมาะกับธุรกิจของคุณ</span></p>
+        <p class="lead__sub">ฝากข้อมูลไว้ ทีมผู้เชี่ยวชาญ <span class="nb">e-Tax</span> จะ<span class="nb">ติดต่อกลับ</span><span class="nb">ในเวลาทำการ</span> <span class="nb">จ.–ศ. <span class="num">09:00–18:00 น.</span></span> เพื่อประเมินระบบ<span class="nb">ที่เหมาะกับธุรกิจของคุณ</span></p>
         <form id="leadForm" novalidate aria-labelledby="lead-h">
           <div class="tx-field tx-field--full">
             <label class="tx-label" for="f-name">ชื่อ-นามสกุล<span class="req" aria-hidden="true">*</span></label>
@@ -988,7 +931,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
           </div>
           <button class="tx-btn tx-btn--primary tx-btn--lg" type="submit">ขอคำปรึกษาฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></button>
           <p class="lead__terms">เมื่อกด “ขอคำปรึกษาฟรี” ถือว่าคุณได้อ่านและยอมรับ<wbr><a class="tx-link nb" href="https://www.etaxgo.com/terms-and-conditions/" target="_blank" rel="noopener">ข้อตกลงและเงื่อนไข<span class="sr-only"> (เปิดในแท็บใหม่)</span></a> และ<wbr><a class="tx-link nb" href="https://www.etaxgo.com/privacy-policy/" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว<span class="sr-only"> (เปิดในแท็บใหม่)</span></a></p>
-          <p class="lead__note">ทีมงานติดต่อกลับในเวลาทำการ <span class="nb">จ.–ศ. <span class="num">09:00–18:00 น.</span></span></p>
         </form>
         <div class="tx-alert tx-alert--success lead__done" id="leadDone" role="status" tabindex="-1" hidden>
           <span class="ic i-check" aria-hidden="true"></span>
@@ -1066,9 +1008,9 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
       <div class="stats">
         <ul class="stats__list">
           <li class="stats__item"><b>10+</b><h3>ปี</h3><p>ให้บริการ e-Tax<span class="nb">ต่อเนื่อง</span></p></li>
-          <li class="stats__item"><b>100+</b><h3>องค์กร</h3><p>ครอบคลุมหลาย<span class="nb">อุตสาหกรรม</span></p></li>
-          <li class="stats__item"><b>1.5M</b><h3>ธุรกรรม/เดือน</h3><p>ออกและนำส่ง<span class="nb">เอกสาร</span></p></li>
-          <li class="stats__item"><b>150M</b><h3>ธุรกรรมสะสม</h3><p>ประมวลผลผ่าน eTaxGo</p></li>
+          <li class="stats__item"><b>100+</b><h3>องค์กร</h3><p>ครอบคลุม<span class="nb">หลายอุตสาหกรรม</span></p></li>
+          <li class="stats__item"><b>1.5M</b><h3>ธุรกรรม/เดือน</h3><p>ออกและ<span class="nb">นำส่งเอกสาร</span></p></li>
+          <li class="stats__item"><b>150M</b><h3>ธุรกรรมสะสม</h3><p>ประมวลผล<span class="nb">ผ่าน eTaxGo</span></p></li>
         </ul>
       </div>
     </div>
@@ -1355,26 +1297,8 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 
 <script>
 (function () {
-  /* Scroll reveal + nav shadow (motion rules: DESIGN.md F3.3) */
+  /* Scroll reveal (motion rules: DESIGN.md F3.3) */
   var root = document.documentElement;
-  var nav = document.querySelector('.tx-nav');
-  var hero = document.querySelector('.hero'), lastY = window.scrollY;
-  var onScroll = function () {
-    nav.classList.toggle('is-scrolled', window.scrollY > 4);
-    /* solid once the hero's bottom passes under the bar, or while the menu is open */
-    var past = hero.getBoundingClientRect().bottom <= nav.offsetHeight;
-    nav.classList.toggle('is-solid', past || nav.classList.contains('is-menu'));
-    /* hide on scroll down, show on scroll up; never while the menu is open or focus is inside the bar */
-    var y = window.scrollY, dy = y - lastY;
-    if (Math.abs(dy) > 6) {
-      var hide = dy > 0 && y > nav.offsetHeight * 2 && !nav.classList.contains('is-menu') && !nav.contains(document.activeElement);
-      nav.classList.toggle('is-hidden', hide);
-      lastY = y;
-    }
-    if (y <= 0) nav.classList.remove('is-hidden');
-  };
-  nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
-  window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
 
   /* Reveal check runs on scroll and resize; nothing depends on IntersectionObserver timing */
   root.classList.add('js');
@@ -1418,7 +1342,11 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
       li.classList.toggle('is-active', i === n);
       li.querySelector('.step__btn').setAttribute('aria-pressed', String(i === n));
     });
+    /* step 2 replays from its start each time it is entered or clicked: snap to step 1's state without motion, then play */
+    if (n === 1) { wf.classList.add('is-reset'); wf.setAttribute('data-step', 0); void wf.offsetWidth; wf.classList.remove('is-reset'); }
     wf.setAttribute('data-step', n);
+    /* step 1 replays its row fill each time it is entered or clicked */
+    if (n === 0) wf.querySelectorAll('.wf__rows i').forEach(function (i) { i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; });
   }
   function go(n) {
     clearTimeout(timer); timer = null;
@@ -1446,19 +1374,6 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
     b.addEventListener('focus', function () { if (b.matches(':focus-visible')) { held = true; go(n); } });
     b.addEventListener('blur', function () { if (held) { held = false; setTimeout(function () { if (!stepsEl.contains(document.activeElement)) go(cur); }, 0); } });
   });
-
-  /* Mobile/tablet menu */
-  var btn = document.querySelector('.tx-nav__menu'), panel = document.getElementById('navPanel');
-  function setMenu(open) {
-    panel.classList.toggle('is-open', open);
-    nav.classList.toggle('is-menu', open); onScroll();
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
-    btn.querySelector('.ic').className = 'ic ' + (open ? 'i-x' : 'i-menu');
-  }
-  btn.addEventListener('click', function () { setMenu(!panel.classList.contains('is-open')); });
-  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
 
   /* CTAs that point at the form move focus to its first field */
   document.querySelectorAll('[data-focus-form]').forEach(function (a) {

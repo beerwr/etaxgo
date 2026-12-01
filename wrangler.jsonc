@@ -1,0 +1,15 @@
+// Cloudflare Workers config: the same settings Wrangler auto-detected on every main deploy
+// (worker "etaxgo", static assets from website/), plus an empty "previews" block so the
+// non-main branch builds (`npx wrangler preview`) can run.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "etaxgo",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "website"
+  },
+  "previews": {}
+}

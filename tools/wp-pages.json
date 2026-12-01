@@ -1,3 +1,19 @@
 {
-  "_comment": "One entry per page that gets a wp/ handoff; run python3 tools/wp-handoff.py <page>. Example: \"etaxgo-home\": { \"wrapper\": \".eh-page\", \"prefix\": \"eh\", \"langs\": [\"th\", \"en\"], \"strip\": [\"#loader\", \"nav.site-nav\", \"footer.site-footer\"] }"
+  "_comment": "One entry per page that gets a wp/ handoff; run python3 tools/wp-handoff.py <page>. Example: \"etaxgo-home\": { \"wrapper\": \".eh-page\", \"prefix\": \"eh\", \"langs\": [\"th\", \"en\"], \"strip\": [\"#loader\", \"nav.site-nav\", \"footer.site-footer\"] }",
+  "etaxgo-highlight-e-tax-invoice": {
+    "wrapper": ".eti-page",
+    "prefix": "eti",
+    "langs": [
+      "th"
+    ],
+    "strip": []
+  },
+  "etaxgo-highlight-hidden-cost": {
+    "wrapper": ".ehc-page",
+    "prefix": "ehc",
+    "langs": [
+      "th"
+    ],
+    "strip": []
+  }
 }

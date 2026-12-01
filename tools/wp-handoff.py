@@ -14,6 +14,7 @@ Rules: docs/guides/wordpress-handoff.md. Ported from empeo's per-page wp.py scri
 - :root / body -> wrapper; html rules dropped; body overflow-x:hidden -> overflow-x:clip on the wrapper.
 - `.js X` (the standalone page puts .js on <html>) -> `<wrapper>.js X`; script.js adds .js to the wrapper.
 - No @font-face: font-family follows font-weight (400 gofive-text, 500 gofive-medium, 600/700 gofive-bold).
+  Weight tokens (var(--fw-semibold) etc.) resolve to their number first.
 - !important on typography + margin/padding; layout/visual stay plain.
 - Keyframes are namespaced `<prefix>-`.
 - Elements listed in `strip` (loader, navbar, footer…) are removed from markup and CSS.
@@ -35,11 +36,17 @@ PAGES = os.path.abspath(os.path.join(TOOLS, '..', 'website', 'pages'))
 FAM = {'400': 'gofive-text', '500': 'gofive-medium', '600': 'gofive-bold', '700': 'gofive-bold'}
 IMPORTANT = ('color', 'font-family', 'font-size', 'font-weight', 'line-height', 'text-align', 'text-decoration',
              'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
-             'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left')
+             'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+             'margin-block', 'margin-inline', 'padding-block', 'padding-inline', 'font')  # logical + shorthand keep the source cascade under the reset
+
+
+FW_TOKENS = {'var(--fw-regular)': '400', 'var(--fw-medium)': '500', 'var(--fw-semibold)': '600', 'var(--fw-bold)': '700',
+             'normal': '400', 'bold': '700'}  # tokens.css weight tokens, so var() weights get the right Thrive family
 
 
 def fam(w):
-  return f"{FAM.get(str(w), 'gofive-text')}, 'Sarabun', sans-serif"
+  w = FW_TOKENS.get(str(w).strip(), str(w).strip())
+  return f"{FAM.get(w, 'gofive-text')}, 'Sarabun', sans-serif"
 
 
 def parse(css):
@@ -139,7 +146,7 @@ class Gen:
 /* ── RESET (theme-proof) ── */
 {W}, {W} *, {W} *::before, {W} *::after {{ box-sizing: border-box !important; }}  /* !important: Thrive's thrive_flat.css sets .thrv_wrapper div {{ box-sizing: content-box }} */
 {W} p, {W} h1, {W} h2, {W} h3, {W} h4, {W} h5, {W} h6, {W} span, {W} ul, {W} li, {W} a, {W} figure {{
-  margin: 0 !important; padding: 0 !important; text-shadow: none !important; line-height: inherit !important; letter-spacing: normal;
+  margin: 0 !important; padding: 0 !important; text-shadow: none !important; line-height: inherit !important; letter-spacing: inherit;
 }}
 {W} ul {{ list-style: none !important; }}
 {W} h1, {W} h2, {W} h3, {W} h4, {W} p, {W} span, {W} li, {W} a, {W} button {{ text-transform: none; }}
@@ -210,8 +217,8 @@ class Gen:
     srcs = {l: open(os.path.join(pdir, f'{l}.html'), encoding='utf-8').read() for l in langs}
     base = srcs[langs[0]]
     css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style>(.*?)</style>', base, re.S)), flags=re.S)
-    if re.search(r'url\(\s*[\'"]?\.\./\.\./asset/', css):
-      raise SystemExit('page CSS references ../../asset/: add a path rewrite to tools/wp-handoff.py first')
+    # style.css sits in wp/, one level below the page: ../../asset/ -> ../../../asset/ (local preview; deploy swaps for WP URLs)
+    css = re.sub(r'(url\(\s*[\'"]?)\.\./\.\./asset/', r'\1../../../asset/', css)
     self.keyframes = [k for k in re.findall(r'@keyframes\s+([\w-]+)', css) if 'loader' not in k]
     out = os.path.join(pdir, 'wp')
     os.makedirs(out, exist_ok=True)
