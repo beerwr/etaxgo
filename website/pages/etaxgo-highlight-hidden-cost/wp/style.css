@@ -1055,3 +1055,16 @@
 @media (max-width:359px) {
   .ehc-page .hero .tx-badge { max-width:100%; height:auto; min-height:28px; padding-block:4px !important; white-space:normal; line-height:16px !important }
 }
+@media (max-width:639px) {
+  .ehc-page .tx-btn { white-space:normal; height:auto; min-height:var(--h); padding-block:8px !important; line-height:1.4 !important; text-align:center !important; text-wrap:balance }
+  .ehc-page p, .ehc-page li { text-wrap:pretty }
+}
+@media (max-width:359px) {
+  .ehc-page .onboard__step { grid-template-columns:36px minmax(0,1fr); gap:12px }
+  .ehc-page .onboard__step .step__n { width:36px; height:36px }
+  .ehc-page .tx-btn--lg { --px:16px }
+}
+@media (min-width:1024px) and (max-width:1279px) {
+  .ehc-page .endlead__grid { grid-template-columns:minmax(0,1fr) 440px }
+  .ehc-page .endlead__copy h2 { font-size:32px !important; line-height:44px !important }
+}

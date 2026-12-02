@@ -99,3 +99,15 @@ User: "review both mobile exp", then "Fix all".
 - Under 640: stats are 2 × 2 (40/48 figures); the six standards cards put the icon left of the text.
 - Below 1024 the How it works workflow visual sits above the step list, so a tapped step and its scene stay on screen together.
 - Carousel dots have a 32 × 44 hit area at every width (the dot itself is unchanged). Inline links in the lead terms and the FAQ intro get a 10px invisible padding (hit area about 38–44px) without moving the text.
+
+## Responsive pass 2 (2026-12-02)
+
+User: "highlight page ทั้ง 2 หน้า มีปัญหา mobile responsive เยอะมาก ให้รีวิวแก้ไขให้หมด". Checked 320, 360, 375, 390, 414, 640, 768, 1024, 1280 and 1440 with an overflow, clipping and orphan scan plus full-page screenshots.
+- Under 640, `.tx-btn` may wrap to two balanced lines (`min-height` keeps the size) instead of `nowrap` clipping its label at 320; paragraphs and list items get `text-wrap: pretty`. Headings do not: `pretty` re-broke the authored `.nb` phrasing on Thai headings.
+- `.nb` phrases are never released on small screens (tried; it split authored phrases such as "ได้" / "เอง"). Where a phrase is wider than the column at 320, padding is tightened under 360 instead.
+- Under 360: hero H1 is 28/40 so "ครบ จบ ในระบบเดียว" stays on one line; standards cards use 16px padding (the ETDA card text clipped by 9px); onboarding steps use a 36px number and 12px gap; the logo row's column gap is 20px so FlowAccount and Dynamics 365 share the second row; large buttons use 16px side padding; stat figures are 34/44.
+- Stat "ให้บริการ e-Tax ต่อเนื่อง": "e-Tax" is its own `.nb` so it no longer breaks as "e-" / "Tax".
+- 640–1023: the logo list is capped at 480px so it reads 3 + 2 (Dynamics 365 sat alone on the second row at 768).
+- Known handoff-check flag left as is: the "Service Provider / Advanced" card title wraps at 320, a natural break.
+- Recheck (same day): standards cards keep "ตรวจสอบต้นฉบับ" (PDF/A-3) and "กรมสรรพากร" (rules update) as phrases; both split mid-word at 320. The stat label keeps its authored "e-Tax" + "ต่อเนื่อง" with no space, as before this pass.
+- Recheck 2 (same day): hero H1 is 48/64 at 1024-1279 (64px split "ออกใบ" / "กำกับภาษี" beside the 460px form) and 56/72 at 1280-1319 (64px pushed "ในระบบเดียว" to a 4th line); from 1320 it is the original 64/80, always 3 lines. Standards card "จัดทำ" and "เปลี่ยนเกณฑ์" are phrases (both split at 768). The Thai mid-word scan is clean at every width 320-1440.
