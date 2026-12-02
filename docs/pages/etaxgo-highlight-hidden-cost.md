@@ -55,3 +55,14 @@ User: "review both mobile exp", then "Fix all". Under 640:
 - Stats are 2 × 2 (40/48 figures) instead of four stacked rows.
 - How it works cards put the icon left of the text, number 32px top right.
 - Tap targets: footer phone and email rows are 44px at every width; the calculator slider has a 40px hit area with the visible track still 8px. Inline links in the lead terms and the FAQ intro get a 10px invisible padding (hit area about 38–44px) without moving the text.
+
+## Responsive pass 2 (2026-12-02)
+
+User: "highlight page ทั้ง 2 หน้า มีปัญหา mobile responsive เยอะมาก ให้รีวิวแก้ไขให้หมด". Checked 320, 360, 375, 390, 414, 640, 768, 1024, 1280 and 1440 with an overflow, clipping and orphan scan plus full-page screenshots.
+- Under 640, `.tx-btn` may wrap to two balanced lines (`min-height` keeps the size) instead of `nowrap` clipping its label at 320; paragraphs and list items get `text-wrap: pretty`. Headings do not: `pretty` re-broke the authored `.nb` phrasing on Thai headings.
+- `.nb` phrases are never released on small screens (tried; it split authored phrases such as "ได้" / "เอง"). Where a phrase is wider than the column at 320, padding is tightened under 360 instead.
+- Under 360: onboarding steps use a 36px number and 12px gap (step 3 text clipped by 5px at 320); large buttons use 16px side padding.
+- Solutions panel 1 heading: "ขอใบกำกับเองได้" is one `.nb` phrase, so "ได้" never sits alone at 320. Panel 1 check "ทาง LINE หรืออีเมล" is one phrase ("อีเมล" sat alone at 320). Stat label "ที่ดำเนินการแล้ว" is one phrase (it split "ดำเนิน" / "การ").
+- 1024–1279: the closing lead heading was clipped (two `.nb` lines wider than the copy column). The form column is 440px there and the heading is 32/44.
+- Recheck (same day): Solutions panel 1 photo caption keeps "ใบกำกับทันที" together (it split "ใบ" / "กำกับ" at 320). The caption `p` is a flex container, so its text sits in one inner span; a bare `.nb` would become its own flex item. Hero badge "Service Provider Advanced" is one phrase (same inner-span rule, `.tx-badge` is inline-flex), and how-it-works step 3 keeps "Service Provider" together.
+- Recheck 2 (same day, swept every width 320-1440 with a scan that flags line breaks inside a Thai word, via `Intl.Segmenter`): calculator hint keeps "ใบกำกับภาษี/ใบเสร็จ" together; the checkbox label keeps "ไปรษณีย์ / แมสเซนเจอร์" together (it split "แมส" / "เซนเจอร์"); each cost pair in the calculator note ("จัดเก็บ 10 ปี 0.15", …) is one phrase; FAQ 2 keeps "Shopee / Lazada" together. `.calc__opt` and `.faq-q` are flex, so their text sits in one inner span. Flags left on purpose: "21,250 บาท" (mixed font sizes, same line), "ใช้ / ใบกำกับ" in the Hidden costs heading (a real word boundary), "Service Provider<wbr>สำหรับ" (authored break).

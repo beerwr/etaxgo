@@ -618,3 +618,28 @@
 @media (max-width:1023px) {
   .eti-page .feat__visual { order:-1 }
 }
+@media (max-width:639px) {
+  .eti-page .tx-btn { white-space:normal; height:auto; min-height:var(--h); padding-block:8px !important; line-height:1.4 !important; text-align:center !important; text-wrap:balance }
+  .eti-page p, .eti-page li { text-wrap:pretty }
+}
+@media (max-width:359px) {
+  .eti-page .onboard__step { grid-template-columns:36px minmax(0,1fr); gap:12px }
+  .eti-page .onboard__step .step__n { width:36px; height:36px }
+  .eti-page .standards .tx-card { padding:16px !important; column-gap:12px }
+  .eti-page .logos__list { column-gap:20px }
+  .eti-page .tx-btn--lg { --px:16px }
+}
+@media (min-width:1024px) and (max-width:1279px) {
+  .eti-page .hero h1 { font-size:48px !important; line-height:64px !important }
+}
+@media (min-width:1280px) and (max-width:1319px) {
+  .eti-page .hero h1 { font-size:56px !important; line-height:72px !important }
+}
+@media (max-width:359px) {
+  .eti-page .hero h1 { font-size:28px !important; line-height:40px !important }
+  .eti-page .stats__item { padding-left:14px !important }
+  .eti-page .stats__item b { font-size:34px !important; line-height:44px !important }
+}
+@media (min-width:640px) and (max-width:1023px) {
+  .eti-page .logos__list { max-width:480px; margin-inline:auto !important; column-gap:48px }
+}

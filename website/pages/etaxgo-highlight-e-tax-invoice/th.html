@@ -870,6 +870,22 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 .hl-dot.is-active{width:56px}
 /* How it works: the workflow visual sits above the steps once they stack, so a tapped step and its scene stay together */
 @media (max-width:1023px){.feat__visual{order:-1}}
+/* Phone safety net (responsive review 2026-12-02): long Thai labels wrap inside the button instead of clipping at 320,
+   no lone last word on phones, and tighter padding on 320-class screens where an authored no-wrap phrase (.nb) is wider than the column. */
+@media (max-width:639px){
+  .tx-btn{white-space:normal;height:auto;min-height:var(--h);padding-block:8px;line-height:1.4;text-align:center;text-wrap:balance}
+  p,li{text-wrap:pretty}
+}
+@media (max-width:359px){
+  .onboard__step{grid-template-columns:36px minmax(0,1fr);gap:12px}.onboard__step .step__n{width:36px;height:36px}
+  .standards .tx-card{padding:16px;column-gap:12px}
+  .logos__list{column-gap:20px}
+  .tx-btn--lg{--px:16px}
+}
+@media (min-width:1024px) and (max-width:1279px){.hero h1{font-size:48px;line-height:64px}} /* 64px split "ออกใบ / กำกับภาษี" beside the 460px form at 1024 */
+@media (min-width:1280px) and (max-width:1319px){.hero h1{font-size:56px;line-height:72px}} /* 64px pushed "ในระบบเดียว" to a 4th line at 1280-1299 */
+@media (max-width:359px){.hero h1{font-size:28px;line-height:40px}.stats__item{padding-left:14px}.stats__item b{font-size:34px;line-height:44px}}
+@media (min-width:640px) and (max-width:1023px){.logos__list{max-width:480px;margin-inline:auto;column-gap:48px}} /* 3 + 2 logos, no lone Dynamics 365 */
 </style>
 </head>
 <body>
@@ -1007,7 +1023,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
       </figure>
       <div class="stats">
         <ul class="stats__list">
-          <li class="stats__item"><b>10+</b><h3>ปี</h3><p>ให้บริการ e-Tax<span class="nb">ต่อเนื่อง</span></p></li>
+          <li class="stats__item"><b>10+</b><h3>ปี</h3><p>ให้บริการ <span class="nb">e-Tax</span><span class="nb">ต่อเนื่อง</span></p></li>
           <li class="stats__item"><b>100+</b><h3>องค์กร</h3><p>ครอบคลุม<span class="nb">หลายอุตสาหกรรม</span></p></li>
           <li class="stats__item"><b>1.5M</b><h3>ธุรกรรม/เดือน</h3><p>ออกและ<span class="nb">นำส่งเอกสาร</span></p></li>
           <li class="stats__item"><b>150M</b><h3>ธุรกรรมสะสม</h3><p>ประมวลผล<span class="nb">ผ่าน eTaxGo</span></p></li>
@@ -1182,12 +1198,12 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
         <p>ผ่านการตรวจสอบตามมาตรฐาน<span class="nb">ความปลอดภัย</span>และ<span class="nb">การแลกเปลี่ยน</span><span class="nb">ข้อมูลอิเล็กทรอนิกส์</span></p>
       </div>
       <ul class="tx-grid standards">
-        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-badge-check" aria-hidden="true"></span></span><h3>Service Provider Advanced</h3><p>ผ่านการรับรองจากสำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (สพธอ.) เป็น<span class="nb">ผู้ให้บริการ</span>จัดทำ <span class="nb">ส่งมอบ</span> และ<span class="nb">นำส่งข้อมูล</span><span class="nb">อิเล็กทรอนิกส์ (ขมธอ. 21-2562)</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-badge-check" aria-hidden="true"></span></span><h3>Service Provider Advanced</h3><p>ผ่านการรับรองจากสำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (สพธอ.) เป็น<span class="nb">ผู้ให้บริการ</span><span class="nb">จัดทำ</span> <span class="nb">ส่งมอบ</span> และ<span class="nb">นำส่งข้อมูล</span><span class="nb">อิเล็กทรอนิกส์ (ขมธอ. 21-2562)</span></p></li>
         <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-lock" aria-hidden="true"></span></span><h3>ISO/IEC 27001</h3><p>ระบบบริหารความปลอดภัยของข้อมูล (ISMS) สำหรับ<span class="nb">ระบบประมวลผลข้อมูล</span></p></li>
-        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-file-check" aria-hidden="true"></span></span><h3>PDF/A-3 และลายมือชื่อดิจิทัล</h3><p>รูปแบบไฟล์ตามข้อกำหนด ตรวจสอบต้นฉบับ<span class="nb">ได้ด้วยเทคโนโลยี PKI</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-file-check" aria-hidden="true"></span></span><h3>PDF/A-3 และลายมือชื่อดิจิทัล</h3><p>รูปแบบไฟล์ตามข้อกำหนด <span class="nb">ตรวจสอบต้นฉบับ</span><span class="nb">ได้ด้วยเทคโนโลยี PKI</span></p></li>
         <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-send" aria-hidden="true"></span></span><h3>ebXML / AdES</h3><p>แลกเปลี่ยนข้อมูลตามข้อเสนอแนะมาตรฐาน <span class="nb">ขมธอ. 14-2560</span> พร้อม<span class="nb">ลายมือชื่อ</span><span class="nb">แบบ Advanced</span></p></li>
         <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-workflow" aria-hidden="true"></span></span><h3>ISO/IEC 29110</h3><p>กระบวนการพัฒนาซอฟต์แวร์ตามมาตรฐาน ให้ระบบทำงานได้อย่างมีประสิทธิภาพ</p></li>
-        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-refresh" aria-hidden="true"></span></span><h3>อัปเดตตามเกณฑ์ใหม่</h3><p>ทีมงานปรับระบบเมื่อกรมสรรพากรเปลี่ยนเกณฑ์ <span class="nb">ไม่ต้องตามแก้เอง</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-refresh" aria-hidden="true"></span></span><h3>อัปเดตตามเกณฑ์ใหม่</h3><p>ทีมงานปรับระบบเมื่อ<span class="nb">กรมสรรพากร</span><span class="nb">เปลี่ยนเกณฑ์</span> <span class="nb">ไม่ต้องตามแก้เอง</span></p></li>
       </ul>
     </div>
   </section>
