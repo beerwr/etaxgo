@@ -910,6 +910,9 @@
   .ehc-page .calc__num { font-size:28px !important; line-height:36px !important }
 }
 .ehc-page .security-logos img.security-logo--etda { height:88px }
+.ehc-page .security-logos__link { display:block; border-radius:8px; transition:opacity .2s }
+.ehc-page .security-logos__link:hover { opacity:.8 }
+.ehc-page .security-logos__link:focus-visible { outline:var(--focus-ring); outline-offset:4px }
 @media (max-width:639px) {
   .ehc-page .security-logos img.security-logo--etda { height:72px }
 }
