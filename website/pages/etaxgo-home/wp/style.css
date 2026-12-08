@@ -1527,26 +1527,9 @@
   .eh-page .hero__actions .tx-btn, .eh-page .price-band__btns .tx-btn { max-width:320px }
   .eh-page .price-band__btns { flex-direction:column; align-items:flex-start }
 }
-.eh-page .hero__visual--lt { max-width:1240px }
-.eh-page .lt { filter:drop-shadow(0 28px 40px rgba(15,23,42,.28)) drop-shadow(0 2px 4px rgba(15,23,42,.12)) }
-.eh-page .lt__lid { position:relative; margin:0 6.5% !important; padding:22px 16px 16px !important; border-radius:20px 20px 0 0; background:#0B1220; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) }
-.eh-page .lt__lid::before { content:""; position:absolute; top:8px; left:50%; width:6px; height:6px; margin-left:-3px !important; border-radius:50%; background:#1E293B }
-.eh-page .hero__visual--lt .app { border-radius:4px; box-shadow:none }
-.eh-page .lt__base { position:relative; height:20px; border-radius:2px 2px 16px 16px/2px 2px 12px 12px; background:linear-gradient(180deg,#F1F5F9 0%,#CBD5E1 55%,#94A3B8 100%) }
-.eh-page .lt__base::before { content:""; position:absolute; top:0; left:50%; width:14%; height:7px; transform:translateX(-50%); border-radius:0 0 10px 10px; background:linear-gradient(180deg,#94A3B8,#CBD5E1) }
-@media (max-width:1023px) {
-  .eh-page .lt__lid { padding:16px 10px 10px !important; border-radius:14px 14px 0 0 }
-  .eh-page .lt__lid::before { top:6px; width:4px; height:4px; margin-left:-2px !important }
-  .eh-page .lt__base { height:14px }
-  .eh-page .lt__base::before { height:5px }
-}
-@media (max-width:639px) {
-  .eh-page .lt__lid { padding:9px 5px 5px !important; border-radius:9px 9px 0 0 }
-  .eh-page .lt__lid::before { top:3px; width:3px; height:3px; margin-left:-1.5px !important }
-  .eh-page .lt__base { height:8px; border-radius:1px 1px 8px 8px/1px 1px 6px 6px }
-  .eh-page .lt__base::before { height:3px; border-radius:0 0 4px 4px }
-  .eh-page .hero__visual--lt .app { border-radius:2px }
-}
+.eh-page .hero__visual--lt { max-width:1080px }
+.eh-page .hero__visual--lt .app { border-radius:var(--tile-r); box-shadow:0 28px 56px rgba(15,23,42,.24),0 2px 6px rgba(15,23,42,.10) }
+.eh-page .hero__visual--lt .app { aspect-ratio:2400 / 1280 }
 .eh-page .site .hero h1 .nb { white-space:nowrap }
 .eh-page .h1br--d { display:none }
 @media (min-width:1024px) {
@@ -1743,4 +1726,33 @@
   .eh-page .roles > li:last-child { display:flex }
   .eh-page .roles .cv, .eh-page .roles > li:last-child .cv, .eh-page .tx-grid:has(> li:nth-child(3):last-child) > li > .cv { height:auto; min-height:0; aspect-ratio:2/1 }
   .eh-page .price-band__trust { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:flex-start; gap:32px }
+}
+.eh-page .cust-logos { max-width:1200px; margin:40px auto 0 !important; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent) }
+.eh-page .cust-logos ul { display:flex; align-items:center; margin:0 !important; padding:0 !important; list-style:none }
+.eh-page .cust-logos__track { width:max-content; animation:eh-custLogosMove 80s linear infinite }
+.eh-page .cust-logos:hover .cust-logos__track { animation-play-state:paused }
+.eh-page .cust-logos__half > ul > li { flex:none; margin-right:56px !important }
+.eh-page .cust-logos img { display:block; width:auto; height:44px; max-width:168px; object-fit:contain; transition:opacity 200ms var(--ease-out) }
+.eh-page .cust-logos img:hover { opacity:.75 }
+@keyframes eh-custLogosMove {to{transform:translateX(-50%)}}
+@media (max-width:639px) {
+  .eh-page .cust-logos { margin-top:32px !important }
+  .eh-page .cust-logos img { height:36px; max-width:132px }
+  .eh-page .cust-logos__half > ul > li { margin-right:40px !important }
+}
+@media (prefers-reduced-motion:reduce) {
+  .eh-page .cust-logos { -webkit-mask-image:none; mask-image:none }
+  .eh-page .cust-logos__track { width:auto; animation:none }
+  .eh-page .cust-logos__half[aria-hidden] { display:none }
+  .eh-page .cust-logos__half > ul { flex-wrap:wrap; justify-content:center; gap:24px 40px }
+  .eh-page .cust-logos__half > ul > li { margin-right:0 !important }
+}
+.eh-page .vcmp { grid-template-columns:minmax(0,1fr) 360px 360px }
+@media (min-width:640px) and (max-width:1023px) {
+  .eh-page .vcmp { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr) }
+}
+@media (min-width:640px) {
+  .eh-page .vcmp__cell--us { border-radius:0 }
+  .eh-page .sheet--ink .vcmp__row--head .vcmp__cell--us { border-radius:var(--tile-r) var(--tile-r) 0 0 }
+  .eh-page .sheet--ink .vcmp__row:last-child .vcmp__cell--us { border-radius:0 0 var(--tile-r) var(--tile-r) }
 }
