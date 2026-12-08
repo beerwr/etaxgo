@@ -434,6 +434,13 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
   .tx-btn.is-loading::after,.tx-skel{animation:none}
   .tx-modal[open],.tx-drawer[open]{animation:none}
 }
+/* F1.7 customer logo wall */
+.tx-logowall{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.tx-logowall li{display:grid;place-items:center;height:88px;padding:12px;border-radius:12px;background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.tx-logowall img{display:block;width:auto;max-width:100%;object-fit:contain}
+@media (max-width:1279px){.tx-logowall{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:1023px){.tx-logowall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:639px){.tx-logowall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tx-logowall li{height:72px;padding:8px}.tx-logowall img{max-height:36px}}
 </style>
 </head>
 <body>
@@ -450,6 +457,7 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
         <a href="#f1-4"><b>1.4</b>Links</a>
         <a href="#f1-5"><b>1.5</b>Iconography</a>
         <a href="#f1-6"><b>1.6</b>Illustration &amp; imagery</a>
+        <a href="#f1-7"><b>1.7</b>Customer logos</a>
         <p class="lib-sub">F2 Layout</p>
         <a href="#f2-1"><b>2.1</b>Breakpoints</a>
         <a href="#f2-2"><b>2.2</b>Spacing</a>
@@ -664,6 +672,45 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
           </ul></div>
         </div>
       </section>
+
+      <section class="story" id="f1-7" aria-labelledby="f1-7t">
+        <div class="story-h"><span class="story-n">1.7</span><div><h2 id="f1-7t">Customer logos</h2><p>โลโก้ลูกค้า 21 ราย ไฟล์ทั้งหมดอยู่ที่ <code>asset/etaxgo/customer/</code> ชื่อไฟล์ <code>logo-customer-&lt;ชื่อ&gt;.webp</code> ใช้ได้ทุกหน้า</p></div></div>
+        <div class="story-body">
+          <div class="demo"><p class="demo-label">Logo wall · <code>.tx-logowall</code> · ขนาดตามพื้นที่ ไม่ใช่ความสูงเท่ากัน</p>
+            <ul class="tx-logowall" aria-label="ลูกค้าที่ใช้ eTaxGo">
+              <li><img src="../../asset/etaxgo/customer/logo-customer-bangchak.webp" width="374" height="83" alt="Bangchak" loading="lazy" style="height:24px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-epson.webp" width="232" height="81" alt="Epson" loading="lazy" style="height:30px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-maybank-securities.webp" width="337" height="115" alt="Maybank Securities" loading="lazy" style="height:25px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-clsa.webp" width="229" height="109" alt="CLSA" loading="lazy" style="height:29px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-webull.webp" width="328" height="58" alt="Webull" loading="lazy" style="height:21px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-anymind.webp" width="280" height="54" alt="AnyMind" loading="lazy" style="height:22px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-nissan-leasing.webp" width="321" height="28" alt="Nissan Leasing" loading="lazy" style="height:18px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-synnex.webp" width="323" height="44" alt="Synnex" loading="lazy" style="height:19px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-smfl.webp" width="191" height="103" alt="SMFL" loading="lazy" style="height:37px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-asia-plus.webp" width="337" height="61" alt="Asia Plus Group Holdings" loading="lazy" style="height:22px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-asset-plus.webp" width="261" height="96" alt="Asset Plus Fund Management" loading="lazy" style="height:31px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-xspring-digital.webp" width="296" height="96" alt="XSpring Digital" loading="lazy" style="height:29px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-aimc.webp" width="259" height="103" alt="สมาคมบริษัทจัดการลงทุน (AIMC)" loading="lazy" style="height:32px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-thai-general-insurance-association.webp" width="307" height="61" alt="สมาคมประกันวินาศภัยไทย" loading="lazy" style="height:23px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-rocks-group.webp" width="304" height="100" alt="Rocks Group" loading="lazy" style="height:29px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-liberator.webp" width="130" height="91" alt="Liberator" loading="lazy" style="height:43px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-ascend-bit.webp" width="174" height="102" alt="Ascend Bit" loading="lazy" style="height:39px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-vuteq-asia.webp" width="326" height="56" alt="Vuteq Asia" loading="lazy" style="height:21px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-cloud-consultant.webp" width="196" height="93" alt="Cloud Consultant" loading="lazy" style="height:35px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-droprich.webp" width="241" height="110" alt="Droprich" loading="lazy" style="height:34px"></li>
+              <li><img src="../../asset/etaxgo/customer/logo-customer-khao-so-i.webp" width="97" height="101" alt="Khao-So-i" loading="lazy" style="height:52px"></li>
+            </ul>
+          </div>
+          <div class="rules"><h3>Rules</h3><ul>
+            <li>วางบนพื้นขาวหรือ #F7F7F7 เท่านั้น ห้ามวางบนพื้นหมึก แดง หรือภาพถ่าย (โลโก้หลายรายมีตัวอักษรสีเข้ม)</li>
+            <li>ใช้สีจริงของแต่ละแบรนด์ ห้ามเปลี่ยนเป็นสีเทาหรือขาวดำ ห้ามยืด ตัด หรือใส่เงา</li>
+            <li>ปรับขนาดให้ทุกโลโก้มีพื้นที่ใกล้เคียงกัน (ความสูง = √(2,600 ÷ อัตราส่วนกว้าง/สูง) อยู่ระหว่าง 18–52px) โลโก้ที่เป็นบล็อกสีเต็มอย่าง Maybank และ CLSA ใช้ 70% ของพื้นที่นั้น</li>
+            <li>7 ต่อแถวจาก 1280 · 5 ที่ 1024–1279 · 4 บน tablet · 3 บน mobile ช่องสูง 88px (mobile 72px) การ์ดขาวมีเงาอ่อน ไม่มีเส้นขอบ</li>
+            <li>ไฟล์ตัดพื้นที่ว่างรอบโลโก้ออกแล้ว และลบพื้นขาวออกด้วย flood fill จากขอบ (สีขาวในตัวโลโก้ยังอยู่)</li>
+            <li class="warn">ไฟล์ต้นทางของ AIMC, Asia Plus, Droprich และ Vuteq Asia ถูกตัดขอบมาตั้งแต่ต้น ตัวอักษรท้ายขาด ต้องขอไฟล์เต็มก่อนขึ้นจริง และต้องยืนยันสิทธิ์ใช้โลโก้ลูกค้าทุกรายก่อนเผยแพร่</li>
+          </ul></div>
+        </div>
+      </section>
     </div>
 
     <!-- ═════════════ F2 LAYOUT ═════════════ -->
@@ -776,12 +823,17 @@ a.tx-card:focus-visible{outline:var(--focus-ring);outline-offset:2px}
     <div class="part">
       <p class="part-t">Foundation · F3 Style</p>
       <section class="story" id="f3-1" aria-labelledby="f3-1t">
-        <div class="story-h"><span class="story-n">3.1</span><div><h2 id="f3-1t">Radius</h2><p>ค่าจากแอป: 8 สำหรับปุ่มและช่องกรอก · 10 สำหรับการ์ด</p></div></div>
+        <div class="story-h"><span class="story-n">3.1</span><div><h2 id="f3-1t">Radius</h2><p>สองชุด: ค่าจากแอปสำหรับ control และชุด layout สำหรับหน้า landing</p></div></div>
         <div class="story-body"><div class="demo radius-demo">
           <div style="border-radius:var(--r-xs)">xs 4</div><div style="border-radius:var(--r-md)">md 8</div><div style="border-radius:var(--r-lg)">lg 10</div><div style="border-radius:var(--r-xl)">xl 16</div><div style="border-radius:var(--r-round);width:72px;place-items:center">round</div>
         </div>
+        <div class="demo radius-demo" style="margin-top:16px">
+          <div style="border-radius:8px">icon 8</div><div style="border-radius:12px">tile 12</div><div style="border-radius:16px">card 16</div><div style="border-radius:24px">panel 24</div><div style="border-radius:48px;width:144px">sheet 48</div>
+        </div>
         <div class="rules"><h3>Rules</h3><ul>
-          <li>xs 4: checkbox · md 8: ปุ่ม, ช่องกรอก, stat tile, tag, segmented · lg 10: การ์ด, ตาราง, modal, กรอบภาพ · xl 16: แผงขนาดใหญ่ใน hero · round: badge, ตัวนับ, radio, avatar</li>
+          <li>Control (แอป): xs 4 checkbox · md 8 ปุ่ม, ช่องกรอก, tile, tag, segmented, icon box · lg 10 ตาราง, modal, กรอบภาพใน UI แบบแอป · round: badge, chip, ตัวนับ, radio, avatar</li>
+          <li>Layout หน้า landing: sheet 48 · panel 24 (แผงภาพ, .vis-bg, calculator, price band) · card 16 (.tx-card บนหน้า, การ์ดขั้นตอน, FAQ) · tile ด้านใน 12 · icon box และปุ่ม 8</li>
+          <li>ของที่ซ้อนอยู่ข้างในเล็กกว่าตัวที่ครอบหนึ่งขั้นเสมอ</li>
           <li>ปุ่มไม่ใช้แบบ pill (แอปใช้ 8)</li>
         </ul></div></div>
       </section>

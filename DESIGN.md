@@ -49,13 +49,15 @@ The home of every design rule for the eTaxGo marketing site. Values live only in
 
 **F1.6 Illustration & imagery.** The main image type is a real app screenshot (F2.5). Concept illustrations follow the app's own 3D style (user, 2026-11-26), as in the app's add-on images (`apps/web/public/addons/` in the product repo): isometric 3D objects, white and light-grey surfaces, brand red accents, a soft white base plate, transparent background, no text inside the image. They show concepts (a document, a signature, sending), never app screens. They are exported as WebP and are made with Magnific using the add-on images as style references. **Photos (user, 2026-11-26)** add a human touch: licensed stock from Magnific/Freepik showing real Thai/SEA people at work (accounting, online selling, office). Never place one next to a customer quote, and never present one as a customer or Gofive staff. Radius `--r-xl` 16, WebP, record the stock ID in the page notes. The 404 illustration set is used for errors and empty states. The app's mascot has no files or rules yet, so it is not used on the web.
 
+**F1.7 Customer logos (user, 2026-12-02: "customer logo เก็บเข้า ds").** 21 logos in `asset/etaxgo/customer/logo-customer-<name>.webp`, shared by every page. Source PNGs (337×115) were converted to lossless WebP, white backgrounds removed by flood fill from the edges (white inside a mark is kept), and trimmed to the artwork. Shown as `.tx-logowall`: white tiles 88px tall (72 on phones) with a soft shadow and no border, 7 per row from 1280, 5 at 1024–1279, 4 on tablet, 3 on phones. Logos are sized by area, not equal height: height = √(2600 ÷ aspect ratio), clamped to 18–52px; solid-block logos (Maybank, CLSA) use 70% of that area. Full colour only, on white or `#F7F7F7`, never on ink, red or photos; never greyscaled, stretched or cropped. The AIMC, Asia Plus, Droprich and Vuteq Asia sources arrived with their right edge cut off; the user accepted them as they are, confirmed the name Droprich, and confirmed permission to show every customer logo (2026-12-04).
+
 ### F2 Layout
 
 **F2.1 Breakpoints.** mobile < 640 (`max-width:639px`), tablet 640–1023, desktop ≥ 1024, wide ≥ 1280. No other breakpoints. Check 320 · 390 · 640 · 768 · 1024 · 1440.
 
 **F2.2 Spacing (empeo).** 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 120 · 180 (`--sp-*`). In components: icon↔text 4–8, label↔input 6, between fields 16–20, card padding 24 (20 under 640). Section head: eyebrow→heading 8, heading→description 12, description→buttons 24, head→content 48.
 
-**F2.3 Grid & cards per row (empeo).** `.tx-grid` + `--cols`; gap 24/20/16. 2 cards: 2/2/1. 3: 3/3 (1 if copy > 3 lines)/1. 4: 4 at ≥1280, 2×2 at 1024–1279 and tablet, 1 on mobile. 6: 3×2/2×3/1. Stat tiles: 4 per row, 2×2 on mobile. Max 4 text cards per row; equal heights; a short last row is centred.
+**F2.3 Grid & cards per row (empeo).** `.tx-grid` + `--cols`; gap 24/20/16. 2 cards: 2/2/1. 3: 3/1/1: on tablet a group of three stacks in one column, never 2 + 1 or a stretched last card, and a card-top visual goes 2:1 (user, 2026-12-08). 4: 4 at ≥1280, 2×2 at 1024–1279 and tablet, 1 on mobile. 6: 3×2/2×3/1. Stat tiles: 4 per row, 2×2 on mobile. Max 4 text cards per row; equal heights; a short last row is centred.
 
 **F2.4 Container, sections & nav.** Container `max-width:1280px; margin:0 auto; padding:0 var(--gutter)`; gutter 40 (16 under 640). Section padding 180/120/80. Sticky navbar, white with bottom border, height `--nav-h` 72 (64 under 1024). Over a photo hero sheet (F1.2) it starts transparent instead (`.tx-nav--overlay`, user, 2026-11-26): see C6; every anchor target gets `scroll-margin-top: var(--scroll-offset)` (96/88). No gradients except the visual panel (F1.2) and the overlay navbar's top scrim (C6), no dividers between alternating sections. Footer on ink with the white logo.
 
@@ -63,7 +65,9 @@ The home of every design rule for the eTaxGo marketing site. Values live only in
 
 ### F3 Style
 
-**F3.1 Radius (app).** xs 4 checkbox · md 8 button, input, tile, tag, segmented · lg 10 card, table, modal, figure · xl 16 large hero panel · round badge, count, radio, avatar. Buttons are not pills.
+**F3.1 Radius.** Two scales (user, 2026-12-08: "Keep the page scale").
+- **Controls (app):** xs 4 checkbox · md 8 button, input, tile, tag, segmented, icon box · lg 10 table, modal, figure inside the Design Library and app-like UI · round badge, chip, count, radio, avatar. Buttons are not pills.
+- **Landing-page layout (user, 2026-12-08: cards looked too square next to the sheet; scaled per breakpoint):** desktop ≥1024 / tablet 640–1023 / phone <640: sheet (full-width grey or ink section) 48 / 32 / 24 · panel 32 / 24 / 20 (visual panels, `.vis-bg`, calculator, price band, comparison) · card 24 / 20 / 16 (`.tx-card` on a page, step cards, model/perk/role cards) · inner tile 16 / 12 / 12 (a screenshot, row or note inside a card or panel; FAQ rows too, because they are short: user, 2026-12-08) · icon box and button 8. Pages set them as `--sheet-r`, `--panel-r`, `--card-r`, `--tile-r`. A nested element is always one step smaller than its parent; a visual at the top of a card has no radius of its own: the card (`overflow:hidden`) rounds its top corners and its bottom edge meets the card text straight (user, 2026-12-08). Every landing page (home, service, benefit, the highlight pages) uses this scale.
 
 **F3.2 Borders & elevation.** Cards, tables and lists: `--shadow-card`, no border, on `#F7F7F7`. Inside a card (tiles, inputs, row dividers): 1px `#E5E7EB`, no stacked shadows. Linked card hover: `--shadow-hover`, no lift or scale. `--shadow-float` menus, popovers, toasts; `--shadow-overlay` modal, drawer.
 
@@ -85,7 +89,7 @@ The home of every design rule for the eTaxGo marketing site. Values live only in
 
 **F4.2 Accessibility.** WCAG 2.2 AA: text 4.5:1, large text and UI boundaries 3:1. Never change brand colours to pass; report the ratio and the user decides. Targets ≥ 44×44 (40px and 32px buttons need spacing to reach 44). One `<h1>`, no skipped levels; every `<img>` has alt, width, height. Run `python3 tools/contrast-check.py <page>` before handoff.
 
-**F4.3 Thai line breaks (empeo).** No single word on the last line; last line ≥ 30% of the longest, also per `<br>` segment. Wrap unbreakable phrases in `.nb` (กรมสรรพากร, e-Tax Invoice, amounts with units, dates); use `<wbr>` and `.br-mob`. Checked by `tools/handoff-check.py`.
+**F4.3 Thai line breaks (empeo).** No single word on the last line; last line ≥ 30% of the longest, also per `<br>` segment. Wrap unbreakable phrases in `.nb` (กรมสรรพากร, e-Tax Invoice, amounts with units, dates); use `<wbr>` and `.br-mob`. Under 380 `.nb` becomes `inline-block` with normal wrapping, so a group wider than the line wraps inside itself instead of running past its card; nest a second `.nb` around a word that must not split inside a long group (คณะรัฐมนตรี, พระราชกฤษฎีกา, ยอดขาย) (review, 2026-12-08). Checked by `tools/handoff-check.py`.
 
 **F4.4 Numbers, dates & money (app formats).**
 
@@ -150,7 +154,7 @@ Number columns right-aligned with the unit in the header. Screenshots may show t
 - Dropdown `.tx-dd` (user, 2026-11-26: "use the repo's Dropdown component"): follows the app's Select (`apps/web/components/ui/select.tsx`). The trigger is a 44px `.tx-input` with a chevron that turns, and a red border while open. The popup sits 4px below, radius 8, 4px padding, `--shadow-float`. Options are 36px, radius 6, 14px; hover and selected get `#FDE8E9` with `#C4161F` text, and the selected option shows a 20px check. It is a `role="listbox"` with arrows, Home/End, Enter/Space, Esc and Tab, and a hidden input carries the value. Never a native `<select>` on the web.
 
 ### C3 Card, tiles & section head
-- `.tx-card`: white, radius 10, `--shadow-card`, padding 24. A fully linked card is an `<a>`.
+- `.tx-card`: white, radius 10 in app-like UI and 16 on landing pages (F3.1), `--shadow-card`, padding 24. A fully linked card is an `<a>`.
 - Card variants:
   - `--feature`: tint icon box, h3 18/28, text 14, then `.tx-more`.
   - `__head` / `__body`: for dashboard-style cards.

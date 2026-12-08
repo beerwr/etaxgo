@@ -15,5 +15,32 @@
       "th"
     ],
     "strip": []
+  },
+  "etaxgo-home": {
+    "wrapper": ".eh-page",
+    "prefix": "eh",
+    "langs": [
+      "th",
+      "en"
+    ],
+    "strip": []
+  },
+  "etaxgo-service": {
+    "wrapper": ".esv-page",
+    "prefix": "esv",
+    "langs": [
+      "th",
+      "en"
+    ],
+    "strip": []
+  },
+  "etaxgo-benefit": {
+    "wrapper": ".ebn-page",
+    "prefix": "ebn",
+    "langs": [
+      "th",
+      "en"
+    ],
+    "strip": []
   }
 }

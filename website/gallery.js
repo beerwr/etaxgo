@@ -194,7 +194,7 @@
     const withEn = GALLERY.filter(p => p.th && p.en).length;
     $('summary').textContent = DEV
       ? 'ทั้งหมด ' + GALLERY.length + ' หน้า, มีทั้ง TH และ EN ' + withEn + ' หน้า. การ์ดแสดงไฟล์ของแต่ละหน้าใน website/pages/'
-      : 'ทั้งหมด ' + GALLERY.length + ' หน้า' + (waiting ? ', รอรีวิว ' + waiting + ' หน้า' : '') + '. กดการ์ดเพื่อเปิดดู แล้วสลับ Desktop / Mobile และ TH / EN ได้ที่แถบด้านบน';
+      : 'ทั้งหมด ' + GALLERY.length + ' หน้า' + (waiting ? ', รอรีวิว ' + waiting + ' หน้า' : '') + '. กดการ์ดเพื่อเปิดดู แล้วสลับ คอมพิวเตอร์ / มือถือ และ TH / EN ได้ที่แถบด้านบน';
     render();
     fromHash();
   }).catch(() => { $('summary').textContent = 'โหลดรายการหน้าไม่สำเร็จ ลองรีเฟรชอีกครั้ง'; });

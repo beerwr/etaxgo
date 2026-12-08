@@ -1,0 +1,2101 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สิทธิประโยชน์ของ e-Tax: ลดต้นทุน และหักค่าใช้จ่ายได้ 2 เท่า | eTaxGo</title>
+<meta name="description" content="คำนวณต้นทุนเอกสารกระดาษของคุณ ดูสิทธิประโยชน์ทางภาษีเมื่อใช้ e-Tax และประโยชน์สำหรับผู้บริหาร ทีมบัญชี และร้านค้าออนไลน์">
+<link rel="icon" href="../../asset/etaxgo/brand/logo/favicon-32.png" sizes="32x32">
+<link rel="preload" as="image" href="../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp" media="(min-width: 1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp" media="(max-width: 1023px)" fetchpriority="high">
+<link rel="apple-touch-icon" href="../../asset/etaxgo/brand/logo/apple-touch-icon.png">
+<style>
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+/* ── Tokens: copied from website/pages/design-system/tokens.css (v2.0) ── */
+:root {
+  /* ── F1.2 Color · primitives ─────────────────────────────────────── */
+  --red-50:  #FDE8E9;  /* app --brand-light · tints, active nav, count chips */
+  --red-500: #EB1C26;  /* brand (user + app) · white 4.44 = large text only */
+  --red-700: #C4161F;  /* app --brand-dark · hover · white 6.03 · red text < 24px */
+  --red-800: #9B0F17;  /* app --brand-darkest · pressed · white 8.49 */
+
+  --slate-900: #0F172A;  /* app --ink · 17.85 · 17.06 on slate-50 */
+  --slate-600: #475569;  /* app --ink-sub · 7.58 · 7.24 on slate-50 */
+  --gray-500:  #6B7280;  /* app --ink-mute · 4.83 · 4.51 on gray-50 · 4.41 on slate-100 (don't) */
+  --gray-400:  #9CA3AF;  /* disabled text only */
+  --slate-300: #CBD5E1;  /* strong rule */
+  --gray-200:  #E5E7EB;  /* app --border · 1.24 */
+  --slate-100: #F1F5F9;  /* table head, chips, sunk */
+  --slate-50:  #F8FAFC;  /* app --surface · not used for page backgrounds */
+  --gray-50:   #F7F7F7;  /* neutral canvas, grey not blue (user, 2026-11-26) · muted text 4.51 */
+  --white:     #FFFFFF;  /* app --card */
+
+  --green-700: #047857;  --green-50: #CCF3E9;  /* app bg; text darkened from app #00C291 (1.92) → 4.59 */
+  --amber-800: #92400E;  --amber-50: #FEF3C7;  /* 6.37 */
+  --red-dng-700: #B91C1C; --red-dng-50: #FEE2E2; /* danger 5.30 · app --destructive #EF4444 is 3.76, icons only */
+  --blue-700:  #1D4ED8;  --blue-50:  #DBEAFE;  /* 5.49 */
+
+  /* ── F1.2 Color · semantic (components use ONLY these) ───────────── */
+  --c-bg:            var(--white);
+  --c-bg-subtle:     var(--gray-50);        /* alternate sections; neutral grey, not the app's slate */
+  --c-bg-sunk:       var(--slate-100);      /* table head, pressed rows, skeleton */
+  --c-surface:       var(--white);          /* cards sit on bg-subtle with --shadow-card */
+  --c-overlay-scrim: rgba(15,23,42,.48);
+
+  --c-text:          var(--slate-900);
+  --c-text-2:        var(--slate-600);
+  --c-text-muted:    var(--gray-500);
+  --c-text-disabled: var(--gray-400);       /* disabled only: exempt from AA */
+  --c-text-on-accent:#FFFFFF;
+
+  --c-border:        var(--gray-200);       /* card, tile, table, input (as the app) */
+  --c-border-strong: var(--slate-300);      /* input hover, secondary button hover */
+  --c-border-input:  var(--gray-200);       /* app value · 1.24 < 3:1, accepted as the app (user, 2026-11-26) */
+
+  --c-accent:        var(--red-500);
+  --c-accent-hover:  var(--red-700);
+  --c-accent-press:  var(--red-800);
+  --c-accent-text:   var(--red-700);        /* red text and links under 24px */
+  --c-accent-tint:   var(--red-50);
+  --c-accent-ring:   rgba(235,28,38,.12);   /* app input focus halo */
+
+  --c-success: var(--green-700);   --c-success-bg: var(--green-50);
+  --c-warning: var(--amber-800);   --c-warning-bg: var(--amber-50);
+  --c-danger:  var(--red-dng-700); --c-danger-bg:  var(--red-dng-50);
+  --c-info:    var(--blue-700);    --c-info-bg:    var(--blue-50);
+
+  --c-focus: var(--red-500);       /* focus outline: brand red (app), 4.44 on white ≥ 3:1 */
+
+  /* inverse surface: footer and one closing CTA band only */
+  --c-inverse-bg:     var(--slate-900);
+  --c-inverse-text:   #FFFFFF;              /* 17.85 */
+  --c-inverse-text-2: var(--slate-300);     /* 12.02 */
+  --c-inverse-muted:  #94A3B8;              /* 6.96 */
+  --c-inverse-border: rgba(255,255,255,.12);
+  --c-inverse-focus:  #FFFFFF;
+
+  /* links */
+  --c-link:        var(--c-accent-text);
+  --c-link-hover:  var(--red-800);
+  --link-offset:   3px;
+
+  /* ── F1.3 Typography ─────────────────────────────────────────────── */
+  --font-sans: 'Gofive', 'Noto Sans Thai', system-ui, sans-serif;   /* same stack as the app */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;  /* code samples only */
+
+  /* size / line-height pairs, fixed per breakpoint (marketing scale; the app's 20/30 h = our h4-lg) */
+  --fs-display: 48px; --lh-display: 64px;   /* hero H1 · tablet 40/56 · mobile 32/44 */
+  --fs-h1: 40px;      --lh-h1: 56px;        /* section header · tablet 32/44 · mobile 26/36 */
+  --fs-h2: 32px;      --lh-h2: 44px;        /* tablet 26/36 · mobile 24/34 */
+  --fs-h3: 24px;      --lh-h3: 32px;
+  --fs-h4: 20px;      --lh-h4: 30px;        /* app card/page title */
+  --fs-body-lg: 18px; --lh-body-lg: 28px;
+  --fs-body: 16px;    --lh-body: 24px;
+  --fs-sm: 14px;      --lh-sm: 21px;        /* app UI text: buttons, inputs, tables */
+  --fs-xs: 12px;      --lh-xs: 18px;
+  --fs-stat: 28px;    --lh-stat: 36px;      /* figures in stat tiles */
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --ls-label: .08em;    /* small uppercase UI labels only; never eyebrows */
+  --ls-tight: -.01em;   /* display, h1, h2 (app h: -0.2px at 20px) */
+
+  --measure: 680px;        /* max width of running text */
+  --measure-narrow: 560px; /* section descriptions, hero lead */
+  --para-gap: 16px;
+
+  /* ── F2.2 Spacing (empeo, 4px base) ──────────────────────────────── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --sp-20: 80px; --sp-30: 120px; --sp-45: 180px;
+
+  /* ── F2.4 Layout (empeo) ─────────────────────────────────────────── */
+  --container: 1280px;     /* 1200px content measure */
+  --gutter: 40px;          /* 16px under 640 */
+  --grid-gap: 24px;        /* 20 tablet · 16 mobile */
+  --sec-pad: 180px;        /* 120 tablet · 80 mobile */
+  --card-pad: 24px;        /* 20 under 640 */
+  --row-h: 56px;           /* table row (app ~60) */
+  --scroll-offset: 24px;   /* scroll-margin-top for anchors (no navbar on this page) */
+
+  /* ── F2.5 Media ratios ───────────────────────────────────────────── */
+  --ratio-wide: 16 / 9;    /* product screenshots, video */
+  --ratio-std: 4 / 3;      /* feature split visuals */
+  --ratio-square: 1 / 1;   /* icons, avatars, logos */
+  --ratio-og: 1200 / 630;  /* social share images */
+
+  /* ── F3.1 Radius (app) ───────────────────────────────────────────── */
+  --r-xs: 4px;     /* checkbox, small tag */
+  --r-md: 8px;     /* app --radius-input · button, input, tile, tab chip */
+  --r-lg: 10px;    /* app --radius · card, table, modal, screenshot frame */
+  --r-xl: 16px;    /* large feature panels, hero visual */
+  --r-2xl: 24px;   /* visual panel .tx-visual (16 under 640) */
+  --r-round: 999px;/* badges, count chips, avatar, radio */
+
+  /* ── F3.2 Elevation (app) ────────────────────────────────────────── */
+  --line: 1px solid var(--c-border);
+  --shadow-card:    0 0 12px rgba(0,0,0,.10);         /* app --shadow-card · resting cards */
+  --shadow-hover:   0 8px 24px rgba(15,23,42,.10);    /* linked card hover */
+  --shadow-float:   0 8px 24px rgba(15,23,42,.12);    /* menus, popovers, toasts */
+  --shadow-overlay: 0 24px 64px rgba(15,23,42,.20);   /* modal, drawer */
+  --grad-visual: radial-gradient(80% 70% at 88% 0%, rgba(235,28,38,.34) 0%, rgba(235,28,38,0) 62%), linear-gradient(160deg, #1E293B 0%, #0F172A 100%);   /* visual panel only (F1.2): ink with a red glow */
+  --hero-scrim: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.82) 36%, rgba(0,0,0,.40) 60%, rgba(0,0,0,.25) 100%);   /* photo hero overlay (F1.2): black sweep, after etaxgo.com/highlight/e-tax */
+  --hero-scrim-v: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.82) 18%, #0A0A0A 34%, #0A0A0A 100%);
+
+  /* ── F3.3 Motion ─────────────────────────────────────────────────── */
+  --dur-fast: 120ms;   /* hover, press, colour */
+  --dur-base: 180ms;   /* tabs, toggles, card lift */
+  --dur-slow: 280ms;   /* modal, drawer, reveal */
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+
+  /* ── F4.1 Focus ──────────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--c-focus);
+  --focus-offset: 2px;
+
+  /* ── F3.4 Layers ─────────────────────────────────────────────────── */
+  --z-sticky: 10; --z-nav: 50; --z-menu: 60; --z-overlay: 100; --z-toast: 200;
+}
+
+/* F2.1 Breakpoints (media queries can't read variables; these are the only values):
+   mobile < 640 · tablet 640–1023 · desktop ≥ 1024 · wide ≥ 1280 */
+@media (max-width: 1023px) {
+  :root { --grid-gap: 20px; --sec-pad: 120px; }
+}
+@media (max-width: 639px) {
+  :root { --gutter: 16px; --grid-gap: 16px; --sec-pad: 80px; --card-pad: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+/* ═══════════════ Base ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--c-text);background:var(--c-bg);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+ul,ol{list-style:none}
+.nb{white-space:nowrap}
+h1,h2,h3,blockquote,.hl-cap p,.lead__sub,.cta p,.tx-sechead p{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:var(--z-toast);background:var(--c-surface);padding:10px 16px;border-radius:var(--r-md);box-shadow:var(--shadow-float);font-weight:600;color:var(--c-text)}
+.skip:focus{top:12px;outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+[id]{scroll-margin-top:var(--scroll-offset)}
+#calc{scroll-margin-top:var(--calc-offset,120px)} /* land with the cost chips in view (user, 2026-12-01) */
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* icons (Lucide, CSS mask) */
+.ic{display:inline-block;width:20px;height:20px;flex-shrink:0;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-arrow-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")/*icon:lucide/arrow-right*/}
+.i-badge-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/badge-check*/}
+.i-sparkles{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3Cpath d='M20 3v4'/%3E%3Cpath d='M22 5h-4'/%3E%3Cpath d='M4 17v2'/%3E%3Cpath d='M5 18H3'/%3E%3C/svg%3E")}
+.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/}
+.i-chevron-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-down*/}
+.i-chevron-left{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-left*/}
+.i-chevron-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-right*/}
+.i-tick{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")/*icon:lucide/check*/}
+.i-alert{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E")/*icon:lucide/circle-alert*/}
+.i-file-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='m9 15 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/file-check*/}
+.i-lock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='16' r='1'/%3E%3Crect x='3' y='10' width='18' height='12' rx='2'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3C/svg%3E")/*icon:lucide/lock-keyhole*/}
+.i-phone{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E")/*icon:lucide/phone*/}
+.i-send{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E")/*icon:lucide/send*/}
+.i-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/shield-check*/}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/calendar-check*/}
+.i-workflow{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='8' x='3' y='3' rx='2'/%3E%3Cpath d='M7 11v4a2 2 0 0 0 2 2h4'/%3E%3Crect width='8' height='8' x='13' y='13' rx='2'/%3E%3C/svg%3E")/*icon:lucide/workflow*/}
+.i-file-text{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")/*icon:lucide/file-text*/}
+.i-package{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7'/%3E%3Cpath d='m7.5 4.27 9 5.15'/%3E%3C/svg%3E")/*icon:lucide/package*/}
+.i-users{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")/*icon:lucide/users*/}
+.i-archive{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")/*icon:lucide/archive*/}
+.i-chart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' x2='18' y1='20' y2='10'/%3E%3Cline x1='12' x2='12' y1='20' y2='4'/%3E%3Cline x1='6' x2='6' y1='20' y2='14'/%3E%3C/svg%3E")/*icon:lucide/chart-no-axes-column*/}
+.i-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E")/*icon:lucide/shopping-cart*/}
+.i-qr{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='5' height='5' x='3' y='3' rx='1'/%3E%3Crect width='5' height='5' x='16' y='3' rx='1'/%3E%3Crect width='5' height='5' x='3' y='16' rx='1'/%3E%3Cpath d='M21 16h-3a2 2 0 0 0-2 2v3'/%3E%3Cpath d='M21 21v.01'/%3E%3Cpath d='M12 7v3a2 2 0 0 1-2 2H7'/%3E%3Cpath d='M3 12h.01'/%3E%3Cpath d='M12 3h.01'/%3E%3Cpath d='M12 16v.01'/%3E%3Cpath d='M16 12h1'/%3E%3Cpath d='M21 12v.01'/%3E%3Cpath d='M12 21v-1'/%3E%3C/svg%3E")/*icon:lucide/qr-code*/}
+.i-plug{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E%3Cpath d='M9 8V2'/%3E%3Cpath d='M15 8V2'/%3E%3Cpath d='M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'/%3E%3C/svg%3E")/*icon:lucide/plug*/}
+.i-mail{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E")/*icon:lucide/mail*/}
+.i-landmark{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' x2='21' y1='22' y2='22'/%3E%3Cline x1='6' x2='6' y1='18' y2='11'/%3E%3Cline x1='10' x2='10' y1='18' y2='11'/%3E%3Cline x1='14' x2='14' y1='18' y2='11'/%3E%3Cline x1='18' x2='18' y1='18' y2='11'/%3E%3Cpolygon points='12 2 20 7 4 7'/%3E%3C/svg%3E")/*icon:lucide/landmark*/}
+.i-file-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M12 12v6'/%3E%3Cpath d='m15 15-3-3-3 3'/%3E%3C/svg%3E")/*icon:lucide/file-up*/}
+.i-building{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/%3E%3Cpath d='M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2'/%3E%3Cpath d='M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M10 6h4'/%3E%3Cpath d='M10 10h4'/%3E%3Cpath d='M10 14h4'/%3E%3Cpath d='M10 18h4'/%3E%3C/svg%3E")/*icon:lucide/building-2*/}
+.i-table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 15h18'/%3E%3C/svg%3E")/*icon:lucide/table*/}
+.i-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")/*icon:lucide/search*/}
+.i-receipt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z'/%3E%3Cpath d='M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8'/%3E%3Cpath d='M12 17.5v-11'/%3E%3C/svg%3E")/*icon:lucide/receipt*/}
+.i-file-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3Cpath d='M12 18v-6'/%3E%3C/svg%3E")/*icon:lucide/file-plus*/}
+.i-file-minus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3C/svg%3E")/*icon:lucide/file-minus*/}
+
+/* ═══════════════ DS components used on this page (copied from the Design Library) ═══════════════ */
+.tx-container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.tx-section{padding:var(--sec-pad) 0}
+
+.tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;color:var(--c-accent-text)}
+.tx-sechead{max-width:var(--measure)}
+.tx-sechead--center{margin:0 auto;text-align:center}
+.tx-sechead h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
+.tx-sechead h2 em{font-style:normal;color:var(--c-accent)}
+.tx-sechead p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure-narrow)}
+.tx-sechead--center p{margin-left:auto;margin-right:auto}
+.tx-sechead:has(#shot-h),.tx-sechead:has(#uc-h),.tx-sechead:has(#how-h){max-width:none}
+.tx-sechead:has(#how-h) p{max-width:none}
+.tx-sechead + *{margin-top:var(--sp-12)}
+
+.tx-link{color:var(--c-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--link-offset);transition:color var(--dur-fast)}
+.tx-link:hover{color:var(--c-link-hover);text-decoration-thickness:2px}
+.tx-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:2px}
+
+.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
+  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);
+  text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-btn .ic{width:18px;height:18px}
+.tx-btn--lg{--h:48px;--px:24px;--fs:var(--fs-body)}
+.tx-btn--primary{background:var(--c-accent);color:var(--c-text-on-accent)}
+.tx-btn--primary:hover{background:var(--c-accent-hover)}
+.tx-btn--primary:active{background:var(--c-accent-press)}
+.tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+.tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
+.tx-btn--secondary:active{background:var(--c-bg-sunk)}
+.tx-btn--ghost{background:transparent;color:var(--c-text-2)}
+.tx-btn--ghost:hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.tx-btn--icon{width:var(--h);padding:0}
+.tx-btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-btn.is-loading{color:transparent;pointer-events:none}
+.tx-btn.is-loading .ic{visibility:hidden}
+.tx-btn.is-loading::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:tx-spin .7s linear infinite}
+@keyframes tx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .tx-btn.is-loading::after{animation:none} }
+
+.tx-inverse{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+.tx-inverse .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tx-inverse .tx-btn--secondary:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.tx-inverse .tx-btn:focus-visible,.tx-inverse .tx-link:focus-visible{outline-color:var(--c-inverse-focus)}
+.tx-inverse .tx-link{color:#fff}
+.tx-inverse .tx-link:hover{color:#fff}
+
+/* C2 field: floating label, from the empeo register form (user, 2026-11-26). The label rests inside the 44px box and rises
+   onto the top border at 12px when the field is focused, filled, autofilled, or is a dropdown. Every .tx-input needs a placeholder
+   (a hint, or " ") because the rest state keys off :placeholder-shown. On a non-white surface set --tx-field-bg. */
+.tx-field{position:relative;display:grid;gap:6px;width:100%}
+.tx-label{position:absolute;top:0;left:0;z-index:2;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  font-size:var(--fs-sm);line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s var(--dur-base)}
+.tx-label .req{color:var(--c-accent-text);margin-left:2px}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.tx-field:has(.tx-input:autofill) > .tx-label,
+.tx-field:has(.tx-dd) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{
+  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:var(--tx-field-bg,var(--c-surface));
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-dd__btn[aria-expanded="true"]) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{color:var(--c-accent-text)}
+.tx-field:has([aria-invalid="true"]) > .tx-label{color:var(--c-danger)}
+.tx-field:has(.tx-input:disabled) > .tx-label{color:var(--c-text-disabled)}
+.tx-input{width:100%;height:44px;padding:0 16px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-lg);font-size:var(--fs-sm);line-height:20px;color:var(--c-text);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
+.tx-input::placeholder{color:var(--c-text-muted);transition:opacity var(--dur-base) var(--ease-out)}
+.tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
+.tx-input:hover,.tx-input.is-hover{border-color:var(--c-border-strong)}
+input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__btn[aria-expanded="true"],.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
+.tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
+.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tx-input:-webkit-autofill,.tx-input:-webkit-autofill:hover{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset;-webkit-text-fill-color:var(--c-text);caret-color:var(--c-text)}
+.tx-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset,0 0 0 .5px var(--c-accent)}
+@media (pointer:coarse){.tx-input{font-size:16px}} /* iOS zooms into inputs under 16px */
+/* Dropdown: follows the app's Select (components/ui/select.tsx): 40px trigger, popup radius 8 + 4px padding, 36px options radius 6, red tint on hover and selected, check on selected */
+.tx-dd{position:relative}
+.tx-dd__btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.tx-dd__btn:hover{background:var(--c-bg-subtle)}
+.tx-dd__val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-dd__btn .ic{width:16px;height:16px;flex-shrink:0;color:var(--c-text-muted);transition:transform var(--dur-fast) var(--ease-out)}
+.tx-dd__btn[aria-expanded="true"]{border-color:var(--c-accent)}
+.tx-dd__btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.tx-dd__list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:var(--shadow-float);padding:4px;max-height:280px;overflow-y:auto;transform-origin:top center;animation:tx-pop var(--dur-fast) var(--ease-out)}
+.tx-dd__list[hidden]{display:none}
+.tx-dd__list:focus{outline:none}
+.tx-dd__opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px;border-radius:6px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-dd__opt:hover,.tx-dd__opt.is-active{background:var(--c-accent-tint);color:var(--c-accent-text)}
+.tx-dd__opt[aria-selected="true"]{background:var(--c-accent-tint);color:var(--c-accent-text);font-weight:500}
+.tx-dd__opt .ic{width:20px;height:20px;flex-shrink:0;color:var(--c-accent-text);visibility:hidden}
+.tx-dd__opt[aria-selected="true"] .ic{visibility:visible}
+@keyframes tx-pop{from{opacity:0;transform:scale(.95)}}
+.tx-error{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-danger);font-weight:500}
+.tx-error[hidden]{display:none}
+.tx-error .ic{width:14px;height:14px;margin-top:2px}
+
+.tx-card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow-card);display:block;color:inherit;text-decoration:none}
+.tx-card--feature{padding:var(--card-pad)}
+.tx-card--feature h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;margin-top:16px}
+.tx-card--feature p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center}
+.tx-icobox .ic{width:22px;height:22px}
+.tx-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--grid-gap)}
+
+.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
+.tx-badge .ic{width:14px;height:14px}
+
+.tx-checks{display:grid;gap:8px}
+.tx-checks li{position:relative;padding-left:28px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.tx-checks li::before{content:'';position:absolute;top:2px;left:0;width:18px;height:18px;background:var(--c-success);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat}
+
+.tx-alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-alert--success{background:var(--c-success-bg);color:var(--c-success)}
+.tx-alert > span:last-child{color:var(--c-text)}
+
+/* ── Navbar (C6) ── */
+
+/* ═══════════════ Page: etaxgo-highlight-e-tax-invoice ═══════════════ */
+/* Layout after calendly.com (user, 2026-11-26): rounded "sheets" inset from the viewport,
+   a red hero sheet, feature rows with a square visual panel. Page exception: bigger headings,
+   section padding 120/96/64 (docs/pages/etaxgo-highlight-e-tax-invoice.md). */
+:root{--fs-display:64px;--lh-display:80px;--fs-h1:48px;--lh-h1:64px;--sec-pad:120px;
+  --sheet-inset:24px;--sheet-r:48px;--panel-r:40px}
+.tx-sechead h2,.hero h1,.cta h2,.step__t,.standards h3,.onboard h3{font-weight:700}
+.tx-sechead p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+
+/* Sheets: rounded containers inset from the viewport edge */
+.sheet{margin:0 var(--sheet-inset);border-radius:var(--sheet-r);background:var(--c-bg-subtle)}
+.sheet + .sheet{margin-top:var(--sheet-inset)}
+.sheet--ink{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+.sheet--ink .tx-eyebrow{color:var(--c-inverse-text-2)}
+.sheet--ink .tx-sechead p{color:var(--c-inverse-text-2)}
+.sheet--ink .tx-sechead h2 em{color:var(--c-accent)}
+.sheet--ink .tx-visual{background:radial-gradient(80% 70% at 88% 0%, rgba(235,28,38,.40) 0%, rgba(235,28,38,0) 62%), linear-gradient(160deg, #273449 0%, #1E293B 100%)}
+.sheet.tx-section{padding:var(--sec-pad) 0}
+.sheet + .sheet{margin-top:var(--sheet-inset)}
+#how.sheet.tx-section{padding:88px 0}
+
+/* Visual panel (DESIGN.md F1.2) */
+.tx-visual{position:relative;isolation:isolate;background:var(--grad-visual);border-radius:var(--panel-r);overflow:hidden}
+.tx-visual::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+
+/* ── Hero: red sheet, white copy, lead form beside ── */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;padding:var(--hero-pt) 0 112px}
+.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--hero-scrim);pointer-events:none}
+.hero .tx-container{max-width:1680px} /* user, 2026-12-01: "ขยาย max width section" (was 1440) */
+/* the form card is 600 wide from 1280, 460 at 1024–1279 (user, 2026-11-26: "ขยาย box field อีกหน่อย เล็กไป", then "ขยาย width"; was 480 / 420, then 544) */
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
+/* Desktop: the hero fills the first screen and its text and form sit centred in the first screen
+   (user, 2026-11-26: the form sat low and ran into the bottom edge; then "ยืด margin bottom นิดนึง": bottom padding 104 desktop, 120 tablet, 80 phone). It grows past the screen only when the content needs it. */
+@media (min-width:1024px){
+  .hero{--hero-pt:48px;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding-bottom:104px}
+  .hero > .tx-container{width:100%}
+}
+.hero .tx-badge{height:28px;padding:0 12px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.hero h1{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-tight);margin-top:20px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--c-accent)}
+.hero__line{display:block}
+.hero__lead{font-size:var(--fs-body);line-height:var(--lh-body);color:#E2E8F0;margin-top:16px;max-width:var(--measure-narrow)}
+.hero .tx-checks{margin-top:16px;gap:6px}
+.hero .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:#fff}
+.hero .tx-checks li::before{top:3px;background:#fff}
+
+/* Lead form card */
+.lead{position:relative;color:var(--c-text);padding:40px;border-radius:var(--r-2xl);box-shadow:0 32px 72px rgba(60,4,8,.38)}
+.lead h2{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.lead__sub{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.lead form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.lead .tx-field--full{grid-column:1 / -1}
+/* implied consent under the button instead of a checkbox (user, 2026-11-27, the empeo pattern) */
+.lead__terms{grid-column:1 / -1;margin-top:-4px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-2)}
+.lead .tx-btn{grid-column:1 / -1;width:100%}
+.lead__done{margin-top:24px}
+.lead__done[hidden]{display:none}
+.lead__done b{display:block;color:var(--c-text);font-weight:600}
+/* Page exception (user, 2026-11-26: "ฝั่งการ์ดยังตัวเล็กใน desktop view"): from 1280 the form card's type steps up one size next to the
+   64px headline: title 28/38, intro 16/24, fields 52 high with 16px text and label (C2 default is 44 / 14), terms line 14/21, button 56 / 18. */
+@media (min-width:1280px){
+  .lead h2{font-size:28px;line-height:38px}
+  .lead__sub{font-size:var(--fs-body);line-height:var(--lh-body);margin-top:8px}
+  .lead form{gap:20px;margin-top:28px}
+  .lead .tx-input{height:52px;font-size:var(--fs-body);line-height:24px}
+  .lead .tx-label{font-size:var(--fs-body);line-height:24px;transform:translate(12px,14px)}
+  .lead .tx-field:focus-within > .tx-label,.lead .tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.lead .tx-field:has(.tx-input:autofill) > .tx-label,
+  .lead .tx-field:has(.tx-dd) > .tx-label,.lead .tx-field:has(.tx-input.is-focus) > .tx-label{transform:translate(12px,-12px) scale(.8125)}
+  .lead .tx-dd__opt{min-height:40px;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .lead__terms{font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .lead .tx-btn{--h:56px;--fs:var(--fs-body-lg)}
+}
+
+/* ── Integration logos: own white section, real brand logos ── */
+.logos{padding:64px 0 72px;text-align:center}
+.logos__label{font-size:var(--fs-body);line-height:var(--lh-body);font-weight:600;color:var(--c-text-2)}
+.logos__list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px 72px;margin-top:32px}
+.logos__list li{display:flex;align-items:center;gap:10px}
+.logos__img{display:block;width:auto;height:36px}
+.logos__img--lazada{height:34px}
+.logos__img--line{height:24px}
+.logos__img--fa{height:26px}
+.logos__img--d365{height:40px}
+.logos__d365 span{font-size:20px;line-height:28px;font-weight:600;color:#242424;letter-spacing:-.01em}
+
+/* ── Product sheet: dashboard in a window on the ink panel, two real cards lifted out, stats below ── */
+.shot{margin:64px auto 0;max-width:1200px}
+.shot__stage{position:relative;border-radius:var(--r-lg)}
+.shot__stage:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+/* Tabs: one per app menu (DESIGN C6 .tx-tab) */
+/* The rule under the tabs is an inset shadow, so the selected tab's 2px underline sits on it without overflowing: the row scrolls sideways only */
+.shot__tabs{position:relative;display:flex;justify-content:center;gap:4px;box-shadow:inset 0 -1px 0 var(--c-border);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.shot__tabs::-webkit-scrollbar{display:none}
+.shot__tab{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:52px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:var(--fs-body);font-weight:500;color:var(--c-text-2);white-space:nowrap;cursor:pointer;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.shot__tab .ic{width:18px;height:18px}
+.shot__tab:hover{color:var(--c-text)}
+.shot__tab[aria-selected="true"]{color:var(--c-accent-text)}
+/* Smoother screen tabs (user, 2026-11-27: "micro animation ยังไม่พอ … ควรจะ smooth กว่านี้"): one red indicator slides between tabs
+   instead of each tab drawing its own underline; the screen and its caption cross-fade with a 16px slide in the direction of travel
+   (a tab to the right comes in from the right). Opacity and transform only, 280ms; all instant under reduced motion. */
+.shot__ink{position:absolute;left:0;bottom:0;width:1px;height:2px;border-radius:1px;background:var(--c-accent);transform-origin:left center;transform:translateX(var(--x,0)) scaleX(var(--w,0));transition:transform var(--dur-slow) var(--ease-out);pointer-events:none}
+.shot__ink.is-still{transition:none}
+.shot__tab .ic{transition:transform var(--dur-base) var(--ease-out)}
+.shot__tab[aria-selected="true"] .ic{transform:scale(1.1)}
+.shot__tab:focus-visible{outline:var(--focus-ring);outline-offset:-2px;border-radius:6px 6px 0 0}
+.shot__descs{display:grid;margin-top:24px;text-align:center}
+.shot__desc{grid-area:1/1;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2);opacity:0;transform:translateX(var(--sx,0));transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-slow) var(--ease-out);text-wrap:balance}
+.shot__desc.is-on{opacity:1;transform:none}
+.shot__imgs{display:grid;position:relative}
+/* the capture's own sidebar switches screens too (mouse only; the tabs stay the accessible control) */
+.shot__hot{position:absolute;inset:0}
+.shot__hot button{position:absolute;left:.8%;width:13.8%;height:5.65%;top:calc(var(--t) * 1%);padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
+.shot__hot button[data-i="0"]{--t:10.84}.shot__hot button[data-i="1"]{--t:16.83}.shot__hot button[data-i="2"]{--t:22.71}.shot__hot button[data-i="3"]{--t:28.69}.shot__hot button[data-i="4"]{--t:34.57}.shot__hot button[data-i="5"]{--t:40.55}
+.shot__hot.is-sub button[data-i="2"]{--t:31.52}.shot__hot.is-sub button[data-i="3"]{--t:37.39}.shot__hot.is-sub button[data-i="4"]{--t:43.38}.shot__hot.is-sub button[data-i="5"]{--t:49.25}
+.shot__hot button.is-on{cursor:default}
+@media (hover:hover) and (pointer:fine){.shot__hot button:not(.is-on):hover{background:rgba(15,23,42,.06)}}
+.shot__imgs{overflow:hidden}
+.shot__imgs img{grid-area:1/1;opacity:0;transform:translateX(var(--sx,0));transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.shot__imgs img.is-on{opacity:1;transform:none}
+.shot__frame{margin-top:32px;padding:72px 96px}
+.shot__window{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 72px rgba(0,0,0,.5)}
+.shot__bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:#F1F5F9;border-bottom:1px solid var(--c-border)}
+.shot__bar i{width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.shot__window img{display:block;width:100%;height:auto}
+.stats{margin-top:120px}
+.stats__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats__item{border-left:var(--line);padding:4px 32px 4px 48px}
+.stats__item b{display:block;font-size:80px;line-height:88px;font-weight:700;letter-spacing:-.03em;color:var(--c-accent);font-variant-numeric:tabular-nums}
+.stats__item h3{margin-top:28px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;color:var(--c-text)}
+.stats__item p{margin-top:10px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2);text-wrap:pretty}
+
+/* ── Use cases: photo cards ── */
+.standards,.onboard{--cols:3}
+/* Use cases = the empeo IOMO "Popular models" carousel (user, 2026-11-26; empeo/website/pages/empeo-iomo th.html .hl-*),
+   values copied, empeo colours swapped for eTaxGo tokens. 16:9 slides in a row; the track starts on the content line
+   and the next slide peeks in from the right; caption over a dark wash on the left; dots + prev/next below.
+   Under 768 the caption moves under the photo. */
+.hl{container-type:inline-size;margin-top:56px}
+.hl-track{--hl-inset:calc(max(0px, (100cqw - 1280px) / 2) + var(--gutter));--hl-w:min(960px, 100cqw - var(--hl-inset) * 2)}
+.hl-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--hl-inset);padding-inline:var(--hl-inset);scrollbar-width:none}
+.hl-track::-webkit-scrollbar{display:none}
+.hl-slide{flex:0 0 var(--hl-w);scroll-snap-align:start;position:relative}
+.hl-slide:last-child{scroll-snap-align:end}
+.hl-slide:not(.is-active){cursor:pointer}
+.hl-media{position:relative;aspect-ratio:16 / 9;border-radius:32px;overflow:hidden;background:var(--c-bg-subtle)}
+.hl-media img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.hl-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(in oklch 90deg, oklch(22.9% 0.012 285.5 / 0.85) 0%, oklch(22.9% 0.012 285.5 / 0.74) 32%, oklch(22.9% 0.012 285.5 / 0.728) 37.5%, oklch(22.9% 0.012 285.5 / 0.663) 43%, oklch(22.9% 0.012 285.5 / 0.536) 48.5%, oklch(22.9% 0.012 285.5 / 0.37) 54%, oklch(22.9% 0.012 285.5 / 0.204) 59.5%, oklch(22.9% 0.012 285.5 / 0.077) 65%, oklch(22.9% 0.012 285.5 / 0.012) 70.5%, oklch(22.9% 0.012 285.5 / 0) 76%)}
+.hl-cap{position:absolute;z-index:1;top:50%;left:48px;transform:translateY(-50%);max-width:44%}
+.hl-cap h3{font-size:32px;line-height:44px;font-weight:700;color:#fff}
+.hl-cap p{margin-top:8px;font-size:18px;line-height:26px;color:rgba(255,255,255,.88)}
+.hl-feats{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.hl-feats li{display:flex;gap:16px;align-items:flex-start;font-size:16px;line-height:24px;color:rgba(255,255,255,.88)}
+.hl-feats li > span:last-child{padding:2px 0}
+.hl-feat-ic{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--c-accent);color:#fff}
+.hl-feat-ic .ic{width:16px;height:16px}
+.hl-ctrl{width:min(1280px - var(--gutter) * 2, 100% - var(--gutter) * 2);margin:28px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hl-dots{display:flex;align-items:center;height:48px;padding-inline:16px;border-radius:24px;background:var(--c-bg-subtle)}
+.hl-dot{position:relative;width:24px;height:32px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer;transition:width var(--dur-slow) var(--ease-out)}
+.hl-dot::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:var(--c-border-strong);transition:background-color var(--dur-slow) var(--ease-out)}
+.hl-dot.is-active{width:48px}
+.hl-dot.is-active::before{background:var(--c-text)}
+.hl-arrows{display:flex;gap:12px}
+.hl-arrow{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--c-bg-subtle);color:var(--c-text);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+.hl-arrow .ic{width:22px;height:22px}
+.hl-arrow:hover:not(:disabled){background:var(--gray-200)}
+.hl-arrow:disabled{opacity:.4;cursor:default}
+.hl-dot:focus-visible,.hl-arrow:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+@media (max-width:1023px){
+  .hl-track{--hl-w:min(960px, 100cqw - var(--hl-inset) * 2 - 48px)}
+  .hl-media{border-radius:26px}
+  .hl-cap{left:32px;max-width:48%}
+  .hl-cap h3{font-size:24px;line-height:32px}
+  .hl-cap p{font-size:16px;line-height:24px}
+}
+@media (max-width:767px){
+  .hl-media img{filter:none}
+  .hl-media::after{display:none}
+  .hl-cap{position:static;transform:none;max-width:none;padding:16px 4px 0}
+  .hl-cap h3{font-size:18px;line-height:26px;color:var(--c-text)}
+  .hl-cap p{margin-top:4px;font-size:14px;line-height:20px;color:var(--c-text-2)}
+  .hl-feats{margin-top:8px}
+  .hl-feats li{color:var(--c-text-2)}
+}
+@media (max-width:639px){
+  .hl{margin-top:40px}
+  .hl-track{gap:12px;--hl-w:calc(100cqw - var(--hl-inset) * 2 - 32px)}
+  .hl-media{border-radius:20px}
+  .hl-ctrl{margin-top:20px}
+  .hl-dots{height:44px;padding-inline:12px;border-radius:22px}
+  .hl-arrow{width:44px;height:44px}
+  .hl-arrows{gap:8px}
+}
+
+/* ── How it works: feature row, step list + square visual ── */
+/* text 1 : visual 2, gap 56 (user, 2026-11-26: "Visual ใหญ่ขึ้น Text ซ้ายลดลงหน่อย", then "ใหญ่อีก" twice; was 1 : 1, 5 : 7, 4 : 7) */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:center}
+.feat .tx-sechead + *{margin-top:var(--sp-8)}
+.steps{display:grid}
+/* the divider sits under each step and carries the red countdown bar (8 s, matches AUTO_MS in the script) */
+.step{position:relative;border-bottom:var(--line)}
+.step::before{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--c-accent);transform:scaleX(0);transform-origin:left center;transition:transform var(--dur-slow) var(--ease-out)}
+.steps.is-auto .step::before{transition:none}
+.steps.is-auto .step.is-active::before{transition:transform 8000ms linear}
+.step.is-active::before{transform:none}
+.step__btn{display:flex;align-items:center;gap:16px;width:100%;padding:20px 0 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--c-text-2);border-radius:var(--r-md);transition:color var(--dur-base) var(--ease-out)}
+/* the whole step is the hit area (user, 2026-11-27: "กดได้ทั้ง field"): the button's ::after stretches over the title and the
+   description; the focus ring wraps the whole step */
+.step__btn::after{content:'';position:absolute;inset:0;z-index:1;cursor:pointer}
+.step__btn:focus-visible{outline:none}
+.step:has(.step__btn:focus-visible){outline:var(--focus-ring);outline-offset:4px;border-radius:var(--r-md)}
+.step:hover .step__btn{color:var(--c-text)}
+.sheet--ink .step:hover .step__btn{color:#fff}
+.step__n{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:var(--r-round);background:var(--c-bg-sunk);color:var(--c-text-2);font-weight:700;font-variant-numeric:tabular-nums;transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
+.step__t{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:600;transition:color var(--dur-base) var(--ease-out)}
+.step p{padding:6px 0 20px 52px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.step.is-active .step__btn,.step__btn:hover{color:var(--c-text)}
+.step.is-active .step__n{background:var(--c-accent);color:var(--c-text-on-accent)}
+.sheet--ink .step{border-color:var(--c-inverse-border)}
+.sheet--ink .step__btn{color:var(--c-inverse-muted)}
+.sheet--ink .step.is-active .step__btn,.sheet--ink .step__btn:hover{color:#fff}
+.sheet--ink .step:has(.step__btn:focus-visible){outline-color:var(--c-inverse-focus)}
+.sheet--ink .step__n{background:rgba(255,255,255,.08);color:var(--c-inverse-text-2)}
+.sheet--ink .step.is-active .step__n{background:var(--c-accent);color:#fff}
+.sheet--ink .step p{color:var(--c-inverse-muted)}
+/* Hover previews the whole step, not just its title: the number gets a lighter fill and the description brightens;
+   the active step keeps its solid red number and bright description. */
+.step p{transition:color var(--dur-base) var(--ease-out)}
+.step__n{transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.sheet--ink .step.is-active p{color:var(--c-inverse-text-2)}
+@media (hover:hover) and (pointer:fine){
+  .sheet--ink .step:not(.is-active):hover .step__n{background:rgba(255,255,255,.14);color:#fff}
+  .sheet--ink .step:not(.is-active):hover p{color:var(--c-inverse-text-2)}
+}
+.feat__visual{aspect-ratio:1 / 1;display:grid;place-items:center}
+/* How it works: an animated workflow (user, 2026-11-26: the 3D icons and then a static flow diagram felt cramped, "ทำเป็น Visual
+   animation workflow แทน"). One tax invoice moves through the four stages, one scene per step, so each scene has room:
+   1 sources slide in and the lines fill · 2 ticks, then the XML badge · 3 a signature draws and the seal stamps · 4 lines run to
+   the customer, the Revenue Department and DocOne. Each scene keeps the ones before it, so step 4 shows the whole flow. Illustration only (lines, icons, logos), no product UI (CLAUDE.md rule 6).
+   The scene is drawn at 560×420 and scaled to the panel by JS (--wf-s). */
+#howVisual{aspect-ratio:4 / 3;display:block;position:relative}
+.wf{position:absolute;left:50%;top:50%;width:560px;height:420px;transform:translate(-50%,-50%) scale(var(--wf-s,1)) translateX(20px);font-size:13px;line-height:18px}
+.wf__links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wf__links path{stroke:rgba(255,255,255,.22);stroke-width:2;stroke-dasharray:4 6;opacity:0;transition:opacity var(--dur-slow) var(--ease-out)}
+/* stages build up (user, 2026-11-27): imported documents keep flowing while the workflow advances; the outbound lines join at step 4 */
+.wf .wf__in{opacity:1}
+.wf .wf__in,.wf[data-step="3"] .wf__out{opacity:1;stroke:var(--c-accent);animation:wf-dash .9s linear infinite}
+@keyframes wf-dash{to{stroke-dashoffset:-20}}
+.wf:not(.is-visible) .wf__links path{animation:none}
+/* sources */
+.wf__src{position:absolute;left:20px;top:128px;display:grid;gap:18px}
+.wf__src li{display:flex;align-items:center;justify-content:center;gap:8px;width:130px;height:44px;border-radius:var(--r-md);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--c-inverse-border);color:#fff;font-weight:600;opacity:0;transform:translateX(-16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.wf__src .ic{width:18px;height:18px;color:var(--c-inverse-text-2)}
+.wf__src .wf__logo{background:#fff;box-shadow:none}
+.wf__logo img{height:20px;width:auto}
+.wf .wf__src li{opacity:1;transform:none}
+.wf[data-step="0"] .wf__src li{transition-delay:calc(var(--i) * 90ms)}
+/* the document */
+.wf__doc{position:absolute;left:175px;top:62px;width:210px;height:297px;padding:20px 20px;background:#fff;border-radius:var(--r-lg);box-shadow:0 24px 56px rgba(0,0,0,.45);color:var(--c-text)}
+.wf__title{display:grid;gap:2px;padding-bottom:12px;border-bottom:2px solid var(--c-accent)}
+.wf__title b{font-size:15px;line-height:20px;font-weight:700}
+.wf__title span{font-size:11px;line-height:14px;color:var(--c-text-muted)}
+.wf__rows{display:grid;gap:14px;margin-top:16px}
+.wf__rows li{display:flex;align-items:center;justify-content:space-between;gap:8px;height:18px}
+.wf__rows i{display:block;width:var(--w);height:8px;border-radius:4px;background:var(--gray-200);transform-origin:left center}
+.wf__rows i{animation:wf-import-fill 2.4s var(--ease-out) infinite;animation-delay:calc(var(--i) * 180ms)}
+@keyframes wf-import-fill{0%,8%{transform:scaleX(0)}24%,76%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+.wf:not(.is-visible) .wf__rows i{animation-play-state:paused}
+.wf__rows .wf__chk{width:16px;height:16px;color:var(--c-success,#047857);opacity:0;transform:scale(.6);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.wf:not([data-step="0"]) .wf__chk{opacity:1;transform:none}
+.wf[data-step="1"] .wf__chk{transition-delay:calc(200ms + var(--i) * 160ms)}
+.wf__xml{position:absolute;right:-18px;top:-14px;padding:4px 10px;border-radius:var(--r-round);background:var(--c-accent);color:#fff;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;box-shadow:0 6px 16px rgba(235,28,38,.4);opacity:0;transform:translateY(6px) scale(.9);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.wf:not([data-step="0"]) .wf__xml{opacity:1;transform:none}
+.wf[data-step="1"] .wf__xml{transition-delay:900ms}
+.wf__sign{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--c-border)}
+/* a signature with an underline flourish, drawn in navy pen ink with a thin stroke so it reads as handwriting, not a scribble */
+.wf__sign svg{width:128px;height:40px;fill:none;stroke:#1E3A8A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wf__sign path{stroke-dasharray:222;stroke-dashoffset:222;transition:stroke-dashoffset 0s}
+.wf__sign .wf__flourish{stroke-width:1.3;stroke-dasharray:118;stroke-dashoffset:118}
+.wf[data-step="2"] .wf__sign path,.wf[data-step="3"] .wf__sign path{stroke-dashoffset:0}
+.wf[data-step="2"] .wf__sign path{transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.35,1) .2s}
+.wf[data-step="2"] .wf__sign .wf__flourish{transition:stroke-dashoffset .35s var(--ease-out) 1.25s}
+.wf__seal{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c-accent-tint);color:var(--c-accent);opacity:0;transform:scale(1.4);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.wf__seal .ic{width:22px;height:22px}
+.wf[data-step="2"] .wf__seal,.wf[data-step="3"] .wf__seal{opacity:1;transform:none}
+.wf[data-step="2"] .wf__seal{transition-delay:1.55s}
+/* destinations */
+.wf__dst{position:absolute;left:428px;top:104px;display:grid;gap:28px}
+.wf__dst li{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.wf__node{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--c-inverse-border)}
+.wf__node .ic{width:22px;height:22px;color:#fff}
+.wf__dst li > span:last-child{position:absolute;left:0;top:58px;width:52px;text-align:center;font-size:12px;line-height:16px;display:flex;justify-content:center}
+.wf__dst li{position:relative}
+.wf[data-step="3"] .wf__dst li{opacity:1;transform:none;transition-delay:calc(200ms + var(--i) * 120ms)}
+.docs{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.docs__visual{aspect-ratio:1 / 1;border-radius:var(--panel-r);overflow:hidden;background:var(--c-bg-subtle)}
+.docs__visual img{display:block;width:100%;height:100%;object-fit:cover}
+.docs__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.docs__list li{display:flex;align-items:center;gap:16px;padding:20px;border-radius:var(--r-2xl);background:var(--c-bg-subtle)}
+.docs__ic{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--c-accent-tint);color:var(--c-accent-text)}
+.docs__ic .ic{width:22px;height:22px}
+.docs__list b{display:block;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600}
+.docs__list li span:not(.ic):not(.docs__ic){display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+
+/* ── Standards & onboarding: flat white cards on the sheet ── */
+.standards .tx-card{border-radius:var(--r-2xl);box-shadow:none;padding:28px}
+.standards h3,.onboard h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600}
+.onboard p{color:var(--c-text-2)}
+/* documents to prepare sit right under the section heading as a row of badges (user, 2026-11-27: "เอาไว้ใต้ เริ่มต้นง่าย ๆ ใน 3 ขั้นตอน แต่ละอันเป็น badge") */
+.onboard-docs{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 56px;text-align:center}
+.onboard-docs__list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sheet--ink .onboard-docs .tx-badge{height:32px;padding:0 14px;font-size:var(--fs-sm);color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--c-inverse-border)}
+.onboard-docs .tx-badge .ic{width:16px;height:16px;color:var(--c-accent)}
+/* Onboarding as a stepper (user, 2026-11-27: "ทำให้มันดูเป็น progress หน่อย"): the red numbers sit on a track above the cards and a
+   line runs from each number to the next. The line fills left to right as the steps reveal on scroll. Under 768 the track turns
+   vertical: numbers in a left column, the line runs down between them. */
+/* centred stepper under the centred heading (user review, 2026-11-27): number over each column, line runs number to number */
+.onboard{max-width:1080px;margin-inline:auto}
+.onboard__step{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.onboard__step .step__n{position:relative;z-index:1;width:48px;height:48px;font-size:var(--fs-body-lg);background:var(--c-accent);color:#fff;box-shadow:0 0 0 8px var(--c-inverse-bg)}
+.onboard__step:not(:last-child)::before{content:'';position:absolute;top:23px;left:calc(50% + 40px);right:calc(-50% - var(--grid-gap) + 40px);height:2px;border-radius:1px;background:var(--c-accent);transform:scaleX(0);transform-origin:left center;transition:transform 600ms var(--ease-out) 250ms}
+.onboard__step:not(:last-child)::after{content:'';position:absolute;top:24px;left:calc(50% + 40px);right:calc(-50% - var(--grid-gap) + 40px);height:0;border-top:2px dashed var(--c-inverse-border)}
+.onboard__step.is-in::before,html:not(.js) .onboard__step::before{transform:none}
+/* no card block (user, 2026-11-27): number, title, text and badges sit straight on the ink sheet */
+.onboard__body{flex:1;max-width:320px}
+.onboard h3{margin-top:0;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.onboard h3 + p{margin-top:8px}
+/* Onboarding on the dark ink sheet (user, 2026-11-26: "BG ดำ"): the cards become a faint white tint with a hairline, white heading,
+   slate-300 body (12.02 on slate-900), the red step number stays; the document badges turn translucent. */
+.sheet--ink .onboard p{color:var(--c-inverse-text-2)}
+.sheet--ink .onboard .tx-badge{background:rgba(255,255,255,.08);color:var(--c-inverse-text-2);border-color:transparent}
+
+/* ── Testimonial: one large quote card ── */
+.voice{display:grid;gap:40px;justify-items:center}
+.voice .tx-sechead{max-width:760px;text-align:center}
+.voice .tx-sechead p{margin-left:auto;margin-right:auto}
+.voice .tx-sechead + *{margin-top:0}
+/* centred like the empeo tcard (user, 2026-11-27: "align center"); grey fill and a hairline set it off the white section without a heavy shadow ("เงาเยอะเกิน", then "เพิ่ม Contrast") */
+.voice__card{display:flex;flex-direction:column;align-items:center;gap:20px;width:min(100%,800px);padding:40px 32px;border-radius:24px;background:var(--c-bg-subtle);box-shadow:inset 0 0 0 1px var(--c-border);text-align:center}
+.voice__who{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+/* the empeo testimonial card (tcard): quote mark, one quote, then who said it (user, 2026-11-27) */
+.voice__mark{flex-shrink:0;color:var(--gray-400)}
+.voice__lead{margin:0;font-size:20px;line-height:32px;font-weight:500;letter-spacing:var(--ls-tight);color:var(--c-text)}
+/* the customer's logo uses its transparent asset directly, with no tile behind it */
+.voice__logo{display:grid;place-items:center;flex-shrink:0;height:auto;padding:0;background:transparent}
+.voice__logo img{display:block;width:auto;height:40px;max-width:180px;object-fit:contain}
+.voice__who b{display:block;font-weight:600}
+.voice__who b + span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
+
+/* ── FAQ: heading left, questions right ── */
+/* FAQ = the Venio pricing FAQ design (user, 2026-11-26): centred heading, one 800px column of white cards, one open at a time */
+.faq{max-width:800px;margin:40px auto 0;display:flex;flex-direction:column;gap:8px}
+/* flat items on a grey tint, no border or shadow (user, 2026-11-26: "ไม่สวย เอาแบบไม่มีเงา ใช้ contrast bg แทน"); a closed item darkens on hover */
+.faq-item{background:var(--c-bg-subtle);border-radius:16px;transition:background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover){.faq-item:not(.open):hover{background:#EFEFEF}} /* neutral, one step darker than #F7F7F7 (slate-100 reads blue) */
+.faq-item h3{font:inherit}
+.faq-q{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px 10px 30px;border:0;border-radius:16px;background:none;cursor:pointer;text-align:left;font:inherit;font-size:20px;line-height:28px;font-weight:600;color:var(--c-text);transition:color var(--dur-fast) var(--ease-out)}
+.faq-q:hover{color:var(--c-accent-text)}
+.faq-q:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
+.faq-q .ic{flex-shrink:0;width:22px;height:22px;color:var(--c-accent-text);transition:transform var(--dur-base) var(--ease-out)}
+.faq-item.open .faq-q .ic{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-slow) var(--ease-out)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s var(--dur-slow)}
+.faq-item.open .faq-a > div{visibility:visible;transition:visibility 0s}
+.faq-a p{padding:0 30px 20px;font-size:var(--fs-body);line-height:26px;color:var(--c-text-2)}
+
+/* ── Closing CTA: ink sheet ── */
+.endsheet{margin:0 var(--sheet-inset) var(--sheet-inset);border-radius:var(--sheet-r)}
+/* Closing CTA, centred (user, 2026-11-27: "improve cta section อีกนิด"): heading with the red second half, one line of copy, the two
+   buttons, then the trust row moved out of the hero (ETDA, ISO/IEC 27001, 10+ years). Flat ink, no gradient (DESIGN.md F2.4). */
+.cta{padding:80px 0}
+.cta__in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cta h2{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-tight)}
+.cta h2 em{font-style:normal;color:var(--c-accent)}
+.cta p{color:var(--c-inverse-text-2);margin-top:16px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);max-width:var(--measure-narrow)}
+.cta__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.cta__trust{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:40px;padding-top:28px;border-top:1px solid var(--c-inverse-border);width:100%;max-width:880px}
+.cta__trust li{display:flex;align-items:center;gap:12px;text-align:left;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2)}
+.cta__trust li b{display:block;color:#fff;font-weight:600}
+.cta__trust .ic{width:24px;height:24px;color:#fff;flex-shrink:0}
+
+/* ═══════════════ Motion (DESIGN.md F3.3: 120/180/280ms, opacity·transform·colour·shadow only) ═══════════════ */
+/* Scroll reveal: JS adds .js to <html> and .rv to blocks, so content stays visible without JS */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
+.js .rv.is-in{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .tx-btn .i-arrow-right{transition:transform var(--dur-fast) var(--ease-out)}
+  .tx-btn:hover .i-arrow-right{transform:translateX(3px)}
+  .tx-icobox{transition:transform var(--dur-base) var(--ease-out)}
+  .standards .tx-card:hover .tx-icobox{transform:translateY(-2px)}
+}
+.tx-error:not([hidden]){animation:tx-fade var(--dur-fast) var(--ease-out)}
+.lead__done:not([hidden]){animation:tx-rise var(--dur-slow) var(--ease-out)}
+@keyframes tx-fade{from{opacity:0}}
+@keyframes tx-rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion: reduce){
+  .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none}
+  .step::before,.wf *{transition:none !important;animation:none !important}
+  .onboard__step::before{transition:none}
+  .tx-dd__opt,.step__btn{transition:none}
+  .tx-dd__list{animation:none}
+  .tx-dd__btn .ic{transition:none}
+  .hl-dot,.hl-dot::before,.hl-arrow,.shot__desc,.shot__imgs img,.shot__tab,.shot__tab .ic,.shot__ink,.shot__hot button,.faq-item,.faq-q,.faq-q .ic,.faq-a,.faq-a > div{transition:none}
+  .tx-btn:hover .i-arrow-right,.standards .tx-card:hover .tx-icobox{transform:none}
+}
+
+/* ═══════════════ Breakpoints ═══════════════ */
+@media (max-width: 1279px){
+  .lead{padding:28px}
+  .shot__frame{padding:56px 64px}
+  .shot__tab{padding:0 12px}
+  .stats__item{padding:4px 20px 4px 28px}
+  .stats__item b{font-size:64px;line-height:72px}
+  .feat{gap:48px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
+@media (max-width: 1023px){
+  :root{--fs-display:48px;--lh-display:64px;--fs-h1:36px;--lh-h1:52px;--fs-h2:26px;--lh-h2:36px;--sec-pad:96px;--sheet-r:32px;--panel-r:32px}
+  .hero{background-image:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp');background-size:100% auto;background-position:center top;--hero-pt:72px;padding-bottom:120px}
+  .hero::before{background:var(--hero-scrim-v)}
+  .hero__grid{grid-template-columns:minmax(0,1fr);gap:80px}
+  .hero__copy{max-width:680px}
+  .lead{max-width:640px}
+  .logos__list{gap:28px 48px}
+  .shot__frame{padding:40px}
+  .shot__tabs{justify-content:flex-start;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+  .stats{margin-top:88px}
+  .stats__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .stats__item b{font-size:56px;line-height:64px}
+  .feat{grid-template-columns:minmax(0,1fr);gap:40px}
+  .docs__visual{order:-1;aspect-ratio:16 / 10}
+  .standards{--cols:2}
+  .voice{grid-template-columns:minmax(0,1fr);gap:32px}
+  #how.sheet.tx-section{padding:72px 0}
+}
+@media (max-width: 767px){
+  .onboard{--cols:1;--grid-gap:28px}
+  .onboard-docs{margin-bottom:40px}
+  .onboard__step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;text-align:left}
+  .onboard__step .step__n{margin:0;width:40px;height:40px;font-size:var(--fs-body);box-shadow:none}
+  .onboard__body{max-width:none;padding-top:4px}
+  .onboard h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+  .onboard__step:not(:last-child)::before,.onboard__step:not(:last-child)::after{top:52px;bottom:calc(-1 * var(--grid-gap) + 12px);left:19px;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:center top}
+  .onboard__step:not(:last-child)::after{border-top:0;border-left:2px dashed var(--c-inverse-border);width:0;transform:none;left:19px}
+  .onboard__step.is-in::before{transform:none}
+}
+@media (max-width: 639px){
+  :root{--fs-display:34px;--lh-display:48px;--fs-h1:28px;--lh-h1:40px;--fs-h2:24px;--lh-h2:34px;--sec-pad:64px;--sheet-inset:8px;--sheet-r:24px;--panel-r:24px}
+  .hero{--hero-pt:48px;padding-bottom:80px}
+  .hero__grid{gap:72px}
+  .lead{padding:24px 20px}
+  .lead form{grid-template-columns:minmax(0,1fr)}
+  .tx-sechead p{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .logos{padding:48px 0 56px}
+  .logos__label{font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .logos__list{gap:24px 32px;margin-top:24px}
+  .logos__img{height:26px}
+  .logos__img--lazada{height:24px}
+  .logos__img--line{height:18px}
+  .logos__img--fa{height:18px}
+  .logos__img--d365{height:28px}
+  .logos__d365 span{font-size:16px;line-height:24px}
+  .shot{margin-top:40px}
+  .shot__frame{margin-top:24px;padding:24px 16px}
+  .shot__hot{display:none}
+  .shot__tabs{margin:0 -16px;padding:0 16px}
+  .shot__tab{min-height:48px;padding:0 12px}
+  .shot__descs{margin-top:20px}
+  .shot__window{border-radius:8px}
+  .shot__bar{height:20px;gap:5px;padding:0 8px}
+  .shot__bar i{width:6px;height:6px}
+  .shot__desc{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .stats{margin-top:56px}
+  .stats__list{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .stats__item{padding:0 0 0 20px}
+  .stats__item b{font-size:44px;line-height:52px}
+  .stats__item h3{margin-top:12px;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .stats__item p{margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .standards{--cols:1}
+  .step__t{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+  .docs__list li{padding:16px}
+  .docs__list{grid-template-columns:minmax(0,1fr);gap:12px}
+  .standards .tx-card{padding:20px}
+  .voice__card{padding:28px 20px;gap:16px;border-radius:20px}
+  .voice__mark{width:32px;height:26px}
+  .voice__lead{font-size:18px;line-height:28px}
+  .faq{margin-top:32px}
+  .faq-q{font-size:16px;line-height:24px;padding:10px 16px 10px 20px}
+  .faq-a p{padding:0 20px 18px}
+  .cta{padding:48px 0}
+  .voice__who{flex-direction:column;text-align:center}
+  #how.sheet.tx-section{padding:48px 0}
+  .cta__btns .tx-btn{width:100%}
+  .cta__btns{width:100%;margin-top:28px}
+  .cta__trust{flex-direction:column;align-items:flex-start;width:fit-content;margin-top:32px;padding:24px 8px 0}
+  }
+
+/* ═══════════════ Page: etaxgo-highlight-hidden-cost (Artifact "Variant B · Story-led" content on the e-tax-invoice page system) ═══════════════ */
+.i-coins{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='8' r='6'/><path d='M18.09 10.37A6 6 0 1 1 10.34 18'/><path d='M7 6h1v4'/><path d='m16.71 13.88.7.71-2.82 2.82'/></svg>")}
+.i-layers{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/></svg>")}
+.i-rocket{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/><path d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/><path d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0'/><path d='M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/></svg>")}
+.i-upload{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='17 8 12 3 7 8'/><line x1='12' x2='12' y1='3' y2='15'/></svg>")}
+.i-pen{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/><path d='m15 5 4 4'/></svg>")}
+.i-calc{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='16' height='20' x='4' y='2' rx='2'/><line x1='8' x2='16' y1='6' y2='6'/><line x1='16' x2='16' y1='14' y2='18'/><path d='M16 10h.01'/><path d='M12 10h.01'/><path d='M8 10h.01'/><path d='M12 14h.01'/><path d='M8 14h.01'/><path d='M12 18h.01'/><path d='M8 18h.01'/></svg>")}
+.i-clock{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>")}
+.i-truck{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/><path d='M15 18H9'/><path d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14'/><circle cx='17' cy='18' r='2'/><circle cx='7' cy='18' r='2'/></svg>")}
+.i-msg{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/></svg>")}
+.i-plus{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='M12 5v14'/></svg>")}
+.i-store{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='21' r='1'/><circle cx='19' cy='21' r='1'/><path d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/></svg>")}
+
+/* Hero: product window built from the real app (apps/web: DocumentCountCard, DocumentTable, StatusBadge) */
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero__actions .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero__actions .tx-btn--secondary:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.hero__actions .tx-btn:focus-visible{outline-color:#fff}
+.hero .tx-checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px} /* one row, as before (user, 2026-12-01: "horizontal เหมือนเดิม") */
+@media (max-width:639px){.hero .tx-checks{display:grid}}
+/* Hero headline breaks exactly after "ภาษี" (user, 2026-12-01: "ให้รีวิวการเว้นบรรทัด"), and the visual is as wide as the
+   two-line headline allows (the hero container is 1440 wide; user, 2026-12-01: "hero visual ยาวขึ้นนิดนึง"). */
+.hero__line{white-space:nowrap}
+@media (max-width:359px){.hero h1{font-size:28px;line-height:40px}}
+@media (min-width:1024px){
+  .hero__grid{grid-template-columns:432px minmax(0,1fr);gap:40px}
+  .hero h1{font-size:48px;line-height:64px}
+}
+@media (min-width:1280px){
+  .hero__grid{grid-template-columns:488px minmax(0,1fr)} /* 488 fits the three checks in one row */
+  .hero h1{font-size:52px;line-height:68px}
+}
+.hero .tx-checks li{font-size:var(--fs-sm);line-height:var(--lh-sm);color:#E2E8F0}
+.hero .tx-checks li::before{top:1px}
+.app img{display:block;width:100%;height:auto}
+.app{color:var(--c-text);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 32px 72px rgba(0,0,0,.45);font-size:12px;line-height:18px}
+.app__bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#F1F5F9;border-bottom:var(--line)}
+.app__bar i{width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.app__note{margin-top:10px;font-size:var(--fs-xs);line-height:var(--lh-xs);color:#94A3B8;text-align:right}
+/* Hero mockup (user, 2026-12-01: "อยากได้ UI จริง mockup สมจริงพร้อม animation"): browser window with the full app screen
+   (sidebar included), cycling through four real screens; desktop only, no phone and no caption (user, 2026-12-01). */
+.hero__visual{position:relative}
+/* Hero window (user, 2026-12-01: "Visual hero จะเล็กไปไหน height น้อยมาก ทำให้เหมือน UI จริงหน่อย"):
+   a real desktop browser window with coloured window buttons and an address bar, 16:9 overall. Full real screens with
+   the sidebar (user, 2026-12-01: "ไม่มี sidebar ด้วย"), made taller only with blank sidebar and grey canvas rows. */
+.app__bar{height:40px;gap:8px;padding:0 16px}
+.app__bar i{width:12px;height:12px}
+.app__bar i:nth-child(1){background:#FF5F57}.app__bar i:nth-child(2){background:#FEBC2E}.app__bar i:nth-child(3){background:#28C840}
+.app__url{display:inline-flex;align-items:center;gap:6px;width:min(320px,50%);margin-left:24px;height:26px;padding:0 12px;border-radius:7px;background:#fff;color:#475569;font-size:12px;line-height:26px;box-shadow:inset 0 0 0 1px #E2E8F0}
+.app__url .ic{width:12px;height:12px;flex:none;background:#94A3B8}
+
+.app__screens{position:relative;aspect-ratio:16/9;background:#F7F7F7}
+/* the whole window, bar included, is 16:9 (user, 2026-12-01: "ใช้ ratio 16:9"); the screen fills what is left, top-aligned */
+.hero__visual .app{display:flex;flex-direction:column;aspect-ratio:16/9}
+.hero__visual .app__bar{flex:none}
+.hero__visual .app__screens{flex:1;aspect-ratio:auto;min-height:0}
+.hero__visual .app__screens img{object-fit:cover;object-position:center top}
+/* screen change (user, 2026-12-01: "re animation ใหม่ได้ไหม อันนี้ภาพแตกๆ"): no scaling of the raster, and never two
+   half-transparent screens at once. The next screen fades in on top (280ms) while the previous one stays solid under it. */
+.app__screens img{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:0}
+.app__screens img.is-prev{opacity:1;z-index:1}
+.app__screens img.is-on{opacity:1;z-index:2;transition:opacity var(--dur-slow) var(--ease-out)}
+.app__screens img.is-in{opacity:0}
+@media (max-width:639px){.app__url{display:none}}
+
+/* Value strip under the hero */
+.strip{border-bottom:var(--line)}
+.strip__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip__item{display:flex;align-items:flex-start;gap:16px;padding:32px 24px}
+.strip__item + .strip__item{border-left:var(--line)}
+.strip__ic{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:12px;background:var(--red-50);color:var(--red-700)}
+.strip__item b{display:block;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700}
+.strip__item p{margin-top:2px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+
+/* Hidden cost */
+.tx-sechead .tx-badge{height:30px;padding:0 14px;font-size:var(--fs-sm);color:var(--red-700);background:var(--red-50)}
+.tx-sechead .tx-badge .ic{width:16px;height:16px}
+.sheet--ink .tx-sechead .tx-badge{color:#FCA5A5;background:rgba(235,28,38,.16)}
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.pain li{padding:28px;border-radius:var(--r-xl);background:var(--c-surface);border:var(--line)}
+.pain b{font-size:48px;line-height:56px;font-weight:700;color:var(--c-accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pain b small{margin-left:6px;font-size:var(--fs-body-lg);font-weight:600;color:var(--c-text);letter-spacing:0}
+.pain p{margin-top:12px;color:var(--c-text-2)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:var(--grid-gap);border-radius:var(--r-2xl);overflow:hidden;background:var(--c-surface);box-shadow:0 16px 48px rgba(15,23,42,.10);border:var(--line)}
+.calc__in{padding:40px}
+.calc__in .calc__h{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.calc__in > p{margin-top:4px;color:var(--c-text-2);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.calc__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:32px}
+.calc__row label{font-weight:600}
+.calc__num{display:inline-flex;align-items:baseline;gap:8px;font-size:28px;line-height:36px;font-weight:700;color:var(--c-accent-text);font-variant-numeric:tabular-nums}
+.calc__field{width:5.6ch;min-width:3ch;max-width:8ch;padding:0 2px;font:inherit;color:inherit;text-align:right;background:transparent;border:0;border-bottom:2px dashed currentColor;border-radius:0;outline:0;cursor:text;transition:border-color var(--dur-fast) var(--ease-out)}
+.calc__field:hover{border-bottom-style:solid}
+.calc__field:focus{border-bottom-style:solid}
+.calc__field:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
+.calc__range{width:100%;margin-top:16px;accent-color:var(--c-accent);height:24px;cursor:pointer}
+.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
+.calc__scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--c-text-muted);font-variant-numeric:tabular-nums}
+.calc__opt{display:flex;align-items:center;gap:10px;margin-top:24px;cursor:pointer}
+.calc__opt input{width:20px;height:20px;accent-color:var(--c-accent);cursor:pointer}
+.calc__out{position:relative;padding:40px;color:#fff;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,var(--red-700) 0%,var(--red-800) 100%);display:flex;flex-direction:column;justify-content:center}
+.calc__out > span{font-size:var(--fs-sm);color:#FDE8E9}
+.calc__total{margin-top:6px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc__total small{font-size:32px;margin-left:8px}
+.calc__year{margin-top:6px;color:#FDE8E9}
+.calc__year b{color:#fff}
+.calc__out .tx-btn{align-self:flex-start;margin-top:28px;background:#fff;color:var(--red-700)}
+.calc__out .tx-btn:hover{background:var(--red-50)}
+.calc__out .tx-btn:focus-visible{outline-color:#fff}
+.calc__note{margin-top:16px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+
+/* Solutions: pill tabs + split panel with a product visual per audience */
+.sol__tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sol__tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;font-size:var(--fs-sm);border-radius:999px;border:var(--line);background:var(--c-surface);font:inherit;font-weight:600;color:var(--c-text);cursor:pointer;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.sol__tab .ic{width:16px;height:16px} /* chips 40px tall (user, 2026-12-01: "ลด height ลงอีก") */
+.sol__tab:hover{border-color:var(--c-border-strong)}
+.sol__tab[aria-selected="true"]{background:var(--c-accent);border-color:var(--c-accent);color:#fff;box-shadow:0 8px 20px rgba(235,28,38,.28)}
+.sol__tab:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.sol__panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:32px;padding:44px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-card)}
+.sol__panel[hidden]{display:none}
+.sol__panel.is-enter{animation:solIn var(--dur-slow) var(--ease-out)}
+@keyframes solIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sol__pain{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text)}
+.sol__panel h3{margin-top:10px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight)}
+.sol__panel h3 + p{margin-top:12px;color:var(--c-text-2)}
+.sol__panel .tx-checks{margin-top:20px;gap:10px}
+.sol__panel .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text)}
+.sol__panel .tx-checks li::before{top:3px}
+.sol__panel .tx-btn{margin-top:28px}
+.sol__vis{display:grid;place-items:center;min-height:380px;padding:28px;border-radius:var(--r-xl);background:var(--c-bg-subtle);border:var(--line)}
+
+/* LINE + LIFF request (labels from apps/liff RequestForm) */
+
+/* ERP code card */
+.code{width:100%;max-width:460px;border-radius:14px;overflow:hidden;background:#0F172A;color:#E2E8F0;box-shadow:0 20px 48px rgba(15,23,42,.25);font:13px/22px var(--font-mono)}
+.code__bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#1E293B}
+.code__bar i{width:10px;height:10px;border-radius:50%;background:#475569}
+.code__bar span{margin-left:8px;color:#94A3B8;font-size:12px}
+.code pre{margin:0;padding:18px 20px;overflow-x:auto;white-space:pre}
+.code .c{color:#64748B}.code .k{color:#FCA5A5}.code .s{color:#86EFAC}.code .m{color:#93C5FD;font-weight:700}.code .b{color:#FDBA74}
+.code__res{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #1E293B;color:#86EFAC;font-family:var(--font-sans);font-size:12px}
+.code__res .ic{width:14px;height:14px}
+
+/* Standards checklist card */
+.certs{width:100%;max-width:440px;display:grid;gap:10px}
+.certs li{display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px;background:#fff;box-shadow:var(--shadow-card)}
+.certs .strip__ic{width:44px;height:44px}
+.certs b{display:block;font-weight:700}
+.certs span{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
+.certs div{flex:1;min-width:0}
+.certs em{font-style:normal;flex-shrink:0}
+
+/* Company tree */
+.tree{width:100%;max-width:440px}
+.tree__root,.tree__node{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:#fff;box-shadow:var(--shadow-card);font-weight:600}
+.tree__root .ic,.tree__node .ic{width:18px;height:18px;color:var(--c-accent)}
+.tree__root small{margin-left:auto;color:var(--c-text-muted);font-weight:400}
+.tree ul{display:grid;gap:10px;margin:10px 0 0 28px;padding-left:16px;border-left:2px dashed var(--c-border)}
+.tree__node{font-weight:500}
+
+/* How it works: four cards (Artifact layout) */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.how li{position:relative;padding:28px 24px;border-radius:var(--r-xl);background:var(--c-surface);border:var(--line);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+@media (hover:hover){.how li:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}}
+.how__ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--c-accent);color:#fff}
+.how__n{position:absolute;top:18px;right:24px;font-size:48px;line-height:56px;font-weight:700;color:var(--red-50)}
+.how h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.how p{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+
+/* Why eTaxGo (ink sheet): stats + standards + voices */
+.why__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.why__stats li{padding:28px 16px;border-radius:var(--r-xl);background:rgba(255,255,255,.04);border:1px solid var(--c-inverse-border);text-align:center}
+.why__stats b{display:block;font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.why__stats b em{font-style:normal;color:var(--c-accent)}
+.why__stats span{display:block;margin-top:4px;color:var(--c-inverse-text-2)}
+.why__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--grid-gap);margin-top:var(--grid-gap)}
+.why__box{padding:32px;border-radius:var(--r-xl);background:rgba(255,255,255,.04);border:1px solid var(--c-inverse-border)}
+.why__box h3{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.why__certs{display:grid;gap:18px;margin-top:20px}
+.why__certs li{display:flex;gap:14px}
+.why__certs .ic{width:22px;height:22px;margin-top:1px;color:#F87171}
+.why__certs b{display:block;font-weight:600}
+.why__certs span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2)}
+.why__quotes{display:grid;gap:14px;margin-top:20px}
+.why__quotes blockquote{margin:0;padding-left:16px;border-left:3px solid var(--c-accent);font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:500}
+.why__who{display:flex;align-items:center;gap:14px;margin-top:28px}
+.why__logo{display:grid;place-items:center;height:48px;padding:6px 12px;border-radius:10px;background:#fff}
+.why__logo img{display:block;height:28px;width:auto}
+.why__who b{display:block;font-weight:600}
+.why__who span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2)}
+
+/* Start in 3 steps */
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.start li{padding:32px 28px;border-radius:var(--r-xl);background:var(--c-surface);border:var(--line)}
+.start .step__n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c-accent);color:#fff;font-weight:700;font-size:var(--fs-body-lg)}
+.start h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.start p{margin-top:8px;color:var(--c-text-2)}
+.start ul{margin-top:12px;display:grid;gap:6px}
+.start ul li{padding:0 0 0 16px;border:0;border-radius:0;background:none;position:relative;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.start ul li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--c-text-muted)}
+
+/* Closing lead section (ink) */
+.endlead{padding:var(--sec-pad) 0;position:relative;overflow:hidden}
+.endlead::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 100%,rgba(235,28,38,.35) 0%,rgba(235,28,38,0) 60%);pointer-events:none}
+.endlead__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:64px;align-items:center}
+.endlead__copy h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight)}
+.endlead__copy h2 em{font-style:normal;color:var(--c-accent)}
+.endlead__lead{margin-top:16px;color:var(--c-inverse-text-2);font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);max-width:var(--measure-narrow)}
+.endlead .tx-checks{margin-top:24px;gap:12px}
+.endlead .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:#fff}
+.endlead .tx-checks li::before{top:3px;background:#4ADE80}
+.endlead__contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:32px}
+.endlead__contact a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;text-decoration:none}
+.endlead__contact a:hover{text-decoration:underline;text-underline-offset:3px}
+.endlead__contact .ic{color:#F87171}
+.endlead__contact a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.pagefoot{padding:28px 0;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);border-top:var(--line)}
+.pagefoot__in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.pagefoot img{height:22px;width:auto}
+.pagefoot address{font-style:normal}
+
+@media (max-width:1279px){
+  .endlead__grid{grid-template-columns:minmax(0,1fr) 480px;gap:40px}
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .hero__grid,.endlead__grid{grid-template-columns:minmax(0,1fr)}
+  .strip__list{grid-template-columns:1fr}
+  .strip__item{padding:20px 0}
+  .strip__item + .strip__item{border-left:0;border-top:var(--line)}
+  .pain{grid-template-columns:1fr}
+  .calc,.sol__panel,.why__grid{grid-template-columns:minmax(0,1fr)}
+  .sol__panel{gap:32px;padding:32px}
+  .why__stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .start{grid-template-columns:1fr}
+}
+@media (max-width:639px){
+  .hero__actions{display:grid}
+  .hero__actions .tx-btn{width:100%}
+  .pain li{padding:22px}
+  .pain b{font-size:40px;line-height:48px}
+  .calc__in,.calc__out{padding:24px}
+  .calc__total{font-size:40px;line-height:48px}
+  .calc__total small{font-size:24px}
+  .calc__out .tx-btn{align-self:stretch}
+  .sol__tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 calc(-1 * var(--gutter));padding:4px var(--gutter) 12px;scrollbar-width:none}
+  .sol__tab{flex-shrink:0}
+  .sol__panel{padding:20px;border-radius:var(--r-xl)}
+  .sol__panel h3{font-size:24px;line-height:34px}
+  .sol__panel .tx-btn{width:100%}
+  .sol__vis{min-height:0;padding:20px 12px}
+  .code{font-size:12px;line-height:20px}
+  .how{grid-template-columns:1fr}
+  .why__stats b{font-size:36px;line-height:44px}
+  .why__box{padding:24px}
+  .endlead .lead{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){.sol__panel.is-enter{animation:none}.how li,.sol__tab{transition:none}}
+/* fixes after browser check */
+.sheet .faq-item{background:var(--c-surface)}
+@media (hover:hover){.sheet .faq-item:not(.open):hover{background:#FCFCFC;box-shadow:inset 0 0 0 1px var(--c-border)}}
+.endlead .lead .tx-link{color:var(--c-link)}
+.endlead .lead .tx-link:hover{color:var(--c-link-hover)}
+.endlead .lead .tx-btn:focus-visible,.endlead .lead .tx-link:focus-visible{outline-color:var(--c-focus)}
+
+/* contrast fixes (tools/contrast-check.py) */
+.calc__out{background:linear-gradient(150deg,var(--red-700) 0%,var(--red-800) 100%)}
+.code .c{color:#94A3B8}
+/* round 4 (2026-11-27): icons everywhere, stats as their own section (reference design), photo in hidden cost */
+.i-trending{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 7 13.5 15.5 8.5 10.5 2 17'/><polyline points='16 7 22 7 22 13'/></svg>")}
+.i-database{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5V19A9 3 0 0 0 21 19V5'/><path d='M3 12A9 3 0 0 0 21 12'/></svg>")}
+.cost__top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--grid-gap);align-items:stretch}
+.cost__photo{border-radius:var(--r-2xl);overflow:hidden;background:var(--c-bg-subtle);min-height:320px}
+.cost__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.cost__top .pain{grid-template-columns:1fr;gap:12px}
+.cost__top .pain li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px;align-items:start;padding:22px 24px}
+.cost__top .pain .docs__ic{grid-row:span 2}
+.cost__top .pain b{font-size:40px;line-height:44px}
+.cost__top .pain p{margin-top:6px}
+.stats-sec .stats{margin-top:var(--sp-16)}
+.standards--4{--cols:4}
+.endsheet.endlead{margin-bottom:var(--sheet-inset)}
+@media (max-width:1279px){.standards--4{--cols:2}}
+@media (max-width:1023px){.cost__top{grid-template-columns:minmax(0,1fr)}.cost__photo{min-height:0;aspect-ratio:16 / 9}}
+@media (max-width:639px){.standards--4{--cols:1}.cost__top .pain li{padding:18px;column-gap:14px}.cost__top .pain b{font-size:32px;line-height:40px}}
+/* Standards: empeo security band (empeo-highlight-payroll-outsourcing .security) */
+.security-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:40px}
+.security-text{max-width:760px}
+.security-text p{max-width:720px}
+.security-inner .tx-sechead + *{margin-top:0}
+.security-logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:40px}
+.security-logos img{height:72px;width:auto;display:block}
+@media (max-width:639px){.security-logos{gap:16px}.security-logos img{height:56px}}
+/* CTA photo (user, 2026-11-27: "CTA Section ขอภาพด้วย") */
+.endlead__photo{margin:32px 0 0;border-radius:var(--r-2xl);overflow:hidden;aspect-ratio:16 / 9;box-shadow:0 0 0 1px var(--c-inverse-border)}
+.endlead__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:30% center}
+/* Hidden cost: figures as a quiet strip, the calculator is the hero of the section (user, 2026-11-27) */
+/* Cost figures as a centred row of chips (user, 2026-12-01: "ทำเป็น tag chip แทน"): icon, figure and label inline in one pill.
+   The row wraps; under 640 each chip takes the full width. */
+.pain--mini{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:none}
+.pain--mini li{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 18px 8px 14px;border:1px solid var(--c-border);border-radius:var(--r-round);background:var(--c-surface);text-align:left} /* outlined chip, icon without a fill (user, 2026-12-01) */
+.pain--mini .docs__ic{width:auto;height:auto;border-radius:0;background:none;color:var(--c-accent-text)}
+.pain--mini .docs__ic .ic{width:18px;height:18px}
+.pain--mini li > div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+.pain--mini b{display:inline-flex;align-items:baseline;gap:4px;font-size:var(--fs-sm);line-height:20px;letter-spacing:0} /* figure at text size, tighter lines (user, 2026-12-01: "ลด Line height", "ตัวเลขเอาขนาดเท่า text") */
+.pain--mini b small{margin-left:0;font-size:inherit;line-height:inherit}
+.pain--mini p{margin-top:0;font-size:var(--fs-sm);line-height:20px;color:var(--c-text-2)}
+.pain--mini + .calc{margin-top:48px}
+.calc{box-shadow:0 24px 64px rgba(196,22,31,.14),0 0 0 1px var(--c-border)}
+.calc__in,.calc__out{padding:56px}
+.calc__in .calc__h{font-size:var(--fs-h3);line-height:var(--lh-h3)}
+.calc__in > p{font-size:var(--fs-body);line-height:var(--lh-body);margin-top:8px}
+.calc__num{font-size:36px;line-height:44px}
+.calc__total{font-size:72px;line-height:80px}
+.calc__total small{font-size:36px}
+@media (max-width:1023px){.calc__in,.calc__out{padding:40px}}
+@media (max-width:639px){.pain--mini{flex-direction:column;align-items:stretch;gap:8px}.pain--mini li{border-radius:var(--r-xl)}.calc__in,.calc__out{padding:24px}.calc__in .calc__h{font-size:20px;line-height:30px}.calc__total{font-size:44px;line-height:52px}.calc__total small{font-size:24px}.calc__num{font-size:28px;line-height:36px}}
+.security-logos img.security-logo--etda{height:88px}
+@media (max-width:639px){.security-logos img.security-logo--etda{height:72px}}
+
+/* ═══ No border lines (user, 2026-11-27: "ไม่เอา borderline พยายามใช้สีและเงาแทน")
+   Separation comes from tinted fills and soft shadows. Form inputs keep their outline: an input with no edge is hard to find. ═══ */
+:root{--shadow-soft:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);--shadow-lift:0 2px 4px rgba(15,23,42,.04),0 16px 40px rgba(15,23,42,.10)}
+/* hero */
+/* hero badge keeps its border: same as the e-Tax Invoice page (user, 2026-12-01: "eyebrow header hero ไม่เหมือนกัน ทำให้เหมือนกัน") */
+.hero__actions .tx-btn--secondary{border-color:transparent;background:rgba(255,255,255,.14)}
+.hero__actions .tx-btn--secondary:hover{border-color:transparent;background:rgba(255,255,255,.22)}
+.app__bar{border-bottom:0}
+/* value strip: tinted band, no rules */
+.strip{border-bottom:0} /* white, no grey band (user, 2026-12-01: "เอา bg เทาออก") */
+.strip__item + .strip__item{border-left:0}
+/* hidden cost */
+.calc{box-shadow:0 24px 64px rgba(196,22,31,.14),var(--shadow-soft)}
+/* solutions */
+.sol__tab{border-color:transparent;box-shadow:var(--shadow-soft)}
+.sol__tab:hover{border-color:transparent;box-shadow:var(--shadow-lift)}
+.sol__tab[aria-selected="true"]{border-color:transparent}
+.sol__vis{border:0;background:linear-gradient(160deg,#F7F7F7 0%,#EFEFF2 100%)}
+.code__res{border-top:0;background:#111a2e}
+.tree ul{border-left:0;padding-left:0}
+/* how it works */
+.how li{border:0;box-shadow:var(--shadow-soft)}
+@media (hover:hover){.how li:hover{box-shadow:var(--shadow-lift)}}
+/* stats: spacing only */
+.stats__item{border-left:0;padding-left:0}
+/* testimonial */
+/* onboarding badges on the ink sheet */
+.sheet--ink .onboard-docs .tx-badge{box-shadow:none;background:rgba(255,255,255,.10)}
+.onboard__step:not(:last-child)::after{border-top-color:rgba(255,255,255,.16)}
+/* FAQ */
+@media (hover:hover){.sheet .faq-item:not(.open):hover{box-shadow:var(--shadow-soft)}}
+@media (max-width:1023px){.strip__item + .strip__item{border-top:0}}
+@media (max-width:767px){.onboard__step:not(:last-child)::after{border-left-color:rgba(255,255,255,.16)}}
+/* calculator slider: custom track, no native border (user screenshot, 2026-11-27). JS sets --p = filled share */
+.calc__range{-webkit-appearance:none;appearance:none;height:8px;margin-top:24px;margin-bottom:12px;border:0;border-radius:999px;outline:0;background:linear-gradient(90deg,var(--c-accent) 0 var(--p,5%),#ECECF1 var(--p,5%) 100%)}
+.calc__range::-webkit-slider-runnable-track{height:8px;border:0;border-radius:999px;background:transparent}
+.calc__range::-moz-range-track{height:8px;border:0;border-radius:999px;background:#ECECF1}
+.calc__range::-moz-range-progress{height:8px;border-radius:999px;background:var(--c-accent)}
+.calc__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab;transition:transform var(--dur-fast) var(--ease-out)}
+.calc__range::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab}
+.calc__range:active::-webkit-slider-thumb{transform:scale(1.1);cursor:grabbing}
+.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:8px}
+/* checkbox: tinted fill instead of the native grey outline */
+.calc__opt input{-webkit-appearance:none;appearance:none;flex-shrink:0;width:22px;height:22px;margin:0;border:0;border-radius:6px;background:#ECECF1;display:grid;place-items:center;transition:background var(--dur-fast) var(--ease-out)}
+.calc__opt input:checked{background:var(--c-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/14px no-repeat}
+.calc__opt input:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+/* Solutions visuals: the office photo fills the panel (user, 2026-12-01: "เอาภาพคน … สำนักงานเหมือนเดิม") and the real UI floats
+   in the corner away from the people, so it no longer covers them (the earlier complaint). Real captures and the user's LINE screens only. */
+.sol__vis--photo{position:relative;display:block;min-height:560px;padding:0;border:0;overflow:hidden;background:#E5E7EB}
+.sol__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sol__vis--photo::after{content:'';position:absolute;inset:0;background:rgba(15,23,42,.28);pointer-events:none} /* even dim so the UI leads */
+.sol__float{position:absolute;z-index:1;top:50%;left:24px;right:24px;transform:translateY(-50%)} /* full width, centred over the photo (user, 2026-12-01: "UI center ไปเลย ทับหน้าคนไป เน้นUI") */
+.uicard{margin:0;width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 56px rgba(15,23,42,.4)}
+.uicard__bar{display:flex;gap:6px;height:24px;align-items:center;padding:0 12px;background:#F1F5F9}
+.uicard__bar i{width:8px;height:8px;border-radius:50%;background:#CBD5E1}
+.uicard img{display:block;width:100%;height:auto}
+.sol__float--phones{display:flex;align-items:flex-end;justify-content:center}
+.sol__phone{display:block;width:210px;height:auto;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45))}
+.sol__phone + .sol__phone{margin-left:-14px;transform:translateY(-20px)}
+@media (min-width:1024px){.sol__panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:40px;min-height:600px}}
+@media (max-width:1023px){.sol__vis--photo{min-height:0;aspect-ratio:1/1}.sol__phone{width:190px}}
+#sol-p2 .sol__photo{object-position:20% center}
+@media (max-width:639px){
+  .sol__float{left:12px;right:12px}
+  .uicard{border-radius:8px}
+  .uicard__bar{height:14px;padding:0 6px;gap:4px}
+  .uicard__bar i{width:5px;height:5px}
+  .sol__phone{width:36%;max-width:130px}
+  .sol__phone + .sol__phone{margin-left:-10px;transform:translateY(-12px)}
+}
+
+
+
+/* Solutions visuals explain themselves (user, 2026-12-01: "Visual ดูรู้เรื่องไหม ถ้าไม่รู้เรื่องอยากให้เพิ่ม Animation"):
+   each real screen zooms to the one area the tab is about and rings it, and a caption names the benefit. Shop: the two phones take turns.
+   Illustrative loop (7s), runs only while the panel is on screen; reduced motion shows the ring and caption without movement. */
+.uicard__view{position:relative;overflow:hidden}
+.uicard__zoom{position:relative;transform-origin:var(--fx) var(--fy)}
+.uicard__ring{position:absolute;border:2px solid var(--c-accent);border-radius:8px;box-shadow:0 0 0 6px rgba(235,28,38,.16);opacity:0;pointer-events:none}
+.sol__cap{position:absolute;z-index:2;top:20px;left:20px;right:20px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);margin:0;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.82);color:#fff;font-size:var(--fs-sm);line-height:20px;font-weight:600;backdrop-filter:blur(6px)}
+.sol__cap .ic{width:16px;height:16px;flex:none;color:#FCA5A5}
+.sol__vis.is-play .uicard__zoom{animation:solZoom 7s var(--ease-out) infinite}
+.sol__vis.is-play .uicard__ring{animation:solRing 7s var(--ease-out) infinite}
+@keyframes solZoom{0%,14%{transform:none}30%,76%{transform:scale(var(--fz))}92%,100%{transform:none}}
+@keyframes solRing{0%,24%{opacity:0}34%,74%{opacity:1}84%,100%{opacity:0}}
+.sol__vis.is-play .sol__phone:first-child{animation:solPhoneA 7s var(--ease-out) infinite}
+.sol__vis.is-play .sol__phone + .sol__phone{animation:solPhoneB 7s var(--ease-out) infinite}
+/* the phone in front is lifted and on top; the one behind is darkened, never see-through (review 2026-12-01) */
+.sol__phone{position:relative}
+@keyframes solPhoneA{0%,40%{z-index:2;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(1);transform:translateY(-8px) scale(1.04)}50%,92%{z-index:1;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(.62);transform:none}100%{z-index:2;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(1);transform:translateY(-8px) scale(1.04)}}
+@keyframes solPhoneB{0%,40%{z-index:1;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(.62);transform:translateY(-20px)}50%,92%{z-index:2;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(1);transform:translateY(-28px) scale(1.04)}100%{z-index:1;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(.62);transform:translateY(-20px)}}
+/* below 1024 the UI sits at the bottom so the caption has room above it */
+@media (max-width:1023px){.sol__float{top:auto;bottom:16px;transform:none}}
+@media (min-width:640px) and (max-width:1023px){.sol__phone{width:160px}}
+@media (max-width:639px){
+  .sol__cap{top:10px;left:10px;max-width:calc(100% - 20px);padding:6px 10px;font-size:12px;line-height:16px}
+  .sol__cap .ic{width:14px;height:14px}
+  @keyframes solPhoneB{0%,40%{z-index:1;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(.62);transform:translateY(-12px)}50%,92%{z-index:2;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(1);transform:translateY(-18px) scale(1.04)}100%{z-index:1;filter:drop-shadow(0 16px 28px rgba(15,23,42,.45)) brightness(.62);transform:translateY(-12px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .sol__vis .uicard__zoom,.sol__vis .uicard__ring,.sol__vis .sol__phone{animation:none !important}
+  .uicard__ring{opacity:1}
+}
+
+/* ═══ Mobile review (user, 2026-12-01: "review both mobile exp", then "Fix all") ═══ */
+/* tap targets: inline links get a taller hit area without moving the text */
+.lead__terms a,.tx-sechead p .tx-link,.faq-more .tx-link{display:inline-block;padding-block:10px;margin-block:-10px}
+@media (max-width:639px){
+  /* stats: 2 × 2 instead of four stacked rows */
+  .stats__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+  .stats__item b{font-size:40px;line-height:48px}
+  /* How it works: icon left of the text, number top right */
+  .how li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px}
+  .how__ic{grid-row:span 2}
+  .how h3{margin-top:0;padding-right:40px}
+  .how p{grid-column:2;margin-top:4px}
+  .how__n{top:12px;right:16px;font-size:32px;line-height:40px}
+}
+/* footer contacts: 44px rows at every width */
+.endlead__contact{gap:0 32px}
+.endlead__contact a{min-height:44px}
+/* calculator slider: 40px hit area, the visible track stays 8px */
+.calc__range{height:40px;margin-top:8px;margin-bottom:0;background-size:100% 8px;background-position:center;background-repeat:no-repeat}
+
+/* ═══ Centred hero (user, 2026-12-01: "ลอง align center ดู เอาภาพมาใต้ button วางทับส่วนตัด section ไปเลย") ═══
+   Copy centred, the app window under the buttons, and the window hangs over the hero's bottom edge into
+   the value strip. --hero-overlap is how far it hangs; the strip gets the same space on top. */
+main{--hero-overlap:72px}
+.hero{z-index:1;overflow:visible;display:block;min-height:0;padding-bottom:0;--hero-pt:72px}
+.hero__grid{grid-template-columns:minmax(0,1fr) !important;gap:48px;justify-items:center;text-align:center}
+.hero__copy{max-width:880px;display:flex;flex-direction:column;align-items:center}
+.hero__lead{margin-inline:auto}
+.hero__actions{justify-content:center}
+.hero .tx-checks{justify-content:center;text-align:left}
+.hero__visual{width:100%;max-width:1360px;margin-bottom:calc(-1 * var(--hero-overlap))}
+/* the window's shadow must clear the strip text (user, 2026-12-01: "text ด้านบนโดนบังด้วยเงา") */
+.hero__visual .app{box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
+.strip{padding-top:calc(var(--hero-overlap) + 48px)}
+@media (min-width:640px){
+  main{--hero-overlap:160px}
+  .hero{--hero-pt:96px}
+  /* even scrim: the copy now sits over the middle of the photo */
+  .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.9) 100%)}
+}
+@media (min-width:1024px){main{--hero-overlap:240px}.hero{--hero-pt:104px}.hero__grid{gap:56px}}
+/* desktop: headline and lead each on one line (user, 2026-12-01: "desktop ลอง ... บรรทัดเดียว") */
+@media (min-width:1024px){
+  .hero__copy{max-width:none}
+  .hero__line{display:inline}
+  .hero__lead{max-width:none;white-space:nowrap}
+}
+@media (max-width:639px){
+  .hero .tx-checks{display:grid;justify-content:center}
+  .hero__actions{width:100%;justify-content:stretch} /* full-width buttons on phones, as before */
+  .hero__copy{width:100%}
+}
+@media (max-width:359px){.hero .tx-badge{max-width:100%;height:auto;min-height:28px;padding-block:4px;white-space:normal;line-height:16px}}
+
+/* ═══════════════ Site pages: etaxgo-home, etaxgo-service, etaxgo-benefit ═══════════════
+   Content from the Artifact "eTaxGo Website Redesign" (หน้าหลัก, บริการ, สิทธิประโยชน์), built on the two highlight
+   pages' system: everything above this line is copied from etaxgo-highlight-hidden-cost; the same block below is
+   copied into all three pages, so change it in one and copy it to the other two. No navbar, no footer (user, 2026-12-02). */
+.i-info{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E")/*icon:lucide/info*/}
+.i-link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E")/*icon:lucide/link*/}
+.i-cloud{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E")/*icon:lucide/cloud*/}
+.i-shield-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/shield-check*/}
+.i-briefcase{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3Crect width='20' height='14' x='2' y='6' rx='2'/%3E%3C/svg%3E")/*icon:lucide/briefcase*/}
+.i-monitor{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='3' rx='2'/%3E%3Cline x1='8' x2='16' y1='21' y2='21'/%3E%3Cline x1='12' x2='12' y1='17' y2='21'/%3E%3C/svg%3E")/*icon:lucide/monitor*/}
+.i-network{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='16' y='16' width='6' height='6' rx='1'/%3E%3Crect x='2' y='16' width='6' height='6' rx='1'/%3E%3Crect x='9' y='2' width='6' height='6' rx='1'/%3E%3Cpath d='M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3'/%3E%3Cpath d='M12 12V8'/%3E%3C/svg%3E")/*icon:lucide/network*/}
+.i-server{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='8' x='2' y='2' rx='2' ry='2'/%3E%3Crect width='20' height='8' x='2' y='14' rx='2' ry='2'/%3E%3Cline x1='6' x2='6.01' y1='6' y2='6'/%3E%3Cline x1='6' x2='6.01' y1='18' y2='18'/%3E%3C/svg%3E")/*icon:lucide/server*/}
+.i-folder{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E")/*icon:lucide/folder*/}
+.i-headset{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z'/%3E%3Cpath d='M21 16v2a4 4 0 0 1-4 4h-5'/%3E%3C/svg%3E")/*icon:lucide/headset*/}
+.i-user-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpolyline points='16 11 18 13 22 9'/%3E%3C/svg%3E")/*icon:lucide/user-check*/}
+.i-building2{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/%3E%3Cpath d='M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2'/%3E%3Cpath d='M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M10 6h4'/%3E%3Cpath d='M10 10h4'/%3E%3Cpath d='M10 14h4'/%3E%3Cpath d='M10 18h4'/%3E%3C/svg%3E")/*icon:lucide/building-2*/}
+.i-zap{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/%3E%3C/svg%3E")/*icon:lucide/zap*/}
+.i-piggy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z'/%3E%3Cpath d='M2 9v1c0 1.1.9 2 2 2h1'/%3E%3Cpath d='M16 11h.01'/%3E%3C/svg%3E")/*icon:lucide/piggy-bank*/}
+.i-percent{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' x2='5' y1='5' y2='19'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.5'/%3E%3Ccircle cx='17.5' cy='17.5' r='2.5'/%3E%3C/svg%3E")/*icon:lucide/percent*/}
+.i-arrow-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E")/*icon:lucide/arrow-down*/}
+.i-bell{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.268 21a2 2 0 0 0 3.464 0'/%3E%3Cpath d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/%3E%3C/svg%3E")/*icon:lucide/bell*/}
+.i-scroll{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 12h-5'/%3E%3Cpath d='M15 8h-5'/%3E%3Cpath d='M19 17V5a2 2 0 0 0-2-2H4'/%3E%3Cpath d='M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3'/%3E%3C/svg%3E")/*icon:lucide/scroll-text*/}
+.i-calculator{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='16' height='20' x='4' y='2' rx='2'/%3E%3Cline x1='8' x2='16' y1='6' y2='6'/%3E%3Cline x1='16' x2='16' y1='14' y2='18'/%3E%3Cpath d='M16 10h.01'/%3E%3Cpath d='M12 10h.01'/%3E%3Cpath d='M8 10h.01'/%3E%3Cpath d='M12 14h.01'/%3E%3Cpath d='M8 14h.01'/%3E%3Cpath d='M12 18h.01'/%3E%3Cpath d='M8 18h.01'/%3E%3C/svg%3E")/*icon:lucide/calculator*/}
+
+/* ── Hero: same centred photo hero as the hidden-cost page; the lead may wrap and each headline line is a block ── */
+.hero--desk{background-image:url('../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk.webp')}
+@media (max-width:1023px){.hero.hero--desk{background-image:url('../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk-mobile.webp')}}
+.site .hero__line{display:block;white-space:normal}
+.site .hero__lead{max-width:760px;white-space:normal}
+@media (min-width:1024px){.site .hero__line{display:block}.site .hero__lead{max-width:760px;white-space:normal}}
+.site .hero__lead,.site .cta h2,.site .cta p,.site .tx-sechead h2,.site .tx-sechead p{text-wrap:balance}
+/* the next section takes the space the hero visual hangs into */
+.after-hero.tx-section{padding-top:calc(var(--hero-overlap) + 80px)}
+@media (max-width:639px){.after-hero.tx-section{padding-top:calc(var(--hero-overlap) + 48px)}}
+.pg-service main,.pg-benefit main{--hero-overlap:48px}
+@media (min-width:640px){.pg-service main,.pg-benefit main{--hero-overlap:72px}}
+@media (min-width:1024px){.pg-service main,.pg-benefit main{--hero-overlap:96px}}
+.hero__visual--card{max-width:1120px}
+
+/* ── Sub heading inside a section ── */
+.subhead{margin-top:var(--sp-16);text-align:center;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700;text-wrap:balance}
+.subhead + *{margin-top:32px}
+.sec-note{margin-top:20px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.sheet--ink .sec-note{color:var(--c-inverse-text-2)}
+.sheet--ink .sec-note a{color:#fff}
+.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text);text-decoration:none}
+.card-link .ic{width:16px;height:16px;transition:transform var(--dur-fast) var(--ease-out)}
+.card-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.card-link:hover .ic{transform:translateX(3px)}}
+.card-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:4px}
+.fn{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted);margin-top:8px}
+
+/* ── Stats under the home hero, with one trust line ── */
+.stats-sec.after-hero .stats{margin-top:0}
+.stats-note{margin-top:56px;text-align:center;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;color:var(--c-text-2);text-wrap:balance}
+
+/* ── What is e-Tax: copy left, prerequisites right ── */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.split .tx-sechead p{max-width:none}
+.what-head{max-width:880px;margin-bottom:48px}
+.what-lead{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
+.adv-head,.why-head{max-width:1000px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:28px;padding:16px 20px;border-radius:var(--r-xl);background:var(--red-50);color:var(--red-700);font-weight:600}
+.note .ic{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+.reqs{padding:48px;border-radius:var(--panel-r);background:var(--c-bg-subtle)}
+.reqs h3{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700;text-wrap:balance}
+.reqs ol{display:grid;gap:16px;margin-top:28px}
+.reqs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:var(--r-xl);background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.reqs .num-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c-accent);color:#fff;font-weight:700;font-size:var(--fs-body-lg)}
+.reqs b{display:block;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700}
+.reqs li > div > span{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+
+/* ── Card grids (standards card design from the e-Tax Invoice page) ── */
+.standards .tx-card h3{font-weight:700}
+.standards .tx-card{display:flex;flex-direction:column}
+.sheet .standards .tx-card{background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.standards .card-link{margin-top:auto;padding-top:16px}
+.standards--sm p{font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* ── Comparison table: white card, eTaxGo column tinted red, zebra rows instead of rules ── */
+.cmp{border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft);overflow:hidden;color:var(--c-text);max-width:1080px;margin-inline:auto}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th,.cmp td{padding:20px 28px;text-align:left;vertical-align:top;font-size:var(--fs-body);line-height:var(--lh-body)}
+.cmp thead th{padding-top:28px;padding-bottom:24px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;vertical-align:bottom}
+.cmp thead small{display:block;margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;color:var(--c-text-muted)}
+.cmp thead img{display:block;height:28px;width:auto;margin-bottom:12px}
+.cmp col.c-k{width:28%}
+.cmp tbody tr:nth-child(odd){background:#FAFAFA}
+.cmp tbody th{font-weight:600}
+.cmp td{color:var(--c-text-2)}
+.cmp .is-hl{background:rgba(235,28,38,.06)}
+.cmp tbody tr:nth-child(odd) .is-hl{background:rgba(235,28,38,.09)}
+.cmp td.is-hl{color:var(--c-text);font-weight:600}
+.cmp td.is-hl .ic{width:18px;height:18px;margin-right:8px;vertical-align:-3px;color:var(--c-success)}
+.cmp thead .is-hl{box-shadow:inset 0 4px 0 var(--c-accent)}
+@media (max-width:767px){
+  .cmp table,.cmp thead,.cmp tbody{display:block}
+  .cmp colgroup{display:none}
+  .cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cmp thead th:first-child{display:none}
+  .cmp th,.cmp td{padding:6px 16px 16px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .cmp thead th{padding:20px 16px 16px;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .cmp thead img{height:22px;margin-bottom:8px}
+  .cmp tbody th{grid-column:1 / -1;padding:16px 16px 4px;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .cmp tbody tr:nth-child(odd) th{background:#FAFAFA}
+  .cmp td.is-hl .ic{display:none}
+}
+
+/* Service Provider sheet: three quiet cards on ink */
+.dk-grid{--cols:3}
+.dk-grid li{padding:28px;border-radius:var(--r-2xl);background:rgba(255,255,255,.06)}
+.dk-grid h3{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.dk-grid p{margin-top:8px;color:var(--c-inverse-text-2)}
+.dk-grid .tx-icobox{background:rgba(235,28,38,.18);color:#FCA5A5;margin-bottom:16px}
+.cmp + .sec-note + .dk-grid,.cmp + .dk-grid{margin-top:48px}
+
+/* ── One system: three feature cards with check lists, then the supported documents as chips ── */
+.feature3{--cols:3}
+.feature3 > li{padding:36px 32px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.feature3 h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.feature3 .tx-checks{margin-top:16px;gap:10px}
+.feature3 .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
+.feature3 .tx-checks li::before{top:3px}
+.doc-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
+.doc-chips ul{display:contents}
+.doc-chips > b{margin-right:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:700}
+.doc-chips li{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-round);background:var(--c-bg-subtle);font-size:var(--fs-sm);color:var(--c-text)}
+.doc-chips .ic{width:16px;height:16px;color:var(--c-accent-text)}
+.sheet .doc-chips li{background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.doc-chips--lead{margin-top:40px}
+.doc-chips--lead + .standards{margin-top:48px}
+
+/* ── Latest updates ── */
+.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.news li{display:flex;flex-direction:column;padding:28px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+@media (hover:hover){.news li:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)}}
+.news__meta{display:flex;align-items:center;gap:10px}
+.news__new{height:24px;padding:0 10px;color:#fff;background:var(--c-accent);font-weight:600}
+.news__date{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.news h3{margin-top:16px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;text-wrap:balance}
+.news p{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+
+/* ── Pricing band ── */
+.price-band{padding:72px 0}
+.price-band__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.price-band__copy{max-width:680px}
+.price-band h2{margin-top:8px;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight)}
+.price-band h2 em{font-style:normal;color:var(--c-accent)}
+.price-band p{margin-top:12px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
+.price-band__btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ── Service hero: flow diagram (illustration, no product UI) ── */
+.flow{display:grid;grid-template-columns:minmax(0,1.05fr) 40px minmax(0,1fr) 40px minmax(0,.9fr);align-items:stretch;gap:16px;padding:32px;border-radius:var(--panel-r);background:var(--c-surface);color:var(--c-text);text-align:left;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
+.flow__col{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:var(--r-2xl);background:var(--c-bg-subtle)}
+.flow__label{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:700}
+.flow__chips{display:flex;flex-wrap:wrap;gap:8px}
+.flow__chips li{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-round);background:var(--c-surface);box-shadow:var(--shadow-soft);font-size:var(--fs-sm);font-weight:500}
+.flow__arrow{display:grid;place-items:center;align-self:center;width:40px;height:40px;border-radius:50%;background:var(--red-50);color:var(--c-accent-text)}
+.flow__arrow .ic{width:20px;height:20px}
+.flow__core{background:var(--c-inverse-bg);color:#fff;justify-content:center}
+.flow__core img{display:block;width:auto;height:28px}
+.flow__core small{font-size:var(--fs-xs);line-height:var(--lh-xs);color:#FCA5A5;font-weight:600}
+.flow__steps{display:grid;gap:8px;margin-top:4px}
+.flow__steps li{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-inverse-text-2)}
+.flow__steps .ic{width:18px;height:18px;color:#4ADE80;flex-shrink:0}
+.flow__outs{display:grid;gap:10px}
+.flow__outs li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.flow__outs .docs__ic{width:36px;height:36px;border-radius:10px}
+.flow__outs .docs__ic .ic{width:18px;height:18px}
+.flow__outs b{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:700}
+.flow__outs span:not(.ic):not(.docs__ic){display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+/* the core's three checks tick in once, 180ms apart, when the hero is on screen */
+.js .flow__steps li{opacity:.35;transition:opacity var(--dur-slow) var(--ease-out)}
+.js .flow.is-run .flow__steps li{opacity:1}
+.js .flow.is-run .flow__steps li:nth-child(2){transition-delay:180ms}
+.js .flow.is-run .flow__steps li:nth-child(3){transition-delay:360ms}
+@media (max-width:1023px){
+  .flow{grid-template-columns:minmax(0,1fr);padding:20px;gap:12px}
+  .flow__arrow{justify-self:center;transform:rotate(90deg)}
+  .flow__col{padding:20px}
+  .flow__outs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:639px){
+  .flow{padding:12px;border-radius:var(--r-2xl)}
+  .flow__col{padding:16px}
+  .flow__outs{grid-template-columns:minmax(0,1fr)}
+  .flow__arrow{width:32px;height:32px}
+}
+
+/* ── Service: five steps (the .how cards) ── */
+.how--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.how--5 li{padding:24px 20px}
+.how--5 .how__n{right:20px}
+
+/* ── Service: B2B / B2C models with the office photos ── */
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.model{display:flex;flex-direction:column;border-radius:var(--panel-r);overflow:hidden;background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.model__ph{aspect-ratio:16 / 9;background:var(--c-bg-subtle)}
+.model__ph img{display:block;width:100%;height:100%;object-fit:cover}
+.model__body{display:flex;flex-direction:column;flex:1;padding:36px 40px 40px}
+.model__tag{align-self:flex-start;height:28px;padding:0 12px;font-size:var(--fs-sm);font-weight:700;color:var(--red-700);background:var(--red-50)}
+.model h3{margin-top:16px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700}
+.model h3 + p{margin-top:8px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
+.model .doc-chips{justify-content:flex-start;margin-top:20px}
+.fit{margin-top:auto;padding-top:24px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.fit b{color:var(--c-text);font-weight:700}
+.fit > span{display:block;padding:12px 16px;border-radius:12px;background:var(--c-bg-subtle)}
+
+/* ── Service: input channels ── */
+.channels{--cols:3}
+.channels > li{display:flex;flex-direction:column;padding:32px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.channels h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.channels .tx-checks{margin-top:14px;gap:10px}
+.channels .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
+.channels .tx-checks li::before{top:3px}
+
+/* ── Service: delivery and submission (ink) ── */
+.deliver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--grid-gap)}
+.deliver > div{padding:40px;border-radius:var(--panel-r);background:rgba(255,255,255,.06)}
+.deliver h3{display:flex;align-items:center;gap:14px;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.deliver h3 .tx-icobox{background:rgba(235,28,38,.18);color:#FCA5A5;flex-shrink:0}
+.deliver .tx-checks{margin-top:24px;gap:12px}
+.deliver .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:#fff}
+.deliver .tx-checks li::before{top:3px;background:#4ADE80}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;border-radius:var(--r-xl);background:rgba(255,255,255,.06)}
+.opts b{font-weight:700;color:#fff}
+.opts span{color:var(--c-inverse-text-2)}
+.deliver__note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-weight:600;color:#fff}
+.deliver__note .ic{width:20px;height:20px;flex-shrink:0;margin-top:2px;color:#4ADE80}
+
+/* ── Service: DocOne and reports beside real screens ── */
+.feat2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.feat2 + .feat2{margin-top:var(--sp-16)}
+.feat2--rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat2--rev .feat2__vis{order:-1}
+.feat2 .tx-checks{margin-top:24px;gap:12px}
+.feat2 .tx-checks li{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text)}
+.feat2 .tx-checks li::before{top:4px}
+.feat2 h3.feat2__h{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight)}
+.feat2__vis{padding:40px;border-radius:var(--panel-r);background:var(--c-bg-subtle)}
+.feat2__vis .uicard{box-shadow:0 2px 6px rgba(15,23,42,.06),0 20px 44px rgba(15,23,42,.16)}
+
+/* ── Benefit hero: the 1,000-document example as a white card ── */
+
+/* ── Benefit calculator: the hidden-cost calculator with editable unit costs and a breakdown ── */
+.calc__units{margin-top:32px}
+.calc__units > p{font-weight:600}
+.calc__units > p > span{display:block;font-weight:400;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
+.calc__ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:20px}
+.calc__ugrid .tx-input{text-align:right;font-variant-numeric:tabular-nums}
+.calc__unote{margin-top:16px;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+.calc__break{display:grid;gap:8px;margin-top:24px;padding-top:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.calc__break li{display:flex;justify-content:space-between;gap:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#FDE8E9;font-variant-numeric:tabular-nums}
+.calc__break li b{color:#fff;font-weight:600}
+.calc__break li.is-big b{font-weight:700}
+
+/* ── Benefit: tax and sales perks ── */
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
+.perks > li{display:flex;flex-direction:column;padding:40px;border-radius:var(--panel-r);background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.perks .tx-icobox{width:56px;height:56px;border-radius:16px}
+.perks .tx-icobox .ic{width:28px;height:28px}
+.perks .model__tag{margin-top:24px}
+.perks h3{margin-top:12px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;text-wrap:balance}
+.perks h3 + p{margin-top:8px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
+.perks__chip{display:flex;align-items:flex-start;gap:8px;margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--c-bg-subtle);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.perks__chip .ic{width:18px;height:18px;flex-shrink:0;margin-top:1px;color:var(--c-success)}
+
+/* ── Benefit: roles with the office photos ── */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.roles > li{display:flex;flex-direction:column;border-radius:var(--panel-r);overflow:hidden;background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.roles .model__ph{aspect-ratio:16 / 10}
+.roles .model__body{padding:28px 32px 36px}
+.roles h3{display:flex;align-items:center;gap:12px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.roles h3 .tx-icobox{width:40px;height:40px;flex-shrink:0}
+.roles h3 .tx-icobox .ic{width:20px;height:20px}
+.roles .tx-checks{margin-top:16px;gap:10px}
+.roles .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
+.roles .tx-checks li::before{top:3px}
+
+/* ── Responsive ── */
+@media (max-width:1279px){
+  .news{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how--5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles > li:last-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .roles > li:last-child .model__ph{aspect-ratio:auto;min-height:100%}
+}
+@media (max-width:1023px){
+  .split,.feat2,.feat2--rev,.deliver,.perks{grid-template-columns:minmax(0,1fr)}
+  .split,.feat2{gap:40px}
+  .feat2--rev .feat2__vis{order:0}
+  .feature3,.channels,.dk-grid{--cols:2}
+  .feature3 > li:last-child,.channels > li:last-child:nth-child(odd),.dk-grid > li:last-child{grid-column:1 / -1}
+  .how--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how--5 li:last-child{grid-column:1 / -1}
+  .models{grid-template-columns:minmax(0,1fr)}
+  .price-band__in{flex-direction:column;align-items:flex-start}
+  .feat2__vis{padding:24px}
+}
+@media (max-width:767px){
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .roles > li:last-child{display:flex;grid-column:auto}
+  .roles > li:last-child .model__ph{aspect-ratio:16 / 10;min-height:0}
+}
+@media (max-width:639px){
+  .reqs{padding:20px}
+  .reqs li{padding:16px;grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .reqs .num-dot{width:40px;height:40px}
+  .feature3,.channels,.dk-grid,.news{--cols:1;grid-template-columns:minmax(0,1fr)}
+  .feature3 > li,.channels > li{padding:24px}
+  .dk-grid li,.news li{padding:24px}
+  .how--5{grid-template-columns:minmax(0,1fr)}
+  .how--5 li:last-child{grid-column:auto}
+  .model__body{padding:24px}
+  .deliver > div,.perks > li{padding:24px}
+  .opts li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .feat2__vis{padding:12px}
+  .price-band{padding:48px 0}
+  .price-band__btns,.price-band__btns .tx-btn{width:100%}
+  .calc__ugrid{gap:16px 12px}
+  .stats-note{margin-top:40px;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .subhead{font-size:20px;line-height:30px;margin-top:64px}
+  .doc-chips > b{width:100%;margin:0 0 4px;text-align:center}
+  .roles .model__body{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .flow__steps li{opacity:1;transition:none}
+  .news li,.card-link .ic{transition:none}
+  .news li:hover{transform:none}
+}
+@media (max-width:639px){.what-head{margin-bottom:32px}.what-lead{font-size:var(--fs-body);line-height:var(--lh-body)}}
+.calc__ugrid .tx-label{max-width:calc(100% - 16px)}
+@media (max-width:639px){.calc .tx-btn{white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px;text-align:center;line-height:var(--lh-body)}}
+@media (min-width:1024px) and (max-width:1279px){.split{gap:40px}.reqs{padding:32px}}
+
+/* ── Supporting-visual background (user, 2026-12-02: like Venio Marketing Automation "Building Blocks", in eTaxGo colours).
+      Brand red base, magenta glow top left, sky-blue to violet glow top right, orange-amber dune bottom right, fine grain.
+      Use .vis-bg on any panel that holds a supporting visual; the white UI floats on top with a red-tinted shadow. ── */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='.38'/%3E%3C/svg%3E")}
+.vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);
+  background:var(--grain) 0 0/180px 180px,
+    radial-gradient(62% 58% at 102% -4%,#5CC8FF 0%,rgba(59,130,246,.9) 28%,rgba(124,58,237,.45) 52%,rgba(124,58,237,0) 72%),
+    radial-gradient(80% 110% at 116% 108%,#FFC93D 0%,#FF9A1F 26%,#FF5A1F 44%,rgba(255,90,31,0) 58%),
+    radial-gradient(90% 75% at -5% -10%,#F5338A 0%,rgba(245,51,138,.55) 35%,rgba(245,51,138,0) 65%),
+    linear-gradient(155deg,#E8175A 0%,#EB1C26 42%,#D8141F 70%,#C4161F 100%)}
+/* vibrant "dune" wallpaper (user, 2026-12-02: "อยากให้ออกโทนแดงมากกว่า", then a laptop photo with the macOS-style red, magenta and orange
+   wallpaper: "เอาตามสีจอนี้ แต่ให้ปรับ vibrant ใหม่"): brand red base, a magenta-pink glow top left, a sky-to-blue glow fading
+   through violet top right ("ลองเพิ่มน้ำเงินฟ้าแซมไปด้วย ไม่เอาวงขาวๆ": no white sheen ring), an orange-to-amber dune bottom right.
+   Our own gradient, not the Apple wallpaper image. */
+.vis-bg .uicard{box-shadow:0 2px 6px rgba(155,15,23,.12),0 24px 48px rgba(155,15,23,.32)}
+@media (max-width:639px){.feat2__vis.vis-bg{padding:16px}}
+
+/* ── Radius scaled to card size (user, 2026-12-02: "round radius เยอะไป การ์ดไม่ได้ใหญ่มาก").
+      Small cards 16, wide panels 24 (20 tablet, 16 phone), inner rows and chips 12. Full-width sheets keep --sheet-r. ── */
+:root{--panel-r:24px}
+@media (max-width:1023px){:root{--panel-r:20px}}
+@media (max-width:639px){:root{--panel-r:16px}}
+.tx-card,.standards .tx-card,.feature3 > li,.news li,.channels > li,.dk-grid li,.flow__col{border-radius:16px}
+.cmp,.calc{border-radius:var(--panel-r)}
+.faq-item,.faq-q,.reqs li,.note,.perks .tx-icobox,.perks__chip{border-radius:12px}
+
+/* ── Card visuals (user, 2026-12-02: "มีแต่ Plain ไม่มีภาพประกอบ"): real captures, photos and logos only (rule 6).
+      .cv sits at the top of a card: a red .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
+      a phone capture (.cv--phone), or a photo (.cv--photo). ── */
+.cv{position:relative;overflow:hidden;height:184px;margin-bottom:20px;padding:20px 0 0 20px}
+.cv.vis-bg{border-radius:12px}
+.cv img{display:block;width:var(--w,124%);max-width:none;height:auto;border-radius:8px 0 0 0;background:#fff;box-shadow:0 2px 6px rgba(155,15,23,.12),0 16px 32px rgba(155,15,23,.28)}
+.cv--phone{display:flex;justify-content:center;align-items:flex-start;padding:20px 0 0} /* flex-start: a stretched item squashed the capture (user, 2026-12-02: "อย่าบี้ UI สิ") */
+.cv--phone img{flex:none;height:auto;max-width:calc(100% - 32px) !important;width:188px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 16px 24px rgba(155,15,23,.3))}
+.cv--photo{padding:0;border-radius:12px;background:var(--c-bg-subtle)}
+.cv--photo img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.cv + h3,.cv + .tx-badge + h3{margin-top:0}
+.cv + .tx-badge{align-self:flex-start}
+/* full-bleed: the visual fills the card's top, left and right edges, the card clips it to its own corners
+   (user, 2026-12-02: "รูปเล็ก ต้องขยายขึ้น" and "visual ไม่ต้องมี padding ซ้ายบนขวา fill เต็ม"). --cpx is the card's side padding. */
+.standards .tx-card:has(> .cv){--cpx:28px}
+.feature3 > li:has(> .cv){--cpx:32px}
+.perks > li:has(> .cv),.deliver > div:has(> .cv){--cpx:40px}
+:is(.standards .tx-card,.feature3 > li,.perks > li,.deliver > div):has(> .cv){padding-top:0;overflow:hidden}
+.cv{height:auto;aspect-ratio:4/3;margin:0 calc(-1 * var(--cpx,0px)) 24px;border-radius:0 !important;padding:36px 0 0 36px}
+/* the screen always reaches the right and bottom edges, whatever the card width: it fills the box from its top-left corner */
+.cv.vis-bg:not(.cv--phone) img{height:100%;object-fit:cover;object-position:left top}
+.cv--phone{height:300px;aspect-ratio:auto;padding:24px 0 0}
+.cv--photo{height:auto;aspect-ratio:16/10;padding:0} /* taller visuals everywhere (user, 2026-12-02: "height visual น้อยไปมาก มอง screen ไม่เห็น", then "ภาพ Visual อื่น ๆ ก็ขยาย height อย่าบีบ height"): screens 4:3, photos 16:10; then "ใหญ่ไป", one step down */
+@media (max-width:639px){
+  .standards .tx-card:has(> .cv){--cpx:20px}
+  .feature3 > li:has(> .cv),.perks > li:has(> .cv),.deliver > div:has(> .cv){--cpx:24px}
+  .cv{margin-bottom:20px;padding:20px 0 0 20px}
+  .cv--phone{height:256px;padding:20px 0 0}
+  .cv--photo{padding:0}
+}
+.deliver .cv,.perks .cv{height:340px;aspect-ratio:auto;margin-bottom:28px}
+.deliver .cv--phone img,.perks .cv--phone img{width:320px} /* big enough to read the invoice (user, 2026-12-02: "ขยายอีก ดูไม่ออก") */
+.ch-logos{display:flex;align-items:center;gap:16px;height:48px}
+.ch-logos img{display:block;height:26px;width:auto}
+.certrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1040px;margin:40px auto 0}
+.certrow li{display:grid;place-items:center;height:80px;padding:12px 20px;border-radius:12px;background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.certrow img{display:block;height:52px;width:auto}
+.certrow + .standards{margin-top:40px}
+@media (max-width:639px){
+  .deliver .cv,.perks .cv{height:300px;margin-bottom:20px}
+  .deliver .cv--phone img,.perks .cv--phone img{width:270px}
+  .certrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:32px}
+  .certrow li{height:64px;padding:8px}
+  .certrow img{max-width:100%;height:auto;max-height:40px}
+}
+
+/* ── Benefit hero = calculator (user, 2026-12-08). The calc hangs over the perks sheet like the service hero card. ── */
+.hero--calc .hero__copy{max-width:960px}
+.hero__visual--calc{max-width:1200px;text-align:left;color:var(--c-text)} /* .hero sets white text */
+.hero__visual--calc .calc{margin-top:0;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
+.hero__visual--calc .calc__note{color:var(--c-text-muted)}
+.pg-benefit main{--hero-overlap:96px}
+@media (min-width:640px){.pg-benefit main{--hero-overlap:120px}}
+@media (min-width:1024px){.pg-benefit main{--hero-overlap:160px}}
+.calc__in .calc__h{font-weight:700}
+
+/* ── Perks, calmer (user, 2026-12-08: "tab นี้ Design ดูรก"): no tag pills, the approval is a plain line ── */
+.perks__x{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 !important;color:#fff;text-align:center}
+.perks__x b{font-size:144px;line-height:1;font-weight:700;letter-spacing:-.04em}
+.perks__x b small{margin-left:8px;font-size:40px;letter-spacing:0}
+.perks__x span{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:#FDE8E9}
+.perks h3{margin-top:0}
+.perks__ok{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.perks__ok b{color:var(--c-text);font-weight:600}
+.perks__ok .ic{width:18px;height:18px;flex-shrink:0;margin-top:1px;color:var(--c-success)}
+@media (max-width:639px){.perks__x b{font-size:104px}.perks__x b small{font-size:32px}}
+
+/* ── Roles: real screens on the gradient, wider row (user, 2026-12-08: "รูปซ้ำ", "visual ratio + width") ── */
+#roles > .tx-container{max-width:1440px}
+.roles .cv{--cpx:0px;margin:0;aspect-ratio:3/2;padding:32px 0 0 32px}
+.roles .cv img{--w:150%}
+@media (min-width:640px) and (max-width:1023px){
+  .roles > li:last-child .cv{aspect-ratio:auto;height:100%;min-height:280px}
+}
+@media (max-width:639px){.roles .cv{padding:20px 0 0 20px}}
+/* ── Radius scale (user, 2026-12-08: "review round corner entire page make it consistent"):
+      sheet 48, panel 24, card 16, inner tile 12, icon box and button 8, chip pill. ── */
+.how__ic{border-radius:8px}
+.faq-item,.faq-q{border-radius:16px}
+/* Pricing is the red closing CTA (the ink end sheet was merged into it). */
+.price-band.vis-bg{color:#fff}
+.price-band.vis-bg .tx-eyebrow{color:rgba(255,255,255,.85)}
+.price-band.vis-bg h2,.price-band.vis-bg h2 em{color:#fff}
+.price-band.vis-bg p{color:rgba(255,255,255,.92)}
+.price-band.vis-bg .tx-btn--primary{background:#fff;color:var(--red-700, #C4161F);border-color:#fff}
+.price-band.vis-bg .tx-btn--primary:hover{background:#FFF1F1;border-color:#FFF1F1}
+.price-band.vis-bg .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.price-band.vis-bg .tx-btn--secondary:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.price-band.vis-bg .tx-btn:focus-visible{outline-color:#fff}
+.price-band.vis-bg .price-band__sub{margin-top:8px;font-size:var(--fs-body);line-height:var(--lh-body);color:rgba(255,255,255,.85)}
+.price-band__trust{display:flex;flex-wrap:wrap;gap:16px 48px;width:100%;margin-top:8px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
+.price-band__trust li{display:flex;align-items:flex-start;gap:12px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:rgba(255,255,255,.9)}
+.price-band__trust .ic{flex:none;width:24px;height:24px;color:#fff}
+.price-band__trust b{display:block;font-size:var(--fs-body);line-height:var(--lh-body);font-weight:700;color:#fff}
+@media (max-width:639px){
+  .price-band__trust{flex-direction:column;gap:16px;padding-top:24px}
+  /* Buttons on phones: capped width instead of edge to edge. */
+  .hero__actions{justify-items:center}
+  .hero__actions .tx-btn,.price-band__btns .tx-btn{max-width:320px}
+  .price-band__btns{flex-direction:column;align-items:flex-start}
+}
+.pg-benefit .price-band{margin-bottom:var(--sheet-inset)}
+/* ── Perks: the 2x visual (user, 2026-12-08: "ขอดูสวยกว่านี้ ไม่ต้องใช้ Font Gofive ได้"). A system display face for the figure,
+      and a two-bar comparison: general expenses 1x, e-Tax system 2x. ── */
+.perks__x{gap:20px}
+.perks__n{display:flex;align-items:flex-start;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:136px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 12px 40px rgba(120,10,20,.35)}
+.perks__n i{margin-left:4px;font-style:normal;font-size:.5em;line-height:1.1;font-weight:600;opacity:.85}
+.perks__bars{display:grid;gap:10px;width:min(340px,80%)}
+.perks__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:var(--fs-sm);font-weight:600}
+.perks__bar em{font-style:normal;white-space:nowrap}
+.perks__bar i{font-style:normal;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;font-weight:800}
+.perks__bar.is-hi{background:#fff;color:var(--red-700,#C4161F);box-shadow:0 12px 28px rgba(120,10,20,.3)}
+@media (max-width:639px){.perks__n{font-size:104px}.perks__bars{width:88%}.perks__bar{height:36px;font-size:var(--fs-xs)}.perks__bar[style*="52%"]{--w:62% !important}}
+.perks h3 + p{text-wrap:balance}
+/* ── Red CTA band, stacked (below 1024): everything centred (user, 2026-12-08: "ตามรูปถ้าแบบนี้ก็ align center เถอะ") ── */
+@media (max-width:1023px){
+  .price-band__in{align-items:center;text-align:center}
+  .price-band__copy{margin-inline:auto}
+  .price-band__copy p{margin-inline:auto}
+  .price-band__btns{justify-content:center}
+  .price-band__trust{justify-content:center}
+  .price-band__trust li{text-align:left}
+}
+@media (max-width:639px){
+  .price-band__btns{align-items:center;width:100%}
+  .price-band__btns .tx-btn{width:100%}
+  .price-band__trust{align-items:center}
+  .price-band__trust li{flex-direction:column;align-items:center;gap:6px;text-align:center}
+}
+/* Sheet margins (user, 2026-12-08: "block div ใหญ่ที่แบ่ง sec อยากเพิ่ม margin อีก", reverted, then restored): 40 desktop, 32 tablet, 12 phone (was 24, 24, 8). */
+:root{--sheet-inset:40px}
+@media (max-width:1023px){:root{--sheet-inset:32px}}
+@media (max-width:639px){:root{--sheet-inset:12px}}
+/* Inside a sheet on phones, content keeps 24px from the sheet edge (16 looked cramped; user, 2026-12-08: "อย่าให้ชิดขอบเกิน"). */
+@media (max-width:639px){.sheet > .tx-container{padding-left:24px;padding-right:24px}}
+/* Radius pass 2 (user, 2026-12-08: "round corner มีความไม่สม่ำเสมอ"): sheet 48 (32 tablet, 24 phone), panel 24, card 16,
+   inner tile 12, icon box and button 8, chip pill. The red CTA band is a sheet; models, perks and roles are cards;
+   screenshots inside a panel are inner tiles. */
+.sheet.price-band{border-radius:var(--sheet-r)}
+.model,.perks > li,.roles > li{border-radius:16px}
+.cv img{border-radius:12px 0 0 0}
+.deliver .cv{border-radius:24px !important}
+.feat2__vis{border-radius:24px !important}
+.feat2__vis .uicard{border-radius:12px !important}
+/* "2×": the × is bigger and sits on the baseline of the 2 (user, 2026-12-08: "x ใหญ่ขึ้นติดล่าง"). */
+.perks__n{align-items:baseline}
+.perks__n i{margin-left:4px;font-size:.85em;line-height:1;font-weight:700;opacity:1}
+
+/* Radius scale v2 (user, 2026-12-08: cards were too square next to the 48 sheet). DESIGN.md F3.1. */
+:root{--panel-r:32px;--card-r:24px;--tile-r:16px}
+@media (max-width:1023px){:root{--panel-r:24px;--card-r:20px;--tile-r:12px}}
+@media (max-width:639px){:root{--panel-r:20px;--card-r:16px;--tile-r:12px}}
+.tx-card,.standards .tx-card,.tx-grid > li,.feature3 > li,.news li,.channels > li,.dk-grid li,.flow__col,.how li,.model,.perks > li,.roles > li,.vcmp__cell--us{border-radius:var(--card-r)}
+.what-vis,.cv.vis-bg,.deliver .cv,.feat2__vis,.hero__visual--card,.cmp,.calc,.vcmp{border-radius:var(--panel-r) !important}
+.cv img{border-radius:var(--tile-r) 0 0 0}
+.feat2__vis .uicard{border-radius:var(--tile-r) !important}
+li > .cv,li > .cv.vis-bg{border-radius:0 !important}
+/* FAQ rows are short, so they take the tile radius, not the card radius (user, 2026-12-08). */
+.faq-item,.faq-q{border-radius:var(--tile-r)}
+/* Under 380 a phrase group wider than its line wraps inside itself instead of running past the card; it still moves to the next line as one unit (review, 2026-12-08). */
+@media (max-width:379px){.nb{display:inline-block;white-space:normal}}
+@media (max-width:379px){.price-band p{font-size:var(--fs-body);line-height:var(--lh-body)}}
+/* Tablet 640-1023: a group of three cards stacks in one column, never 2 + 1 or a stretched last card; the three trust items sit in one row (user, 2026-12-08). DESIGN.md F2. */
+@media (min-width:640px) and (max-width:1023px){
+  .tx-grid:has(> li:nth-child(3):last-child),.roles{--cols:1;grid-template-columns:minmax(0,1fr)}
+  .tx-grid:has(> li:nth-child(3):last-child) > li,.roles > li:last-child{grid-column:auto}
+  .roles > li:last-child{display:flex}
+  .roles .cv,.roles > li:last-child .cv,.tx-grid:has(> li:nth-child(3):last-child) > li > .cv{height:auto;min-height:0;aspect-ratio:2/1}
+  .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
+}
+</style>
+</head>
+<body class="site pg-benefit">
+<main>
+  <!-- ═══ Hero: the cost calculator (user, 2026-12-08: "Cost calculator น่าเอามาวางแทน Hero") ═══ -->
+  <section class="hero hero--calc" id="top" aria-labelledby="hero-h1">
+    <div class="tx-container hero__grid">
+      <div class="hero__copy">
+        <span class="tx-badge"><span class="ic i-badge-check" aria-hidden="true"></span>สิทธิประโยชน์ของ e-Tax Invoice</span>
+        <h1 id="hero-h1"><span class="hero__line"><span class="nb">เปลี่ยนเป็น e-Tax</span> <span class="nb">ลดต้นทุน</span></span> <span class="hero__line">และ<em><span class="nb">ได้สิทธิประโยชน์</span><wbr><span class="nb">ทางภาษี</span></em></span></h1>
+        <p class="hero__lead">ใส่จำนวนเอกสารที่ออกต่อเดือน <span class="nb">แล้วดูว่าเงินส่วนนี้ลดลงได้เท่าไหร่</span><wbr><span class="nb">เมื่อเปลี่ยนเป็น e-Tax</span></p>
+      </div>
+
+      <div class="hero__visual hero__visual--calc">
+        <div class="calc" id="calc">
+          <div class="calc__in">
+            <h2 class="calc__h">จำนวนเอกสารและต้นทุนต่อใบ</h2>
+            <p>พิมพ์หรือเลื่อนเพื่อใส่จำนวน<span class="nb">ใบกำกับภาษี/ใบเสร็จ</span><wbr><span class="nb">ที่ออกต่อเดือน</span></p>
+            <div class="calc__row"><label for="docsNum">จำนวนเอกสารต่อเดือน</label><span class="calc__num"><input class="calc__field" id="docsNum" type="text" inputmode="numeric" autocomplete="off" value="1,000" maxlength="9" aria-describedby="calcNote">ใบ</span></div>
+            <input class="calc__range" id="docs" type="range" min="100" max="20000" step="100" value="1000" aria-label="เลื่อนเพื่อเลือกจำนวนเอกสารต่อเดือน" aria-describedby="calcNote">
+            <div class="calc__scale" aria-hidden="true"><span>100</span><span>20,000</span></div>
+            <div class="calc__units">
+              <p>ต้นทุนเฉลี่ยต่อใบ (บาท)<span>ปรับให้ตรงกับธุรกิจของคุณได้</span></p>
+              <div class="calc__ugrid">
+                <div class="tx-field"><label class="tx-label" for="u-paper">ค่ากระดาษ</label><input class="tx-input tx-input--num" id="u-paper" type="text" inputmode="decimal" autocomplete="off" value="0.60" placeholder="0.00"></div>
+                <div class="tx-field"><label class="tx-label" for="u-ink">ค่าหมึกพิมพ์</label><input class="tx-input tx-input--num" id="u-ink" type="text" inputmode="decimal" autocomplete="off" value="0.50" placeholder="0.00"></div>
+                <div class="tx-field"><label class="tx-label" for="u-store">ค่าจัดเก็บ</label><input class="tx-input tx-input--num" id="u-store" type="text" inputmode="decimal" autocomplete="off" value="0.15" placeholder="0.00"></div>
+                <div class="tx-field"><label class="tx-label" for="u-ship">ค่าจัดส่ง</label><input class="tx-input tx-input--num" id="u-ship" type="text" inputmode="decimal" autocomplete="off" value="20.00" placeholder="0.00"></div>
+              </div>
+            </div>
+          </div>
+          <div class="calc__out" aria-live="polite">
+            <span>ต้นทุนเอกสารกระดาษที่ลดได้ต่อเดือน</span>
+            <p class="calc__total"><span id="costMonth">21,250</span><small>บาท</small></p>
+            <p class="calc__year">ต่อเดือน หรือ <b><span id="costYear">255,000</span> บาท</b> ต่อปี</p>
+            <ul class="calc__break">
+              <li><span>ค่ากระดาษ</span><b id="b-paper">600</b></li>
+              <li><span>ค่าหมึกพิมพ์</span><b id="b-ink">500</b></li>
+              <li><span>ค่าจัดเก็บ</span><b id="b-store">150</b></li>
+              <li class="is-big"><span>ค่าจัดส่ง</span><b id="b-ship">20,000</b></li>
+            </ul>
+            <a class="tx-btn tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span><span class="nb">ให้ผู้เชี่ยวชาญ</span><wbr><span class="nb">เลือกแพ็กเกจที่คุ้มที่สุด</span></span><span class="ic i-arrow-right" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <p class="calc__note" id="calcNote">ค่าเริ่มต้นเป็นต้นทุนเฉลี่ยต่อใบ <span class="nb">ยังไม่รวมค่าแรงพนักงาน</span><wbr><span class="nb">และค่าเสื่อมราคาเครื่องพิมพ์</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Tax and sales benefits ═══ -->
+  <section class="sheet tx-section after-hero" id="perks" aria-labelledby="perk-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow" lang="en">Tax benefits</span>
+        <h2 id="perk-h"><span class="nb">สิทธิประโยชน์ที่ธุรกิจได้</span> <em class="nb">เมื่อใช้ e-Tax</em></h2>
+      </div>
+      <ul class="perks">
+        <li>
+          <div class="cv perks__x vis-bg" aria-hidden="true"><b class="perks__n">2<i>×</i></b><span class="perks__bars"><span class="perks__bar" style="--w:52%"><em>รายจ่ายทั่วไป</em><i>1×</i></span><span class="perks__bar is-hi" style="--w:100%"><em>ค่าระบบ e-Tax</em><i>2×</i></span></span></div>
+          <h3>หักค่าบริการระบบ e-Tax <span class="nb">ได้ 2 เท่า</span></h3>
+          <p><span class="nb">มาตรการที่<span class="nb">คณะรัฐมนตรี</span>เห็นชอบแล้ว</span> <span class="nb">สำหรับรายจ่ายตั้งแต่ 1 ม.ค. 2569</span> <span class="nb">ถึง 31 ธ.ค. 2570</span> <span class="nb">ใช้สิทธิ์ตาม<span class="nb">พระราชกฤษฎีกา</span></span><wbr><span class="nb">ที่ประกาศใช้</span></p>
+          <a class="card-link" href="https://www.etaxgo.com/blog/etax-measures-2026-2027/" target="_blank" rel="noopener">อ่านรายละเอียดมาตรการ<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+        </li>
+        <li>
+          <div class="cv cv--phone vis-bg"><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-line-request.webp" alt="ลูกค้าขอใบกำกับภาษีผ่าน LINE" width="549" height="1107" loading="lazy" decoding="async"></div>
+          <h3>พร้อมรับลูกค้า<span class="nb">ช่วงโครงการลดหย่อนภาษี</span></h3>
+          <p>ลูกค้าจะลดหย่อนภาษีจาก <span class="nb">Easy e-Receipt</span> ได้ <span class="nb">ต้องได้ e-Tax Invoice จากร้าน</span> <span class="nb">ธุรกิจที่พร้อมก่อน</span><wbr><span class="nb">จึงไม่เสีย<span class="nb">ยอดขาย</span>ช่วงโครงการ</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ Paper vs e-Tax ═══ -->
+  <section class="tx-section" id="compare" aria-labelledby="cmp-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow" lang="en">Paper vs e-Tax</span>
+        <h2 id="cmp-h"><span class="nb">เลิกพิมพ์ เลิกส่ง</span> <span class="nb">เลิกค้นแฟ้ม</span> <em class="nb">งานเอกสารเบาลงทันที</em></h2>
+      </div>
+      <div class="cmp">
+        <table>
+          <caption class="sr-only">เปรียบเทียบใบกำกับภาษีกระดาษ กับ e-Tax กับ eTaxGo</caption>
+          <colgroup><col class="c-k"><col><col></colgroup>
+          <thead><tr><th scope="col"><span class="sr-only">หัวข้อ</span></th><th scope="col">ใบกำกับภาษีกระดาษ</th><th scope="col" class="is-hl"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt="">e-Tax กับ eTaxGo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">การจัดทำและจัดเก็บ</th><td>พิมพ์และเก็บเป็นแฟ้มกระดาษ</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>สร้างและเก็บบนระบบออนไลน์</td></tr>
+            <tr><th scope="row">การลงนาม</th><td>ลายเซ็นปากกา</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ลายมือชื่อดิจิทัลที่ตรวจสอบได้</td></tr>
+            <tr><th scope="row">การส่งให้ลูกค้า</th><td>ไปรษณีย์หรือแมสเซนเจอร์</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>อีเมลหรือ LINE ทันที</td></tr>
+            <tr><th scope="row">รายงานภาษีขาย</th><td>รวบรวมจากหลายแหล่ง</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>Export จากที่เดียว</td></tr>
+            <tr><th scope="row">การค้นหาย้อนหลัง</th><td>ค้นแฟ้มทีละเล่ม</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ค้นตามปี เดือน วัน <span class="nb">ในไม่กี่คลิก</span></td></tr>
+            <tr><th scope="row">พื้นที่จัดเก็บ</th><td>ห้องหรือโกดังเก็บเอกสาร</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>DocOne ไม่จำกัดพื้นที่</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Benefits by role ═══ -->
+  <section class="sheet tx-section" id="roles" aria-labelledby="role-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow" lang="en">Benefits by role</span>
+        <h2 id="role-h"><span class="nb">ทุกคนที่เกี่ยวกับ</span><wbr><span class="nb">เอกสารภาษี</span> <em class="nb">ทำงานง่ายขึ้น</em></h2>
+      </div>
+      <ul class="roles">
+        <li>
+          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-monthly.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="สรุปยอดเอกสารรายเดือนใน eTaxGo"></div>
+          <div class="model__body">
+            <h3><span class="tx-icobox"><span class="ic i-briefcase" aria-hidden="true"></span></span>เจ้าของกิจการและผู้บริหาร</h3>
+            <ul class="tx-checks"><li>ตัดค่ากระดาษ ค่าพิมพ์ ค่าส่ง <span class="nb">และค่าเก็บเอกสารออกจากต้นทุน</span></li><li>มั่นใจว่าเอกสารถูกต้องตามเกณฑ์สรรพากร <span class="nb">ลดความเสี่ยงเมื่อถูกตรวจ</span></li><li>พร้อมทำงานกับคู่ค้าองค์กรใหญ่<span class="nb">และภาครัฐ<span class="nb">ที่ต้องการ e-Tax</span></span></li><li>ดูภาพรวมทุกบริษัทในเครือ<span class="nb">จากบัญชีเดียว</span></li></ul>
+          </div>
+        </li>
+        <li>
+          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-submissions.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="สถานะการนำส่งกรมสรรพากรใน eTaxGo"></div>
+          <div class="model__body">
+            <h3><span class="tx-icobox"><span class="ic i-calculator" aria-hidden="true"></span></span>ทีมบัญชี</h3>
+            <ul class="tx-checks"><li>ไม่ต้องคีย์ข้อมูลซ้ำ <span class="nb">ดึงจากระบบที่ใช้อยู่ได้เลย</span></li><li>ปิดรอบบัญชีได้เร็วขึ้น <span class="nb">3–5 วันต่อเดือน</span></li><li>ค้นเอกสารย้อนหลังและ Export <span class="nb">ให้ผู้สอบบัญชีได้<span class="nb">ในไม่กี่คลิก</span></span></li><li>เห็นสถานะการส่งลูกค้าและสรรพากร<span class="nb">ครบในหน้าเดียว</span></li></ul>
+          </div>
+        </li>
+        <li>
+          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-docone.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="รายการเอกสารใน DocOne ของ eTaxGo"></div>
+          <div class="model__body">
+            <h3><span class="tx-icobox"><span class="ic i-store" aria-hidden="true"></span></span>ร้านค้าออนไลน์และ SME</h3>
+            <ul class="tx-checks"><li>ลูกค้าขอใบกำกับภาษีเองผ่าน LINE <span class="nb">ได้ตลอด 24 ชม.</span></li><li>ออกใบกำกับภาษีให้ออเดอร์ <span class="nb">Shopee และ Lazada</span></li><li>ลูกค้าได้รับเอกสารทันที <span class="nb">ไม่ต้องรอไปรษณีย์</span></li><li>เริ่มต้นเพียง <span class="nb"><span class="num">990</span> บาท/เดือน</span></li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- ═══ Closing CTA: the Home page red band (user, 2026-12-08: "CTA Section เอาตามหน้า Home ที่ปรับพื้นหลังแดง") ═══ -->
+  <section class="sheet price-band vis-bg" id="start" aria-labelledby="cta-h">
+    <div class="tx-container price-band__in">
+      <div class="price-band__copy">
+        <span class="tx-eyebrow" lang="en">Get started</span>
+        <h2 id="cta-h"><span class="nb">เริ่มลดต้นทุนเอกสาร</span> <em class="nb">ตั้งแต่เดือนนี้</em></h2>
+        <p>ทดลองใช้ฟรี <span class="nb">หรือให้ผู้เชี่ยวชาญ<span class="nb">ช่วยประเมินความคุ้มค่า</span></span><wbr><span class="nb">จากปริมาณเอกสารจริงของคุณ</span></p>
+      </div>
+      <div class="price-band__btns">
+        <a class="tx-btn tx-btn--primary tx-btn--lg" href="https://app.etaxgo.com/register/" target="_blank" rel="noopener">ทดลองใช้ฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+        <a class="tx-btn tx-btn--secondary tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span class="ic i-calendar" aria-hidden="true"></span>ขอ Demo 30 นาที</a>
+      </div>
+      <ul class="price-band__trust">
+        <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b>ETDA Service Provider</b>ระดับ Advanced</span></li>
+        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>มาตรฐานความปลอดภัยข้อมูล</span></li>
+        <li><span class="ic i-calendar" aria-hidden="true"></span><span><b class="num">10+ ปี</b>ให้บริการ e-Tax</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* Scroll reveal (motion rules: DESIGN.md F3.3), same as the highlight pages */
+  var root = document.documentElement;
+  root.classList.add('js');
+  var groups = [
+    ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
+    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.standards > li', 40], ['.cmp', 0], ['.dk-grid > li', 50],
+    ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
+    ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
+    ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]
+  ];
+  var pending = [];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      el.classList.add('rv');
+      el.style.setProperty('--d', Math.min(i * g[1], 280) + 'ms');
+      pending.push(el);
+    });
+  });
+  function reveal() {
+    var line = window.innerHeight * 0.92;
+    pending = pending.filter(function (el) {
+      if (el.getBoundingClientRect().top < line) { el.classList.add('is-in'); return false; }
+      return true;
+    });
+    if (!pending.length) { window.removeEventListener('scroll', reveal); window.removeEventListener('resize', reveal); }
+  }
+  window.addEventListener('scroll', reveal, { passive: true });
+  window.addEventListener('resize', reveal);
+  requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+  setTimeout(reveal, 50); /* in case rAF is paused (background tab) */
+
+  /* FAQ: one open at a time (Venio pricing behaviour) */
+  [].forEach.call(document.querySelectorAll('.faq-q'), function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.faq-item'), open = !item.classList.contains('open');
+      [].forEach.call(document.querySelectorAll('.faq-item.open'), function (i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* Hero mockup (home): next real screen every 3.6s while on screen; reduced motion keeps the first screen */
+  (function () {
+    var box = document.querySelector('.app--live'); if (!box) return;
+    var shots = box.querySelectorAll('.app__screens img'), i = 0, t = null;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || shots.length < 2 || !('IntersectionObserver' in window)) return;
+    function next() {
+      var prev = shots[i]; i = (i + 1) % shots.length; var cur = shots[i];
+      shots.forEach(function (s) { s.classList.remove('is-prev'); });
+      prev.classList.remove('is-on'); prev.classList.add('is-prev');
+      cur.classList.add('is-on', 'is-in'); void cur.offsetWidth; cur.classList.remove('is-in');
+      setTimeout(function () { prev.classList.remove('is-prev'); }, 320);
+    }
+    function run(on) { if (on && !t) t = setInterval(next, 3600); if (!on && t) { clearInterval(t); t = null; } }
+    var seen = false;
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(seen && !document.hidden); }).observe(box);
+    document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
+  })();
+
+  /* Service hero: the core's three checks tick in once */
+  (function () {
+    var f = document.querySelector('.flow'); if (!f) return;
+    setTimeout(function () { f.classList.add('is-run'); }, 400);
+  })();
+
+  /* Benefit calculator: Artifact unit costs (paper 0.60, ink 0.50, storage 0.15, delivery 20.00), all editable */
+  (function () {
+    var r = document.getElementById('docs'); if (!r) return;
+    var num = document.getElementById('docsNum'), f = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }), n = +r.value;
+    var units = ['paper', 'ink', 'store', 'ship'].map(function (k) { return { k: k, el: document.getElementById('u-' + k), out: document.getElementById('b-' + k) }; });
+    function unit(u) { var v = parseFloat(String(u.el.value).replace(/[^0-9.]/g, '')); return isFinite(v) && v >= 0 ? v : 0; }
+    function fit() { num.style.width = Math.max(3, num.value.length + 0.6) + 'ch'; }
+    function paint() {
+      var month = 0, c = Math.min(+r.max, Math.max(+r.min, n));
+      units.forEach(function (u) { var v = n * unit(u); month += v; u.out.textContent = f.format(Math.round(v)); });
+      r.setAttribute('aria-valuetext', f.format(n) + ' ใบต่อเดือน');
+      document.getElementById('costMonth').textContent = f.format(Math.round(month));
+      document.getElementById('costYear').textContent = f.format(Math.round(month * 12));
+      r.style.setProperty('--p', ((c - r.min) / (r.max - r.min) * 100) + '%');
+    }
+    r.addEventListener('input', function () { n = +r.value; num.value = f.format(n); fit(); paint(); });
+    num.addEventListener('input', function () {
+      var d = num.value.replace(/[^0-9]/g, '').slice(0, 7);
+      n = +d || 0; num.value = d ? f.format(n) : ''; fit();
+      r.value = Math.min(+r.max, Math.max(+r.min, n)); paint();
+    });
+    num.addEventListener('blur', function () { if (!n) { n = +r.min; num.value = f.format(n); fit(); r.value = n; paint(); } });
+    num.addEventListener('focus', function () { num.select(); });
+    units.forEach(function (u) {
+      u.el.addEventListener('input', paint);
+      u.el.addEventListener('blur', function () { u.el.value = unit(u).toFixed(2); paint(); });
+    });
+    fit(); paint();
+  })();
+})();
+</script>
+</body>
+</html>
