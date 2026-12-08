@@ -42,5 +42,14 @@
       "en"
     ],
     "strip": []
+  },
+  "etaxgo-service-provider": {
+    "wrapper": ".esp-page",
+    "prefix": "esp",
+    "langs": [
+      "th",
+      "en"
+    ],
+    "strip": []
   }
 }
