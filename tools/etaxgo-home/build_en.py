@@ -224,6 +224,9 @@ PAIRS = [
 ]
 
 
+# Customer logo marquee label (2026-12-08).
+PAIRS += [('aria-label="ลูกค้าที่ใช้ eTaxGo"', 'aria-label="eTaxGo customers"')]
+
 # Tablet line-length fixes on the English output (2026-12-08): later pairs act on the English text.
 PAIRS += [('on a schedule set per&nbsp;branch', 'on a schedule set&nbsp;per&nbsp;branch'), ('acceptance on one&nbsp;screen', 'acceptance on&nbsp;one&nbsp;screen'), ('<b>ISO/IEC 27001</b>Information security standard</span>', '<b>ISO/IEC 27001</b>Information security&nbsp;standard</span>')]
 

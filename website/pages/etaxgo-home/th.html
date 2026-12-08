@@ -1845,18 +1845,11 @@ main{--hero-overlap:72px}
   .price-band__btns{flex-direction:column;align-items:flex-start}
 }
 
-/* ── Home hero as a laptop (user, 2026-12-02: "ขอเป็น laptop", replacing the desktop PC).
-      A laptop drawn in CSS (dark lid bezel with camera, silver base with a thumb notch) around the same real rotating
-      app screens; hardware only, no invented UI. ── */
-.hero__visual--lt{max-width:1240px}
-.lt{filter:drop-shadow(0 28px 40px rgba(15,23,42,.28)) drop-shadow(0 2px 4px rgba(15,23,42,.12))}
-.lt__lid{position:relative;margin:0 6.5%;padding:22px 16px 16px;border-radius:20px 20px 0 0;background:#0B1220;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.lt__lid::before{content:"";position:absolute;top:8px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1E293B}
-.hero__visual--lt .app{border-radius:4px;box-shadow:none}
-.lt__base{position:relative;height:20px;border-radius:2px 2px 16px 16px/2px 2px 12px 12px;background:linear-gradient(180deg,#F1F5F9 0%,#CBD5E1 55%,#94A3B8 100%)}
-.lt__base::before{content:"";position:absolute;top:0;left:50%;width:14%;height:7px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(180deg,#94A3B8,#CBD5E1)}
-@media (max-width:1023px){.lt__lid{padding:16px 10px 10px;border-radius:14px 14px 0 0}.lt__lid::before{top:6px;width:4px;height:4px;margin-left:-2px}.lt__base{height:14px}.lt__base::before{height:5px}}
-@media (max-width:639px){.lt__lid{padding:9px 5px 5px;border-radius:9px 9px 0 0}.lt__lid::before{top:3px;width:3px;height:3px;margin-left:-1.5px}.lt__base{height:8px;border-radius:1px 1px 8px 8px/1px 1px 6px 6px}.lt__base::before{height:3px;border-radius:0 0 4px 4px}.hero__visual--lt .app{border-radius:2px}}
+/* ── Home hero: the real app screen only, no device or browser frame (user, 2026-12-08: "mockup screen ไม่เอา device ละ ขอเป็น screen อย่างเดียว"; replaces the laptop of 2026-12-02).
+      The same rotating app screens on a rounded panel with a soft shadow. ── */
+.hero__visual--lt{max-width:1080px}
+.hero__visual--lt .app{border-radius:var(--tile-r);box-shadow:0 28px 56px rgba(15,23,42,.24),0 2px 6px rgba(15,23,42,.10)}
+.hero__visual--lt .app{aspect-ratio:2400 / 1280} /* the box matches the 2400x1280 captures, so nothing is cropped (user, 2026-12-08: "hero visual โดน crop"; it was 16:9, which cut the sides) */
 
 /* ── Home hero headline: at most 3 lines, broken at phrase ends (user, 2026-12-02: "ดูเรื่องการตัดบรรทัดกับขนาดหน่อย อย่าให้เกิน 3").
       Desktop (2 lines): "ครบ จบ เรื่อง e-Tax Invoice ในระบบเดียว / กับผู้ให้บริการระดับ Advanced".
@@ -2007,6 +2000,22 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
   .roles .cv,.roles > li:last-child .cv,.tx-grid:has(> li:nth-child(3):last-child) > li > .cv{height:auto;min-height:0;aspect-ratio:2/1}
   .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
 }
+/* Customer logo marquee under the stats note (user, 2026-12-08). empeo Marquee rules: full colour, two identical halves moved -50%, spacing by margin-right (not gap) so the seam doesn't stutter, faded edges, pause on hover, static and wrapped under reduced motion. */
+.cust-logos{max-width:1200px;margin:40px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cust-logos ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.cust-logos__track{width:max-content;animation:custLogosMove 80s linear infinite}
+.cust-logos:hover .cust-logos__track{animation-play-state:paused}
+.cust-logos__half > ul > li{flex:none;margin-right:56px}
+.cust-logos img{display:block;width:auto;height:44px;max-width:168px;object-fit:contain;transition:opacity 200ms var(--ease-out)}
+.cust-logos img:hover{opacity:.75}
+@keyframes custLogosMove{to{transform:translateX(-50%)}}
+@media (max-width:639px){.cust-logos{margin-top:32px}.cust-logos img{height:36px;max-width:132px}.cust-logos__half > ul > li{margin-right:40px}}
+@media (prefers-reduced-motion:reduce){.cust-logos{-webkit-mask-image:none;mask-image:none}.cust-logos__track{width:auto;animation:none}.cust-logos__half[aria-hidden]{display:none}.cust-logos__half > ul{flex-wrap:wrap;justify-content:center;gap:24px 40px}.cust-logos__half > ul > li{margin-right:0}}
+/* Comparison: wider eTaxGo and Service Provider columns (user, 2026-12-08). Desktop 360 each (was 260); tablet they grow with the screen, 1.25x the topic column (200 at 640, about 340 at 1023). */
+.vcmp{grid-template-columns:minmax(0,1fr) 360px 360px}
+@media (min-width:640px) and (max-width:1023px){.vcmp{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}}
+/* Comparison: the red eTaxGo column is one band, rounded only at its top and bottom ends; the cells between are square (user, 2026-12-08). Phones keep their two rounded cards. */
+@media (min-width:640px){.vcmp__cell--us{border-radius:0}.sheet--ink .vcmp__row--head .vcmp__cell--us{border-radius:var(--tile-r) var(--tile-r) 0 0}.sheet--ink .vcmp__row:last-child .vcmp__cell--us{border-radius:0 0 var(--tile-r) var(--tile-r)}}
 </style>
 </head>
 <body class="site pg-home">
@@ -2031,10 +2040,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
       </div>
 
       <div class="hero__visual hero__visual--lt">
-        <div class="lt">
-          <div class="lt__lid">
-            <figure class="app app--live" role="img" aria-label="หน้าจอจริงของระบบ eTaxGo สลับให้ดู 4 หน้า: เอกสารทั้งหมด ส่งกรมสรรพากร สรุปรายเดือน และ DocOne">
-              <div class="app__bar" aria-hidden="true"><i></i><i></i><i></i><span class="app__url"><span class="ic i-lock"></span>app.etaxgo.com</span></div>
+        <figure class="app app--live" role="img" aria-label="หน้าจอจริงของระบบ eTaxGo สลับให้ดู 4 หน้า: เอกสารทั้งหมด ส่งกรมสรรพากร สรุปรายเดือน และ DocOne">
               <div class="app__screens" aria-hidden="true">
                 <img class="is-on" src="../../asset/etaxgo-highlight-hidden-cost-page/app-screen-dashboard-full.webp" width="2400" height="1280" decoding="async" fetchpriority="high" alt="">
                 <img src="../../asset/etaxgo-highlight-hidden-cost-page/app-screen-submissions-full.webp" width="2400" height="1280" loading="lazy" decoding="async" alt="">
@@ -2042,9 +2048,6 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
                 <img src="../../asset/etaxgo-highlight-hidden-cost-page/app-screen-docone-full.webp" width="2400" height="1280" loading="lazy" decoding="async" alt="">
               </div>
             </figure>
-          </div>
-          <div class="lt__base" aria-hidden="true"></div>
-        </div>
       </div>
     </div>
   </section>
@@ -2062,6 +2065,9 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
         </ul>
       </div>
       <p class="stats-note"><span class="nb">สถาบันการเงิน บริษัทหลักทรัพย์</span> <span class="nb">พลังงาน และเทคโนโลยีชั้นนำ</span> <span class="nb">ไว้วางใจให้ eTaxGo</span> <span class="nb">ดูแลเอกสารภาษี</span></p>
+      <div class="cust-logos">
+        <ul class="cust-logos__track" aria-label="ลูกค้าที่ใช้ eTaxGo"><li class="cust-logos__half"><ul><li><img src="../../asset/etaxgo/customer/logo-customer-maybank-securities.webp" alt="Maybank Securities" width="337" height="115" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-smfl.webp" alt="SMFL" width="191" height="103" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-synnex.webp" alt="Synnex" width="323" height="44" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-aimc.webp" alt="Association of Investment Management Companies (AIMC)" width="259" height="103" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-asia-plus.webp" alt="Asia Plus Group Holdings" width="337" height="61" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-xspring-digital.webp" alt="Xspring Digital" width="296" height="96" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-asset-plus.webp" alt="Asset Plus Fund Management" width="261" height="96" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-droprich.webp" alt="Droprich" width="241" height="110" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-nissan-leasing.webp" alt="Nissan Leasing" width="321" height="28" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-liberator.webp" alt="Liberator" width="130" height="91" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-thai-general-insurance-association.webp" alt="Thai General Insurance Association" width="307" height="61" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-vuteq-asia.webp" alt="Vuteq Asia" width="326" height="56" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-ascend-bit.webp" alt="Ascend Bit Company" width="174" height="102" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-clsa.webp" alt="CLSA" width="229" height="109" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-epson.webp" alt="Epson" width="232" height="81" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-cloud-consultant.webp" alt="Cloud Consultant" width="196" height="93" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-khao-so-i.webp" alt="Khao So-i" width="97" height="101" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-rocks-group.webp" alt="Rocks Group" width="304" height="100" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-anymind.webp" alt="AnyMind" width="280" height="54" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-webull.webp" alt="Webull" width="328" height="58" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-bangchak.webp" alt="Bangchak" width="374" height="83" loading="lazy" decoding="async"></li></ul></li><li class="cust-logos__half" aria-hidden="true"><ul><li><img src="../../asset/etaxgo/customer/logo-customer-maybank-securities.webp" alt="" width="337" height="115" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-smfl.webp" alt="" width="191" height="103" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-synnex.webp" alt="" width="323" height="44" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-aimc.webp" alt="" width="259" height="103" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-asia-plus.webp" alt="" width="337" height="61" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-xspring-digital.webp" alt="" width="296" height="96" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-asset-plus.webp" alt="" width="261" height="96" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-droprich.webp" alt="" width="241" height="110" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-nissan-leasing.webp" alt="" width="321" height="28" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-liberator.webp" alt="" width="130" height="91" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-thai-general-insurance-association.webp" alt="" width="307" height="61" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-vuteq-asia.webp" alt="" width="326" height="56" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-ascend-bit.webp" alt="" width="174" height="102" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-clsa.webp" alt="" width="229" height="109" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-epson.webp" alt="" width="232" height="81" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-cloud-consultant.webp" alt="" width="196" height="93" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-khao-so-i.webp" alt="" width="97" height="101" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-rocks-group.webp" alt="" width="304" height="100" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-anymind.webp" alt="" width="280" height="54" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-webull.webp" alt="" width="328" height="58" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo/customer/logo-customer-bangchak.webp" alt="" width="374" height="83" loading="lazy" decoding="async"></li></ul></li></ul>
+      </div>
     </div>
   </section>
 
