@@ -1,6 +1,6 @@
 [
   { "name": "e-Tax Invoice: Landing page ขอคำปรึกษา", "type": "landing", "status": "review", "th": "/pages/etaxgo-highlight-e-tax-invoice/th.html", "en": null, "updated": "2026-12-02", "change": "", "thumbVersion": "bf7ef58d52c8" },
-  { "name": "ต้นทุนแฝงของใบกำกับภาษีกระดาษ", "type": "landing", "status": "review", "th": "/pages/etaxgo-highlight-hidden-cost/th.html", "en": null, "updated": "2026-12-02", "change": "", "thumbVersion": "05701e6eace3" },
+  { "name": "ต้นทุนแฝงของใบกำกับภาษีกระดาษ", "type": "landing", "status": "review", "th": "/pages/etaxgo-highlight-hidden-cost/th.html", "en": null, "updated": "2026-12-08", "change": "", "thumbVersion": "6e4255e4e04c" },
   { "name": "404: Oops! We Lost", "type": "system", "status": "approved", "th": null, "en": "/pages/etaxgo-404/en.html", "updated": "2026-11-26", "change": "", "thumbVersion": "f7f6c03920ec", "sub": "404 หลัก" },
   { "name": "404: Page Not Found (alt)", "type": "system", "status": "approved", "parent": "/pages/etaxgo-404/en.html", "th": null, "en": "/pages/etaxgo-404/en-page-not-found.html", "updated": "2026-11-12", "change": "", "thumbVersion": "cb48ab54135b", "sub": "แบบ Roadblock" }
 ]
