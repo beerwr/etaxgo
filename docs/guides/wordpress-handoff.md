@@ -9,7 +9,7 @@ Copied from the empeo project on 2026-11-26 and adapted for eTaxGo. Not auto-loa
 These rules apply to the `wp/` folder of a page: the fragments pasted into a **Thrive Themes custom code block** on WordPress.
 The standalone `th.html` / `en.html` (Vercel preview) are never converted by hand.
 
-**Generate, never hand-edit:** add the page to `tools/wp-pages.json` (wrapper class, keyframe prefix, langs, elements to strip), then run `python3 tools/wp-handoff.py <page-folder>`. The script applies every rule below: one page wrapper (e.g. `.eh-page`) scopes all selectors, the reset block, `!important` on typography, font-family by weight, no `@font-face` / `:root` / `body`, namespaced keyframes, stripped loader/navbar/footer, and a `script.js` scoped to the wrapper that never runs inside the Thrive editor. If a page needs something the script can't do, extend the script and record the exception in `docs/pages/<page>.md`.
+**Generate, never hand-edit:** add the page to `tools/wp-pages.json` (wrapper class, keyframe prefix, langs, elements to strip), then run `python3 tools/wp-handoff.py <page-folder>`. The script applies every rule below: one page wrapper (e.g. `.eh-page`) scopes all selectors and carries the page's `<body>` classes (`site pg-home`), so a rule like `.pg-home .hero` becomes `.eh-page.pg-home .hero` (fixed 2026-12-08: before that, body-class rules never matched in `wp/`), the reset block, `!important` on typography, font-family by weight, no `@font-face` / `:root` / `body`, namespaced keyframes, stripped loader/navbar/footer, and a `script.js` scoped to the wrapper that never runs inside the Thrive editor. If a page needs something the script can't do, extend the script and record the exception in `docs/pages/<page>.md`.
 
 ---
 

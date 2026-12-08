@@ -1078,23 +1078,23 @@
 @media (max-width:1023px) {
   .esv-page .hero.hero--desk { background-image:url('../../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk-mobile.webp') }
 }
-.esv-page .site .hero__line { display:block; white-space:normal }
-.esv-page .site .hero__lead { max-width:760px; white-space:normal }
+.esv-page.site .hero__line { display:block; white-space:normal }
+.esv-page.site .hero__lead { max-width:760px; white-space:normal }
 @media (min-width:1024px) {
-  .esv-page .site .hero__line { display:block }
-  .esv-page .site .hero__lead { max-width:760px; white-space:normal }
+  .esv-page.site .hero__line { display:block }
+  .esv-page.site .hero__lead { max-width:760px; white-space:normal }
 }
-.esv-page .site .hero__lead, .esv-page .site .cta h2, .esv-page .site .cta p, .esv-page .site .tx-sechead h2, .esv-page .site .tx-sechead p { text-wrap:balance }
+.esv-page.site .hero__lead, .esv-page.site .cta h2, .esv-page.site .cta p, .esv-page.site .tx-sechead h2, .esv-page.site .tx-sechead p { text-wrap:balance }
 .esv-page .after-hero.tx-section { padding-top:calc(var(--hero-overlap) + 80px) !important }
 @media (max-width:639px) {
   .esv-page .after-hero.tx-section { padding-top:calc(var(--hero-overlap) + 48px) !important }
 }
-.esv-page .pg-service main, .esv-page .pg-benefit main { --hero-overlap:48px }
+.esv-page.pg-service main, .esv-page .pg-benefit main { --hero-overlap:48px }
 @media (min-width:640px) {
-  .esv-page .pg-service main, .esv-page .pg-benefit main { --hero-overlap:72px }
+  .esv-page.pg-service main, .esv-page .pg-benefit main { --hero-overlap:72px }
 }
 @media (min-width:1024px) {
-  .esv-page .pg-service main, .esv-page .pg-benefit main { --hero-overlap:96px }
+  .esv-page.pg-service main, .esv-page .pg-benefit main { --hero-overlap:96px }
 }
 .esv-page .hero__visual--card { max-width:1120px }
 .esv-page .subhead { margin-top:var(--sp-16) !important; text-align:center !important; font-size:var(--fs-h3) !important; line-height:var(--lh-h3) !important; font-weight:700 !important; text-wrap:balance; font-family:gofive-bold, 'Sarabun', sans-serif !important }
@@ -1575,7 +1575,7 @@
   .esv-page .hero__actions .tx-btn, .esv-page .price-band__btns .tx-btn { max-width:320px }
   .esv-page .price-band__btns { flex-direction:column; align-items:flex-start }
 }
-.esv-page .pg-service .price-band { margin-bottom:var(--sheet-inset) !important }
+.esv-page.pg-service .price-band { margin-bottom:var(--sheet-inset) !important }
 .esv-page .price-band__copy p { text-wrap:balance }
 @media (max-width:1023px) {
   .esv-page .price-band__in { align-items:center; text-align:center !important }

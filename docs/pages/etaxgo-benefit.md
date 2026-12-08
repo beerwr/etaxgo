@@ -24,3 +24,7 @@ The unit costs; the 2× deduction for expenses 1 Jan 2569 to 31 Dec 2570 (cabine
 - Sheet margins and the 24px in-sheet gutter on phones: as on Home (see [etaxgo-home](etaxgo-home.md)).
 - The "2×" mark: the × is 0.85 of the 2 and sits on its baseline, not a small raised × (user, 2026-12-08: "x ใหญ่ขึ้นติดล่าง"). Radius audit: as on Home.
 - The note "เงื่อนไขการใช้สิทธิ์เป็นไปตามประกาศของกรมสรรพากร ควรปรึกษาผู้สอบบัญชีของคุณก่อนใช้สิทธิ์" under the perks was removed (user, 2026-12-08).
+
+## Known issue: wp/ calculator spacing (2026-12-08)
+
+In the `wp/` render the cost calculator's input panel is 7px shorter than on the standalone page: the gap between the range slider and its 1–10,000 scale is smaller. It was already there before the 2026-12-08 generator fix (body classes onto the wrapper), so it is not caused by it. The slider is an inline-block, so the gap comes from its line box. Not fixed, to keep the approved standalone layout; a fix would be `display:block` on `.calc__range` (changes the standalone page by 7px too).

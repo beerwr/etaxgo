@@ -1078,23 +1078,23 @@
 @media (max-width:1023px) {
   .ebn-page .hero.hero--desk { background-image:url('../../../asset/etaxgo-highlight-e-tax-invoice-page/hero-desk-mobile.webp') }
 }
-.ebn-page .site .hero__line { display:block; white-space:normal }
-.ebn-page .site .hero__lead { max-width:760px; white-space:normal }
+.ebn-page.site .hero__line { display:block; white-space:normal }
+.ebn-page.site .hero__lead { max-width:760px; white-space:normal }
 @media (min-width:1024px) {
-  .ebn-page .site .hero__line { display:block }
-  .ebn-page .site .hero__lead { max-width:760px; white-space:normal }
+  .ebn-page.site .hero__line { display:block }
+  .ebn-page.site .hero__lead { max-width:760px; white-space:normal }
 }
-.ebn-page .site .hero__lead, .ebn-page .site .cta h2, .ebn-page .site .cta p, .ebn-page .site .tx-sechead h2, .ebn-page .site .tx-sechead p { text-wrap:balance }
+.ebn-page.site .hero__lead, .ebn-page.site .cta h2, .ebn-page.site .cta p, .ebn-page.site .tx-sechead h2, .ebn-page.site .tx-sechead p { text-wrap:balance }
 .ebn-page .after-hero.tx-section { padding-top:calc(var(--hero-overlap) + 80px) !important }
 @media (max-width:639px) {
   .ebn-page .after-hero.tx-section { padding-top:calc(var(--hero-overlap) + 48px) !important }
 }
-.ebn-page .pg-service main, .ebn-page .pg-benefit main { --hero-overlap:48px }
+.ebn-page .pg-service main, .ebn-page.pg-benefit main { --hero-overlap:48px }
 @media (min-width:640px) {
-  .ebn-page .pg-service main, .ebn-page .pg-benefit main { --hero-overlap:72px }
+  .ebn-page .pg-service main, .ebn-page.pg-benefit main { --hero-overlap:72px }
 }
 @media (min-width:1024px) {
-  .ebn-page .pg-service main, .ebn-page .pg-benefit main { --hero-overlap:96px }
+  .ebn-page .pg-service main, .ebn-page.pg-benefit main { --hero-overlap:96px }
 }
 .ebn-page .hero__visual--card { max-width:1120px }
 .ebn-page .subhead { margin-top:var(--sp-16) !important; text-align:center !important; font-size:var(--fs-h3) !important; line-height:var(--lh-h3) !important; font-weight:700 !important; text-wrap:balance; font-family:gofive-bold, 'Sarabun', sans-serif !important }
@@ -1428,12 +1428,12 @@
 .ebn-page .hero__visual--calc { max-width:1200px; text-align:left !important; color:var(--c-text) !important }
 .ebn-page .hero__visual--calc .calc { margin-top:0 !important; box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22) }
 .ebn-page .hero__visual--calc .calc__note { color:var(--c-text-muted) !important }
-.ebn-page .pg-benefit main { --hero-overlap:96px }
+.ebn-page.pg-benefit main { --hero-overlap:96px }
 @media (min-width:640px) {
-  .ebn-page .pg-benefit main { --hero-overlap:120px }
+  .ebn-page.pg-benefit main { --hero-overlap:120px }
 }
 @media (min-width:1024px) {
-  .ebn-page .pg-benefit main { --hero-overlap:160px }
+  .ebn-page.pg-benefit main { --hero-overlap:160px }
 }
 .ebn-page .calc__in .calc__h { font-weight:700 !important; font-family:gofive-bold, 'Sarabun', sans-serif !important }
 .ebn-page .perks__x { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; padding:0 !important; color:#fff !important; text-align:center !important }
@@ -1479,7 +1479,7 @@
   .ebn-page .hero__actions .tx-btn, .ebn-page .price-band__btns .tx-btn { max-width:320px }
   .ebn-page .price-band__btns { flex-direction:column; align-items:flex-start }
 }
-.ebn-page .pg-benefit .price-band { margin-bottom:var(--sheet-inset) !important }
+.ebn-page.pg-benefit .price-band { margin-bottom:var(--sheet-inset) !important }
 .ebn-page .perks__x { gap:20px }
 .ebn-page .perks__n { display:flex; align-items:flex-start; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif !important; font-size:136px !important; line-height:.9 !important; font-weight:800 !important; letter-spacing:-.06em; color:#fff !important; text-shadow:0 12px 40px rgba(120,10,20,.35); font-family:gofive-text, 'Sarabun', sans-serif !important }
 .ebn-page .perks__n i { margin-left:4px !important; font-style:normal; font-size:.5em !important; line-height:1.1 !important; font-weight:600 !important; opacity:.85; font-family:gofive-bold, 'Sarabun', sans-serif !important }
