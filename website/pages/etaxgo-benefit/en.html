@@ -1842,6 +1842,14 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
 /* Under 380 a phrase group wider than its line wraps inside itself instead of running past the card; it still moves to the next line as one unit (review, 2026-12-08). */
 @media (max-width:379px){.nb{display:inline-block;white-space:normal}}
 @media (max-width:379px){.price-band p{font-size:var(--fs-body);line-height:var(--lh-body)}}
+/* Tablet 640-1023: a group of three cards stacks in one column, never 2 + 1 or a stretched last card; the three trust items sit in one row (user, 2026-12-08). DESIGN.md F2. */
+@media (min-width:640px) and (max-width:1023px){
+  .tx-grid:has(> li:nth-child(3):last-child),.roles{--cols:1;grid-template-columns:minmax(0,1fr)}
+  .tx-grid:has(> li:nth-child(3):last-child) > li,.roles > li:last-child{grid-column:auto}
+  .roles > li:last-child{display:flex}
+  .roles .cv,.roles > li:last-child .cv,.tx-grid:has(> li:nth-child(3):last-child) > li > .cv{height:auto;min-height:0;aspect-ratio:2/1}
+  .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
+}
 </style>
 </head>
 <body class="site pg-benefit">
@@ -1951,7 +1959,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
           <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-monthly.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="Monthly document summary in eTaxGo"></div>
           <div class="model__body">
             <h3><span class="tx-icobox"><span class="ic i-briefcase" aria-hidden="true"></span></span>Owners and&nbsp;executives</h3>
-            <ul class="tx-checks"><li>Remove paper, printing, delivery and storage from your&nbsp;costs</li><li>Know your documents meet Revenue Department rules, with less risk in an&nbsp;audit</li><li>Ready to work with large companies and government agencies that require&nbsp;e-Tax</li><li>See every company in your group from one&nbsp;account</li></ul>
+            <ul class="tx-checks"><li>Remove paper, printing, delivery and storage from your&nbsp;costs</li><li>Know your documents meet Revenue Department rules, with&nbsp;less&nbsp;risk in&nbsp;an&nbsp;audit</li><li>Ready to work with large companies and government&nbsp;agencies that require&nbsp;<span class="nb">e-Tax</span></li><li>See every company in your group from one&nbsp;account</li></ul>
           </div>
         </li>
         <li>
@@ -1985,7 +1993,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
       </div>
       <ul class="price-band__trust">
         <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b>ETDA Service Provider</b>Advanced level</span></li>
-        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>Information security standard</span></li>
+        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>Information security&nbsp;standard</span></li>
         <li><span class="ic i-calendar" aria-hidden="true"></span><span><b class="num">10+ years</b>providing e-Tax</span></li>
       </ul>
     </div>

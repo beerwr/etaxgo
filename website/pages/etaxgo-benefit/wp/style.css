@@ -1546,3 +1546,10 @@
 @media (max-width:379px) {
   .ebn-page .price-band p { font-size:var(--fs-body) !important; line-height:var(--lh-body) !important }
 }
+@media (min-width:640px) and (max-width:1023px) {
+  .ebn-page .tx-grid:has(> li:nth-child(3):last-child), .ebn-page .roles { --cols:1; grid-template-columns:minmax(0,1fr) }
+  .ebn-page .tx-grid:has(> li:nth-child(3):last-child) > li, .ebn-page .roles > li:last-child { grid-column:auto }
+  .ebn-page .roles > li:last-child { display:flex }
+  .ebn-page .roles .cv, .ebn-page .roles > li:last-child .cv, .ebn-page .tx-grid:has(> li:nth-child(3):last-child) > li > .cv { height:auto; min-height:0; aspect-ratio:2/1 }
+  .ebn-page .price-band__trust { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:flex-start; gap:32px }
+}

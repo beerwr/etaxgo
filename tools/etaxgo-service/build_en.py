@@ -176,6 +176,10 @@ PAIRS = [
 ]
 
 
+# Tablet line-length fixes on the English output (2026-12-08): later pairs act on the English text.
+PAIRS += [('the companies they look&nbsp;after', 'the companies they&nbsp;look&nbsp;after'), ('submission schedules per&nbsp;branch', 'submission schedules&nbsp;per&nbsp;branch'), ('issues the documents right&nbsp;away.', 'issues the documents&nbsp;right&nbsp;away.'), ('address fill in for&nbsp;you', 'address fill&nbsp;in&nbsp;for&nbsp;you'), ('so you close each month&nbsp;faster.', 'so&nbsp;you&nbsp;close each&nbsp;month&nbsp;faster.'), ('<b>ISO/IEC 27001</b>Information security standard</span>', '<b>ISO/IEC 27001</b>Information security&nbsp;standard</span>')]
+
+
 def main():
   th = open(os.path.join(PAGE, 'th.html'), encoding='utf-8').read()
   parts = re.split(r'(<style\b.*?</style>)', th, flags=re.S)  # odd indexes are style blocks

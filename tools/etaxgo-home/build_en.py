@@ -224,6 +224,10 @@ PAIRS = [
 ]
 
 
+# Tablet line-length fixes on the English output (2026-12-08): later pairs act on the English text.
+PAIRS += [('on a schedule set per&nbsp;branch', 'on a schedule set&nbsp;per&nbsp;branch'), ('acceptance on one&nbsp;screen', 'acceptance on&nbsp;one&nbsp;screen'), ('<b>ISO/IEC 27001</b>Information security standard</span>', '<b>ISO/IEC 27001</b>Information security&nbsp;standard</span>')]
+
+
 def main():
   th = open(os.path.join(PAGE, 'th.html'), encoding='utf-8').read()
   # Split into alternating [outside, <style>…</style>, outside, …]; only outside parts are translated.

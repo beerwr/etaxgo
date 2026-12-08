@@ -57,7 +57,7 @@ The home of every design rule for the eTaxGo marketing site. Values live only in
 
 **F2.2 Spacing (empeo).** 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 120 · 180 (`--sp-*`). In components: icon↔text 4–8, label↔input 6, between fields 16–20, card padding 24 (20 under 640). Section head: eyebrow→heading 8, heading→description 12, description→buttons 24, head→content 48.
 
-**F2.3 Grid & cards per row (empeo).** `.tx-grid` + `--cols`; gap 24/20/16. 2 cards: 2/2/1. 3: 3/3 (1 if copy > 3 lines)/1. 4: 4 at ≥1280, 2×2 at 1024–1279 and tablet, 1 on mobile. 6: 3×2/2×3/1. Stat tiles: 4 per row, 2×2 on mobile. Max 4 text cards per row; equal heights; a short last row is centred.
+**F2.3 Grid & cards per row (empeo).** `.tx-grid` + `--cols`; gap 24/20/16. 2 cards: 2/2/1. 3: 3/1/1: on tablet a group of three stacks in one column, never 2 + 1 or a stretched last card, and a card-top visual goes 2:1 (user, 2026-12-08). 4: 4 at ≥1280, 2×2 at 1024–1279 and tablet, 1 on mobile. 6: 3×2/2×3/1. Stat tiles: 4 per row, 2×2 on mobile. Max 4 text cards per row; equal heights; a short last row is centred.
 
 **F2.4 Container, sections & nav.** Container `max-width:1280px; margin:0 auto; padding:0 var(--gutter)`; gutter 40 (16 under 640). Section padding 180/120/80. Sticky navbar, white with bottom border, height `--nav-h` 72 (64 under 1024). Over a photo hero sheet (F1.2) it starts transparent instead (`.tx-nav--overlay`, user, 2026-11-26): see C6; every anchor target gets `scroll-margin-top: var(--scroll-offset)` (96/88). No gradients except the visual panel (F1.2) and the overlay navbar's top scrim (C6), no dividers between alternating sections. Footer on ink with the white logo.
 

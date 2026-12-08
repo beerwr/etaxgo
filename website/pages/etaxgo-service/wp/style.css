@@ -1644,3 +1644,10 @@
 @media (max-width:379px) {
   .esv-page .nb { display:inline-block; white-space:normal }
 }
+@media (min-width:640px) and (max-width:1023px) {
+  .esv-page .tx-grid:has(> li:nth-child(3):last-child), .esv-page .roles { --cols:1; grid-template-columns:minmax(0,1fr) }
+  .esv-page .tx-grid:has(> li:nth-child(3):last-child) > li, .esv-page .roles > li:last-child { grid-column:auto }
+  .esv-page .roles > li:last-child { display:flex }
+  .esv-page .roles .cv, .esv-page .roles > li:last-child .cv, .esv-page .tx-grid:has(> li:nth-child(3):last-child) > li > .cv { height:auto; min-height:0; aspect-ratio:2/1 }
+  .esv-page .price-band__trust { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:flex-start; gap:32px }
+}

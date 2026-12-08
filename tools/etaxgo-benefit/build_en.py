@@ -139,6 +139,10 @@ PAIRS = [
 ]
 
 
+# Tablet line-length fixes on the English output (2026-12-08): later pairs act on the English text.
+PAIRS += [('with less risk in an&nbsp;audit', 'with&nbsp;less&nbsp;risk in&nbsp;an&nbsp;audit'), ('government agencies that require&nbsp;e-Tax', 'government&nbsp;agencies that require&nbsp;<span class="nb">e-Tax</span>'), ('<b>ISO/IEC 27001</b>Information security standard</span>', '<b>ISO/IEC 27001</b>Information security&nbsp;standard</span>')]
+
+
 def main():
   th = open(os.path.join(PAGE, 'th.html'), encoding='utf-8').read()
   parts = re.split(r'(<style\b.*?</style>)', th, flags=re.S)  # odd indexes are <style> blocks

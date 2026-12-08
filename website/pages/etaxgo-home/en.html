@@ -1999,6 +1999,14 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
 /* Under 380 a phrase group wider than its line wraps inside itself instead of running past the card; it still moves to the next line as one unit (review, 2026-12-08). */
 @media (max-width:379px){.nb{display:inline-block;white-space:normal}}
 @media (max-width:379px){.price-band p{font-size:var(--fs-body);line-height:var(--lh-body)}}
+/* Tablet 640-1023: a group of three cards stacks in one column, never 2 + 1 or a stretched last card; the three trust items sit in one row (user, 2026-12-08). DESIGN.md F2. */
+@media (min-width:640px) and (max-width:1023px){
+  .tx-grid:has(> li:nth-child(3):last-child),.roles{--cols:1;grid-template-columns:minmax(0,1fr)}
+  .tx-grid:has(> li:nth-child(3):last-child) > li,.roles > li:last-child{grid-column:auto}
+  .roles > li:last-child{display:flex}
+  .roles .cv,.roles > li:last-child .cv,.tx-grid:has(> li:nth-child(3):last-child) > li > .cv{height:auto;min-height:0;aspect-ratio:2/1}
+  .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
+}
 </style>
 </head>
 <body class="site pg-home">
@@ -2177,7 +2185,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
         <li><div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-dashboard.webp" width="2400" height="1136" alt="Document overview screen in eTaxGo" loading="lazy" decoding="async"></div><h3>Issue documents from any channel</h3>
           <ul class="tx-checks"><li>Create on the web or import from Excel, up to <span class="num">200</span> <span class="nb">documents at a time</span></li><li>Connect your ERP or accounting software through Open&nbsp;API</li><li>Send large volumes of files over&nbsp;SFTP</li><li>Issue tax invoices for Shopee and Lazada&nbsp;orders</li><li>Let buyers request tax invoices through&nbsp;LINE</li></ul></li>
         <li><div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-rd-submissions.webp" width="2020" height="1112" alt="Revenue Department submission tracking screen in eTaxGo" loading="lazy" decoding="async"></div><h3>Delivered and <span class="nb">submitted automatically</span></h3>
-          <ul class="tx-checks"><li>Email the PDF to your customer as soon as it's&nbsp;issued</li><li>Send the PDF back to buyers who asked through&nbsp;LINE</li><li>Submit to the Revenue Department automatically, on a schedule set per&nbsp;branch</li><li>See customer delivery and Revenue Department acceptance on one&nbsp;screen</li></ul></li>
+          <ul class="tx-checks"><li>Email the PDF to your customer as soon as it's&nbsp;issued</li><li>Send the PDF back to buyers who asked through&nbsp;LINE</li><li>Submit to the Revenue Department automatically, on a schedule set&nbsp;per&nbsp;branch</li><li>See customer delivery and Revenue Department acceptance on&nbsp;one&nbsp;screen</li></ul></li>
         <li><div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-hidden-cost-page/ui-docone.webp" width="2020" height="1004" alt="DocOne document vault screen in eTaxGo" loading="lazy" decoding="async"></div><h3>Store, search and stay audit-ready</h3>
           <ul class="tx-checks"><li>DocOne document vault with unlimited storage for PDF and&nbsp;XML</li><li>Search by year, month or day and download as&nbsp;ZIP</li><li>Export daily and monthly reports to&nbsp;Excel</li><li>See the full history of every&nbsp;document</li></ul></li>
       </ul>
@@ -2235,7 +2243,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
       </div>
       <ul class="price-band__trust">
         <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b>ETDA Service Provider</b>Advanced level</span></li>
-        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>Information security standard</span></li>
+        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>Information security&nbsp;standard</span></li>
         <li><span class="ic i-calendar" aria-hidden="true"></span><span><b class="num">10+ years</b>providing e-Tax</span></li>
       </ul>
     </div>
