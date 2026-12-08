@@ -2,6 +2,17 @@
 
 Copied from the empeo project on 2026-11-26 and adapted for eTaxGo. Not auto-loaded: root CLAUDE.md says when to read it.
 
+## EN and `wp/` build (taken from empeo's content-to-page stage 8, user, 2026-12-08)
+
+When the user asks for EN and `wp/` on a finished TH page, do it in one pass, in this order:
+
+1. **EN is generated from `th.html`, never written by hand.** Each page has `tools/<page-folder>/build_en.py`: a list of exact (TH, EN) pairs applied to `th.html` outside the `<style>` blocks, each pair asserted to match, then an assertion that no Thai is left outside `<style>`. The `<style>` blocks are copied untouched, so TH/EN CSS parity holds by construction. After any TH change, re-run the script; a pair that no longer matches fails loudly and shows which copy changed.
+2. **English line breaks are fixed through the pairs**, not in `en.html`: drop Thai-only `<wbr>` and `.nb` groups, keep a last line from being one word with `.nb` or `&nbsp;`.
+3. **Glossary** (the same on every page): the Revenue Department; ETDA; Service Provider Advanced; digital certificate (CA); digital signature; DocOne document vault; Start free trial; Book a 30-min demo; Frequently asked questions; amounts as "990 THB/month"; Buddhist-era years converted (2569 → 2026); Royal Decree; the Cabinet.
+4. Run `handoff-check.py <page-folder> --lang en` at every width and fix until clean, then look at EN in the browser.
+5. Add the page to `tools/wp-pages.json` with `"langs": ["th", "en"]` and run `python3 tools/wp-handoff.py <page-folder>`.
+6. Run the full review below on both languages, set `en` in `website/pages.json`, and commit TH, EN and `wp/` together only when the user says "commit".
+
 ## Handoff Code Review (mandatory before every handoff)
 
 **Rule (user, 2026-10-22):** before a page is handed off (EN build/sync, `wp/` generation, commit/PR, or "ready for dev"), re-check the code yourself. (Running this review does not itself authorise a commit — see rule 6 in *How to Handle Design Decisions* in root CLAUDE.md.) **Hand off with zero known bugs, optimised code and no dead code.** Never hand off on "probably fine": check every item below and report the result. If something can't be fixed, list it as a known issue in the handoff message instead of hiding it.
