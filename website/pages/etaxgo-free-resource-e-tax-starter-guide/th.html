@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Tax Starter Guide คู่มือเปลี่ยนจากกระดาษสู่ e-Tax Invoice ดาวน์โหลดฟรี | eTaxGo</title>
+<meta name="description" content="ดาวน์โหลดฟรี e-Tax Starter Guide คู่มือเปลี่ยนจากใบกำกับภาษีกระดาษสู่ e-Tax Invoice &amp; e-Receipt เปรียบเทียบกับแบบ Time Stamp เลือกแบบที่เหมาะกับธุรกิจ พร้อม worksheet ต้นทุนแฝง 6 ขั้นตอนเริ่มต้น และ checklist">
+<link rel="canonical" href="https://www.etaxgo.com/free-resource/e-tax-starter-guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="e-Tax Starter Guide คู่มือเปลี่ยนจากกระดาษสู่ e-Tax Invoice ดาวน์โหลดฟรี | eTaxGo">
+<meta property="og:description" content="ดาวน์โหลดฟรี e-Tax Starter Guide คู่มือเปลี่ยนจากใบกำกับภาษีกระดาษสู่ e-Tax Invoice &amp; e-Receipt เปรียบเทียบกับแบบ Time Stamp เลือกแบบที่เหมาะกับธุรกิจ พร้อม worksheet ต้นทุนแฝง 6 ขั้นตอนเริ่มต้น และ checklist">
+<meta property="og:url" content="https://www.etaxgo.com/free-resource/e-tax-starter-guide/">
+<!-- TODO(dev): og:image 1200x630 for this page; GTM, Meta Pixel and Clarity tags go here. -->
+<link rel="icon" href="../../asset/etaxgo/brand/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../asset/etaxgo/brand/logo/apple-touch-icon.png">
+<link rel="preload" href="../../fonts/Gofive-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Gofive-Text.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Book","name":"e-Tax Starter Guide","description":"ดาวน์โหลดฟรี e-Tax Starter Guide คู่มือเปลี่ยนจากใบกำกับภาษีกระดาษสู่ e-Tax Invoice & e-Receipt","inLanguage":"th","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"url":"https://www.etaxgo.com/free-resource/e-tax-starter-guide/","publisher":{"@type":"Organization","name":"Gofive Co., Ltd.","brand":"eTaxGo"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free Resources","item":"https://www.etaxgo.com/free-resource/"},{"@type":"ListItem","position":2,"name":"e-Tax Starter Guide","item":"https://www.etaxgo.com/free-resource/e-tax-starter-guide/"}]}]</script>
+<style>
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Semi_Bold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Gofive'; src:url('../../fonts/Gofive-Text.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+/* ── Tokens: copied from website/pages/design-system/tokens.css (v2.0) ── */
+:root {
+  /* ── F1.2 Color · primitives ─────────────────────────────────────── */
+  --red-50:  #FDE8E9;  /* app --brand-light · tints, active nav, count chips */
+  --red-500: #EB1C26;  /* brand (user + app) · white 4.44 = large text only */
+  --red-700: #C4161F;  /* app --brand-dark · hover · white 6.03 · red text < 24px */
+  --red-800: #9B0F17;  /* app --brand-darkest · pressed · white 8.49 */
+
+  --slate-900: #0F172A;  /* app --ink · 17.85 · 17.06 on slate-50 */
+  --slate-600: #475569;  /* app --ink-sub · 7.58 · 7.24 on slate-50 */
+  --gray-500:  #6B7280;  /* app --ink-mute · 4.83 · 4.51 on gray-50 · 4.41 on slate-100 (don't) */
+  --gray-400:  #9CA3AF;  /* disabled text only */
+  --slate-300: #CBD5E1;  /* strong rule */
+  --gray-200:  #E5E7EB;  /* app --border · 1.24 */
+  --slate-100: #F1F5F9;  /* table head, chips, sunk */
+  --slate-50:  #F8FAFC;  /* app --surface · not used for page backgrounds */
+  --gray-50:   #F7F7F7;  /* neutral canvas, grey not blue (user, 2026-11-26) · muted text 4.51 */
+  --white:     #FFFFFF;  /* app --card */
+
+  --green-700: #047857;  --green-50: #CCF3E9;  /* app bg; text darkened from app #00C291 (1.92) → 4.59 */
+  --amber-800: #92400E;  --amber-50: #FEF3C7;  /* 6.37 */
+  --red-dng-700: #B91C1C; --red-dng-50: #FEE2E2; /* danger 5.30 · app --destructive #EF4444 is 3.76, icons only */
+  --blue-700:  #1D4ED8;  --blue-50:  #DBEAFE;  /* 5.49 */
+
+  /* ── F1.2 Color · semantic (components use ONLY these) ───────────── */
+  --c-bg:            var(--white);
+  --c-bg-subtle:     var(--gray-50);        /* alternate sections; neutral grey, not the app's slate */
+  --c-bg-sunk:       var(--slate-100);      /* table head, pressed rows, skeleton */
+  --c-surface:       var(--white);          /* cards sit on bg-subtle with --shadow-card */
+  --c-overlay-scrim: rgba(15,23,42,.48);
+
+  --c-text:          var(--slate-900);
+  --c-text-2:        var(--slate-600);
+  --c-text-muted:    var(--gray-500);
+  --c-text-disabled: var(--gray-400);       /* disabled only: exempt from AA */
+  --c-text-on-accent:#FFFFFF;
+
+  --c-border:        var(--gray-200);       /* card, tile, table, input (as the app) */
+  --c-border-strong: var(--slate-300);      /* input hover, secondary button hover */
+  --c-border-input:  var(--gray-200);       /* app value · 1.24 < 3:1, accepted as the app (user, 2026-11-26) */
+
+  --c-accent:        var(--red-500);
+  --c-accent-hover:  var(--red-700);
+  --c-accent-press:  var(--red-800);
+  --c-accent-text:   var(--red-700);        /* red text and links under 24px */
+  --c-accent-tint:   var(--red-50);
+  --c-accent-ring:   rgba(235,28,38,.12);   /* app input focus halo */
+
+  --c-success: var(--green-700);   --c-success-bg: var(--green-50);
+  --c-warning: var(--amber-800);   --c-warning-bg: var(--amber-50);
+  --c-danger:  var(--red-dng-700); --c-danger-bg:  var(--red-dng-50);
+  --c-info:    var(--blue-700);    --c-info-bg:    var(--blue-50);
+
+  --c-focus: var(--red-500);       /* focus outline: brand red (app), 4.44 on white ≥ 3:1 */
+
+  /* inverse surface: footer and one closing CTA band only */
+  --c-inverse-bg:     var(--slate-900);
+  --c-inverse-text:   #FFFFFF;              /* 17.85 */
+  --c-inverse-text-2: var(--slate-300);     /* 12.02 */
+  --c-inverse-muted:  #94A3B8;              /* 6.96 */
+  --c-inverse-border: rgba(255,255,255,.12);
+  --c-inverse-focus:  #FFFFFF;
+
+  /* links */
+  --c-link:        var(--c-accent-text);
+  --c-link-hover:  var(--red-800);
+  --link-offset:   3px;
+
+  /* ── F1.3 Typography ─────────────────────────────────────────────── */
+  --font-sans: 'Gofive', 'Noto Sans Thai', system-ui, sans-serif;   /* same stack as the app */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;  /* code samples only */
+
+  /* size / line-height pairs, fixed per breakpoint (marketing scale; the app's 20/30 h = our h4-lg) */
+  --fs-display: 48px; --lh-display: 64px;   /* hero H1 · tablet 40/56 · mobile 32/44 */
+  --fs-h1: 40px;      --lh-h1: 56px;        /* section header · tablet 32/44 · mobile 26/36 */
+  --fs-h2: 32px;      --lh-h2: 44px;        /* tablet 26/36 · mobile 24/34 */
+  --fs-h3: 24px;      --lh-h3: 32px;
+  --fs-h4: 20px;      --lh-h4: 30px;        /* app card/page title */
+  --fs-body-lg: 18px; --lh-body-lg: 28px;
+  --fs-body: 16px;    --lh-body: 24px;
+  --fs-sm: 14px;      --lh-sm: 21px;        /* app UI text: buttons, inputs, tables */
+  --fs-xs: 12px;      --lh-xs: 18px;
+  --fs-stat: 28px;    --lh-stat: 36px;      /* figures in stat tiles */
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --ls-label: .08em;    /* small uppercase UI labels only; never eyebrows */
+  --ls-tight: -.01em;   /* display, h1, h2 (app h: -0.2px at 20px) */
+
+  --measure: 680px;        /* max width of running text */
+  --measure-narrow: 560px; /* section descriptions, hero lead */
+  --para-gap: 16px;
+
+  /* ── F2.2 Spacing (empeo, 4px base) ──────────────────────────────── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --sp-20: 80px; --sp-30: 120px; --sp-45: 180px;
+
+  /* ── F2.4 Layout (empeo) ─────────────────────────────────────────── */
+  --container: 1280px;     /* 1200px content measure */
+  --gutter: 40px;          /* 16px under 640 */
+  --grid-gap: 24px;        /* 20 tablet · 16 mobile */
+  --sec-pad: 180px;        /* 120 tablet · 80 mobile */
+  --card-pad: 24px;        /* 20 under 640 */
+  --row-h: 56px;           /* table row (app ~60) */
+  --scroll-offset: 24px;   /* scroll-margin-top for anchors (no navbar on this page) */
+
+  /* ── F2.5 Media ratios ───────────────────────────────────────────── */
+  --ratio-wide: 16 / 9;    /* product screenshots, video */
+  --ratio-std: 4 / 3;      /* feature split visuals */
+  --ratio-square: 1 / 1;   /* icons, avatars, logos */
+  --ratio-og: 1200 / 630;  /* social share images */
+
+  /* ── F3.1 Radius (app) ───────────────────────────────────────────── */
+  --r-xs: 4px;     /* checkbox, small tag */
+  --r-md: 8px;     /* app --radius-input · button, input, tile, tab chip */
+  --r-lg: 10px;    /* app --radius · card, table, modal, screenshot frame */
+  --r-xl: 16px;    /* large feature panels, hero visual */
+  --r-2xl: 24px;   /* visual panel .tx-visual (16 under 640) */
+  --r-round: 999px;/* badges, count chips, avatar, radio */
+
+  /* ── F3.2 Elevation (app) ────────────────────────────────────────── */
+  --line: 1px solid var(--c-border);
+  --shadow-card:    0 0 12px rgba(0,0,0,.10);         /* app --shadow-card · resting cards */
+  --shadow-hover:   0 8px 24px rgba(15,23,42,.10);    /* linked card hover */
+  --shadow-float:   0 8px 24px rgba(15,23,42,.12);    /* menus, popovers, toasts */
+  --shadow-overlay: 0 24px 64px rgba(15,23,42,.20);   /* modal, drawer */
+  --grad-visual: radial-gradient(80% 70% at 88% 0%, rgba(235,28,38,.34) 0%, rgba(235,28,38,0) 62%), linear-gradient(160deg, #1E293B 0%, #0F172A 100%);   /* visual panel only (F1.2): ink with a red glow */
+  --hero-scrim: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.82) 36%, rgba(0,0,0,.40) 60%, rgba(0,0,0,.25) 100%);   /* photo hero overlay (F1.2): black sweep, after etaxgo.com/highlight/e-tax */
+  --hero-scrim-v: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.82) 18%, #0A0A0A 34%, #0A0A0A 100%);
+
+  /* ── F3.3 Motion ─────────────────────────────────────────────────── */
+  --dur-fast: 120ms;   /* hover, press, colour */
+  --dur-base: 180ms;   /* tabs, toggles, card lift */
+  --dur-slow: 280ms;   /* modal, drawer, reveal */
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+
+  /* ── F4.1 Focus ──────────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--c-focus);
+  --focus-offset: 2px;
+
+  /* ── F3.4 Layers ─────────────────────────────────────────────────── */
+  --z-sticky: 10; --z-nav: 50; --z-menu: 60; --z-overlay: 100; --z-toast: 200;
+}
+
+/* F2.1 Breakpoints (media queries can't read variables; these are the only values):
+   mobile < 640 · tablet 640–1023 · desktop ≥ 1024 · wide ≥ 1280 */
+@media (max-width: 1023px) {
+  :root { --grid-gap: 20px; --sec-pad: 120px; }
+}
+@media (max-width: 639px) {
+  :root { --gutter: 16px; --grid-gap: 16px; --sec-pad: 80px; --card-pad: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+/* ═══════════════ Base ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--c-text);background:var(--c-bg);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+ul,ol{list-style:none}
+.nb{white-space:nowrap}
+h1,h2,h3,blockquote,.hl-cap p,.lead__sub,.cta p,.tx-sechead p{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:var(--z-toast);background:var(--c-surface);padding:10px 16px;border-radius:var(--r-md);box-shadow:var(--shadow-float);font-weight:600;color:var(--c-text)}
+.skip:focus{top:12px;outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+[id]{scroll-margin-top:var(--scroll-offset)}
+#calc{scroll-margin-top:var(--calc-offset,120px)} /* land with the cost chips in view (user, 2026-12-01) */
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* icons (Lucide, CSS mask) */
+.ic{display:inline-block;width:20px;height:20px;flex-shrink:0;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-arrow-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")/*icon:lucide/arrow-right*/}
+.i-badge-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/badge-check*/}
+.i-sparkles{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3Cpath d='M20 3v4'/%3E%3Cpath d='M22 5h-4'/%3E%3Cpath d='M4 17v2'/%3E%3Cpath d='M5 18H3'/%3E%3C/svg%3E")}
+.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/}
+.i-chevron-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-down*/}
+.i-chevron-left{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-left*/}
+.i-chevron-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")/*icon:lucide/chevron-right*/}
+.i-tick{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")/*icon:lucide/check*/}
+.i-alert{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E")/*icon:lucide/circle-alert*/}
+.i-file-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='m9 15 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/file-check*/}
+.i-lock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='16' r='1'/%3E%3Crect x='3' y='10' width='18' height='12' rx='2'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3C/svg%3E")/*icon:lucide/lock-keyhole*/}
+.i-phone{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E")/*icon:lucide/phone*/}
+.i-send{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E")/*icon:lucide/send*/}
+.i-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/shield-check*/}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/calendar-check*/}
+.i-workflow{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='8' x='3' y='3' rx='2'/%3E%3Cpath d='M7 11v4a2 2 0 0 0 2 2h4'/%3E%3Crect width='8' height='8' x='13' y='13' rx='2'/%3E%3C/svg%3E")/*icon:lucide/workflow*/}
+.i-file-text{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")/*icon:lucide/file-text*/}
+.i-package{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7'/%3E%3Cpath d='m7.5 4.27 9 5.15'/%3E%3C/svg%3E")/*icon:lucide/package*/}
+.i-users{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")/*icon:lucide/users*/}
+.i-archive{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")/*icon:lucide/archive*/}
+.i-chart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' x2='18' y1='20' y2='10'/%3E%3Cline x1='12' x2='12' y1='20' y2='4'/%3E%3Cline x1='6' x2='6' y1='20' y2='14'/%3E%3C/svg%3E")/*icon:lucide/chart-no-axes-column*/}
+.i-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E")/*icon:lucide/shopping-cart*/}
+.i-qr{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='5' height='5' x='3' y='3' rx='1'/%3E%3Crect width='5' height='5' x='16' y='3' rx='1'/%3E%3Crect width='5' height='5' x='3' y='16' rx='1'/%3E%3Cpath d='M21 16h-3a2 2 0 0 0-2 2v3'/%3E%3Cpath d='M21 21v.01'/%3E%3Cpath d='M12 7v3a2 2 0 0 1-2 2H7'/%3E%3Cpath d='M3 12h.01'/%3E%3Cpath d='M12 3h.01'/%3E%3Cpath d='M12 16v.01'/%3E%3Cpath d='M16 12h1'/%3E%3Cpath d='M21 12v.01'/%3E%3Cpath d='M12 21v-1'/%3E%3C/svg%3E")/*icon:lucide/qr-code*/}
+.i-plug{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E%3Cpath d='M9 8V2'/%3E%3Cpath d='M15 8V2'/%3E%3Cpath d='M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'/%3E%3C/svg%3E")/*icon:lucide/plug*/}
+.i-mail{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E")/*icon:lucide/mail*/}
+.i-landmark{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' x2='21' y1='22' y2='22'/%3E%3Cline x1='6' x2='6' y1='18' y2='11'/%3E%3Cline x1='10' x2='10' y1='18' y2='11'/%3E%3Cline x1='14' x2='14' y1='18' y2='11'/%3E%3Cline x1='18' x2='18' y1='18' y2='11'/%3E%3Cpolygon points='12 2 20 7 4 7'/%3E%3C/svg%3E")/*icon:lucide/landmark*/}
+.i-file-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M12 12v6'/%3E%3Cpath d='m15 15-3-3-3 3'/%3E%3C/svg%3E")/*icon:lucide/file-up*/}
+.i-building{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/%3E%3Cpath d='M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2'/%3E%3Cpath d='M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M10 6h4'/%3E%3Cpath d='M10 10h4'/%3E%3Cpath d='M10 14h4'/%3E%3Cpath d='M10 18h4'/%3E%3C/svg%3E")/*icon:lucide/building-2*/}
+.i-table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 15h18'/%3E%3C/svg%3E")/*icon:lucide/table*/}
+.i-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E")/*icon:lucide/search*/}
+.i-receipt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z'/%3E%3Cpath d='M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8'/%3E%3Cpath d='M12 17.5v-11'/%3E%3C/svg%3E")/*icon:lucide/receipt*/}
+.i-file-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3Cpath d='M12 18v-6'/%3E%3C/svg%3E")/*icon:lucide/file-plus*/}
+.i-file-minus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3C/svg%3E")/*icon:lucide/file-minus*/}
+
+/* ═══════════════ DS components used on this page (copied from the Design Library) ═══════════════ */
+.tx-container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.tx-section{padding:var(--sec-pad) 0}
+
+.tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;color:var(--c-accent-text)}
+.tx-sechead{max-width:var(--measure)}
+.tx-sechead--center{margin:0 auto;text-align:center}
+.tx-sechead h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
+.tx-sechead h2 em{font-style:normal;color:var(--c-accent)}
+.tx-sechead p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure-narrow)}
+.tx-sechead--center p{margin-left:auto;margin-right:auto}
+.tx-sechead:has(#shot-h),.tx-sechead:has(#uc-h),.tx-sechead:has(#how-h){max-width:none}
+.tx-sechead:has(#how-h) p{max-width:none}
+.tx-sechead + *{margin-top:var(--sp-12)}
+
+.tx-link{color:var(--c-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--link-offset);transition:color var(--dur-fast)}
+.tx-link:hover{color:var(--c-link-hover);text-decoration-thickness:2px}
+.tx-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:2px}
+
+.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
+  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);
+  text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-btn .ic{width:18px;height:18px}
+.tx-btn--lg{--h:48px;--px:24px;--fs:var(--fs-body)}
+.tx-btn--primary{background:var(--c-accent);color:var(--c-text-on-accent)}
+.tx-btn--primary:hover{background:var(--c-accent-hover)}
+.tx-btn--primary:active{background:var(--c-accent-press)}
+.tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+.tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
+.tx-btn--secondary:active{background:var(--c-bg-sunk)}
+.tx-btn--ghost{background:transparent;color:var(--c-text-2)}
+.tx-btn--ghost:hover{background:var(--c-bg-sunk);color:var(--c-text)}
+.tx-btn--icon{width:var(--h);padding:0}
+.tx-btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.tx-btn.is-loading{color:transparent;pointer-events:none}
+.tx-btn.is-loading .ic{visibility:hidden}
+.tx-btn.is-loading::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:tx-spin .7s linear infinite}
+@keyframes tx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .tx-btn.is-loading::after{animation:none} }
+
+.tx-inverse{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+.tx-inverse .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tx-inverse .tx-btn--secondary:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.tx-inverse .tx-btn:focus-visible,.tx-inverse .tx-link:focus-visible{outline-color:var(--c-inverse-focus)}
+.tx-inverse .tx-link{color:#fff}
+.tx-inverse .tx-link:hover{color:#fff}
+
+/* C2 field: floating label, from the empeo register form (user, 2026-11-26). The label rests inside the 44px box and rises
+   onto the top border at 12px when the field is focused, filled, autofilled, or is a dropdown. Every .tx-input needs a placeholder
+   (a hint, or " ") because the rest state keys off :placeholder-shown. On a non-white surface set --tx-field-bg. */
+.tx-field{position:relative;display:grid;gap:6px;width:100%}
+.tx-label{position:absolute;top:0;left:0;z-index:2;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  font-size:var(--fs-sm);line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s var(--dur-base)}
+.tx-label .req{color:var(--c-accent-text);margin-left:2px}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.tx-field:has(.tx-input:autofill) > .tx-label,
+.tx-field:has(.tx-dd) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{
+  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:var(--tx-field-bg,var(--c-surface));
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-dd__btn[aria-expanded="true"]) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{color:var(--c-accent-text)}
+.tx-field:has([aria-invalid="true"]) > .tx-label{color:var(--c-danger)}
+.tx-field:has(.tx-input:disabled) > .tx-label{color:var(--c-text-disabled)}
+.tx-input{width:100%;height:44px;padding:0 16px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-lg);font-size:var(--fs-sm);line-height:20px;color:var(--c-text);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
+.tx-input::placeholder{color:var(--c-text-muted);transition:opacity var(--dur-base) var(--ease-out)}
+.tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
+.tx-input:hover,.tx-input.is-hover{border-color:var(--c-border-strong)}
+input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__btn[aria-expanded="true"],.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
+.tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
+.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tx-input:-webkit-autofill,.tx-input:-webkit-autofill:hover{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset;-webkit-text-fill-color:var(--c-text);caret-color:var(--c-text)}
+.tx-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset,0 0 0 .5px var(--c-accent)}
+@media (pointer:coarse){.tx-input{font-size:16px}} /* iOS zooms into inputs under 16px */
+/* Dropdown: follows the app's Select (components/ui/select.tsx): 40px trigger, popup radius 8 + 4px padding, 36px options radius 6, red tint on hover and selected, check on selected */
+.tx-dd{position:relative}
+.tx-dd__btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.tx-dd__btn:hover{background:var(--c-bg-subtle)}
+.tx-dd__val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-dd__btn .ic{width:16px;height:16px;flex-shrink:0;color:var(--c-text-muted);transition:transform var(--dur-fast) var(--ease-out)}
+.tx-dd__btn[aria-expanded="true"]{border-color:var(--c-accent)}
+.tx-dd__btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.tx-dd__list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:var(--shadow-float);padding:4px;max-height:280px;overflow-y:auto;transform-origin:top center;animation:tx-pop var(--dur-fast) var(--ease-out)}
+.tx-dd__list[hidden]{display:none}
+.tx-dd__list:focus{outline:none}
+.tx-dd__opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px;border-radius:6px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text);cursor:pointer;user-select:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.tx-dd__opt:hover,.tx-dd__opt.is-active{background:var(--c-accent-tint);color:var(--c-accent-text)}
+.tx-dd__opt[aria-selected="true"]{background:var(--c-accent-tint);color:var(--c-accent-text);font-weight:500}
+.tx-dd__opt .ic{width:20px;height:20px;flex-shrink:0;color:var(--c-accent-text);visibility:hidden}
+.tx-dd__opt[aria-selected="true"] .ic{visibility:visible}
+@keyframes tx-pop{from{opacity:0;transform:scale(.95)}}
+.tx-error{display:flex;gap:6px;align-items:flex-start;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-danger);font-weight:500}
+.tx-error[hidden]{display:none}
+.tx-error .ic{width:14px;height:14px;margin-top:2px}
+
+.tx-card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow-card);display:block;color:inherit;text-decoration:none}
+.tx-card--feature{padding:var(--card-pad)}
+.tx-card--feature h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;margin-top:16px}
+.tx-card--feature p{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2);margin-top:6px}
+.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center}
+.tx-icobox .ic{width:22px;height:22px}
+.tx-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--grid-gap)}
+
+.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
+.tx-badge .ic{width:14px;height:14px}
+
+.tx-checks{display:grid;gap:8px}
+.tx-checks li{position:relative;padding-left:28px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.tx-checks li::before{content:'';position:absolute;top:2px;left:0;width:18px;height:18px;background:var(--c-success);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat}
+
+.tx-alert{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.tx-alert--success{background:var(--c-success-bg);color:var(--c-success)}
+.tx-alert > span:last-child{color:var(--c-text)}
+
+
+/* ═══════════════ Page: etaxgo-free-resource-e-tax-starter-guide (pg-fr, the VAT guide page with the content swapped) ═══════════════
+   Free resource download page, built from the Artifact "คู่มือ VAT ฉบับคนทำธุรกิจ" in the empeo free-resource layout
+   (empeo-free-resource-employee-assessment): hub header, cover left (sticky), title card + details right, form in a dialog.
+   Thrive supplies the site header and footer, so neither is built. Decisions: docs/pages/etaxgo-free-resource-e-tax-starter-guide.md */
+:root{--sec-pad:96px;--card-r:24px;--tile-r:16px;--panel-r:32px;--sheet-inset:40px;--sheet-r:48px;
+  --shadow-soft:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --fs-h1:40px;--lh-h1:56px;--fs-h2:32px;--lh-h2:44px}
+.pg-fr .tx-sechead h2{font-weight:700}
+.pg-fr .tx-sechead p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+
+/* sheets and the red band: same values as the site pages */
+.sheet{margin:0 var(--sheet-inset);border-radius:var(--sheet-r);background:var(--c-bg-subtle)}
+.sheet + .sheet{margin-top:var(--sheet-inset)}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='.38'/%3E%3C/svg%3E")}
+.vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);
+  background:var(--grain) 0 0/180px 180px,
+    radial-gradient(62% 58% at 102% -4%,#5CC8FF 0%,rgba(59,130,246,.9) 28%,rgba(124,58,237,.45) 52%,rgba(124,58,237,0) 72%),
+    radial-gradient(80% 110% at 116% 108%,#FFC93D 0%,#FF9A1F 26%,#FF5A1F 44%,rgba(255,90,31,0) 58%),
+    radial-gradient(90% 75% at -5% -10%,#F5338A 0%,rgba(245,51,138,.55) 35%,rgba(245,51,138,0) 65%),
+    linear-gradient(155deg,#E8175A 0%,#EB1C26 42%,#D8141F 70%,#C4161F 100%)}
+
+/* icons this page adds (Lucide) */
+.i-download{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E")}
+.i-gift{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E")}
+.i-x{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")}
+.i-ok{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+
+.keep{white-space:nowrap}
+
+/* ── Hub header (empeo free-resource pattern): gift + "Free Resources", one line, a rule ── */
+.fr-hub{padding:40px 0 24px}
+.fr-hub .tx-container > *{max-width:none}
+.fr-hub__t{display:flex;align-items:center;gap:10px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;color:var(--c-accent)}
+.fr-hub__t .ic{width:32px;height:32px}
+.fr-hub p:not(.fr-hub__t){margin-top:4px;color:var(--c-text-2)}
+.fr-hub__rule{height:1px;background:var(--c-border);margin-top:24px}
+
+/* ── Main: cover stage (sticky) beside the title card and details ── */
+.fr-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start;padding-top:16px;padding-bottom:var(--sec-pad)}
+.fr-stage{position:sticky;top:32px;display:grid;place-items:center;aspect-ratio:1/1.04;border-radius:var(--panel-r);overflow:hidden;isolation:isolate;
+  background:radial-gradient(55% 45% at 18% 12%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),radial-gradient(45% 40% at 88% 96%,rgba(235,28,38,.14),rgba(235,28,38,0) 70%),linear-gradient(155deg,#FFF3F4 0%,#FDDDE0 55%,#F8C2C6 100%)}
+.fr-stage::after{content:"";position:absolute;z-index:-1;width:80%;height:46%;right:-30%;top:-10%;background:rgba(235,28,38,.07);transform:rotate(-24deg);border-radius:40px}
+.fr-cover{width:min(54%,340px);height:auto;border-radius:14px;box-shadow:0 44px 60px -24px rgba(120,10,20,.55),0 0 0 1px rgba(0,0,0,.04);transform:rotate(-4deg);transition:transform 450ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.fr-stage:hover .fr-cover{transform:rotate(-2deg) translateY(-6px)}}
+.fr-free{position:absolute;right:11%;bottom:10%;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--c-text);color:#fff;font-size:32px;line-height:1;font-weight:700;transform:rotate(10deg);box-shadow:0 16px 32px -12px rgba(15,23,42,.5)}
+
+.fr-card{background:var(--c-surface);border-radius:var(--card-r);box-shadow:var(--shadow-soft);padding:32px}
+.fr-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fr-tags .tx-badge{height:28px;padding:0 12px;font-size:13px;background:var(--c-bg-sunk)}
+.fr-tags .tx-badge--red{background:var(--c-accent-tint);color:var(--c-accent-text)}
+.fr-card h1{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight);text-wrap:balance}
+.fr-card h1 small{display:block;margin-top:8px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:500;letter-spacing:0;color:var(--c-text-2)}
+.fr-card .fr-lead{margin:16px 0 24px;color:var(--c-text-2)}
+.fr-card .tx-btn{width:100%;--h:56px;--fs:var(--fs-body-lg)}
+.fr-card .tx-btn .ic{width:20px;height:20px}
+
+.fr-block{padding-top:40px}
+.fr-block h2{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700;margin-bottom:12px}
+.fr-block > p{color:var(--c-text-2)}
+.fr-inside{display:grid;gap:16px}
+.fr-inside li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.fr-inside .fr-ck{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c-accent);color:#fff}
+.fr-inside .fr-ck .ic{width:15px;height:15px}
+.fr-inside b{display:block;font-weight:600;color:var(--c-text);line-height:28px}
+.fr-inside div > span{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+.fr-who{display:flex;flex-wrap:wrap;gap:8px}
+.fr-who li{padding:6px 14px;border-radius:var(--r-round);background:var(--c-accent-tint);color:var(--c-text);font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:500}
+
+/* ── From the eTaxGo team: four quiet cards on the grey sheet ── */
+.fr-trust{--cols:4}
+.fr-trust .tx-card--feature{box-shadow:var(--shadow-soft);border-radius:var(--tile-r)}
+.fr-trust .tx-card--feature h3{font-size:var(--fs-body-lg)}
+
+/* ── Read another book ── */
+.fr-rel{display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px;align-items:center;max-width:920px;margin:0 auto;padding:40px;background:var(--c-surface);border-radius:var(--card-r);box-shadow:var(--shadow-soft)}
+.fr-rel img{width:100%;height:auto;border-radius:10px;box-shadow:14px 18px 30px -14px rgba(15,23,42,.45);transform:rotate(-3deg)}
+.fr-rel h2{margin-top:8px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;letter-spacing:var(--ls-tight)}
+.fr-rel .fr-rel__sub{margin-top:4px;font-weight:600;color:var(--c-text)}
+.fr-rel p{color:var(--c-text-2)}
+.fr-rel p + p{margin-top:8px}
+.fr-rel .tx-btn{margin-top:24px}
+
+/* ── FAQ: the site FAQ (Venio pricing design) ── */
+/* the related card above already gives the space, so the FAQ section has no top padding (a class, not inline: wp/ makes section padding !important) */
+.tx-section.fr-faq{padding-top:0}
+.faq{max-width:800px;margin:40px auto 0;display:flex;flex-direction:column;gap:8px}
+.faq-item{background:var(--c-bg-subtle);border-radius:var(--tile-r);transition:background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover){.faq-item:not(.open):hover{background:#EFEFEF}}
+.faq-item h3{font:inherit}
+.faq-q{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px 10px 30px;border:0;border-radius:var(--tile-r);background:none;cursor:pointer;text-align:left;font:inherit;font-size:20px;line-height:28px;font-weight:600;color:var(--c-text);transition:color var(--dur-fast) var(--ease-out)}
+.faq-q:hover{color:var(--c-accent-text)}
+.faq-q:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
+.faq-q .ic{flex-shrink:0;width:22px;height:22px;color:var(--c-accent-text);transition:transform var(--dur-base) var(--ease-out)}
+.faq-item.open .faq-q .ic{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-slow) var(--ease-out)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s var(--dur-slow)}
+.faq-item.open .faq-a > div{visibility:visible;transition:visibility 0s}
+.faq-a p{padding:0 30px 20px;font-size:var(--fs-body);line-height:26px;color:var(--c-text-2)}
+
+/* ── Closing CTA: the site's red band ── */
+.price-band{padding:72px 0;color:#fff;margin-bottom:var(--sheet-inset)}
+.price-band__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.price-band__copy{max-width:680px}
+.price-band h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);color:#fff}
+.price-band p{margin-top:12px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:rgba(255,255,255,.92)}
+.price-band__btns{display:flex;flex-wrap:wrap;gap:12px}
+.price-band .tx-btn--primary{background:#fff;color:var(--red-700);border-color:#fff}
+.price-band .tx-btn--primary:hover{background:#FFF1F1;border-color:#FFF1F1}
+.price-band .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.price-band .tx-btn--secondary:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.price-band .tx-btn:focus-visible{outline-color:#fff}
+
+/* ── Sticky download bar under 1024, once the main button has scrolled away ── */
+.fr-bar{display:none}
+
+
+/* ── Motion ── */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
+.js .rv.is-in{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .tx-btn .i-arrow-right{transition:transform var(--dur-fast) var(--ease-out)}
+  .tx-btn:hover .i-arrow-right{transform:translateX(3px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none}
+  .fr-cover,.faq-item,.faq-q,.faq-q .ic,.faq-a,.faq-a > div,.fr-bar{transition:none}
+  .fr-stage:hover .fr-cover{transform:rotate(-4deg)}
+  .tx-btn:hover .i-arrow-right{transform:none}
+}
+
+/* ── Responsive ── */
+@media (min-width:1024px) and (max-width:1279px){
+  .fr-main{gap:40px}
+  .fr-card{padding:28px}
+}
+@media (max-width:1023px){
+  :root{--sec-pad:80px;--sheet-inset:32px;--sheet-r:32px;--panel-r:24px;--card-r:20px;--tile-r:12px;--fs-h1:32px;--lh-h1:44px;--fs-h2:26px;--lh-h2:36px}
+  .fr-main{grid-template-columns:1fr;gap:24px}
+  .fr-stage{position:relative;top:0;aspect-ratio:16/9}
+  .fr-cover{width:min(30%,220px)}
+  .fr-free{width:88px;height:88px;font-size:26px;right:18%}
+  .fr-trust{--cols:2}
+  .price-band__in{flex-direction:column;align-items:center;text-align:center}
+  .price-band__copy p{margin-inline:auto}
+  .price-band__btns{justify-content:center}
+  .fr-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:var(--z-sticky);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:var(--c-surface);box-shadow:0 -8px 24px -12px rgba(15,23,42,.25);transform:translateY(110%);transition:transform var(--dur-slow) var(--ease-out)}
+  .fr-bar.on{transform:none}
+  .fr-bar img{width:34px;height:auto;border-radius:3px}
+  .fr-bar b{flex:1;min-width:0;font-size:var(--fs-sm);line-height:20px;font-weight:600}
+  .fr-bar .tx-btn{--h:44px}
+}
+@media (max-width:639px){
+  :root{--sec-pad:56px;--sheet-inset:12px;--sheet-r:24px;--panel-r:20px;--card-r:16px;--fs-h1:26px;--lh-h1:36px;--fs-h2:24px;--lh-h2:34px}
+  .fr-hub{padding:24px 0 16px}
+  .fr-hub__t{font-size:26px;line-height:36px}
+  .fr-hub__t .ic{width:26px;height:26px}
+  .fr-hub p:not(.fr-hub__t){font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .fr-hub__rule{margin-top:16px}
+  .fr-main{padding-top:8px}
+  .fr-stage{aspect-ratio:4/3}
+  .fr-cover{width:min(50%,220px)}
+  .fr-free{width:72px;height:72px;font-size:22px;right:8%;bottom:8%}
+  .fr-card{padding:24px 20px}
+  .fr-card h1 small{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .fr-block{padding-top:32px}
+  .fr-trust{--cols:1}
+  .sheet .tx-container{padding:0 24px}
+  .fr-rel{grid-template-columns:1fr;gap:24px;padding:24px 20px}
+  .fr-rel img{width:140px}
+  .fr-rel .tx-btn{width:100%;white-space:normal;height:auto;min-height:48px;padding-block:12px;line-height:22px}
+  .faq-q{font-size:var(--fs-body-lg);line-height:26px;padding:12px 16px 12px 20px}
+  .faq-a p{padding:0 20px 18px}
+  .price-band{padding:56px 0}
+  .price-band__btns{flex-direction:column;align-items:center;width:100%}
+  .price-band__btns .tx-btn{width:100%;max-width:320px}
+}
+/* under 380 a phrase group wider than the line wraps inside itself (same as the site pages) */
+@media (max-width:379px){.nb{white-space:normal}}
+/* ── Form modal: the empeo free-resource modal (empeo-free-resource-employee-assessment, user 2026-12-09: "เหมือน empeo field เอาเหมือนกัน"),
+      ported 1:1 with eTaxGo colours: native <dialog>, heading only, four required fields, implied consent, send→check success.
+      Under 640 it is a bottom sheet with a grabber that can be dragged down to close. ── */
+.rdlg{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--c-text);box-shadow:0 16px 48px rgba(0,0,0,.10);overflow:auto;overscroll-behavior:contain;
+  opacity:0;transform:translateY(40px);transition:opacity .22s ease,transform .3s var(--ease-out)}
+.rdlg.is-open{opacity:1;transform:none}
+.rdlg::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(4px)}
+.rdlg-in{position:relative;padding:32px}
+.rdlg-grab{display:none}
+.rdlg-x{position:absolute;top:25px;right:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--c-text-muted);cursor:pointer}
+.rdlg-x:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.rdlg-x:hover{background:var(--c-bg-sunk);color:var(--c-text)}}
+.rdlg-x svg{width:20px;height:20px}
+html.is-locked{overflow:hidden}
+
+.fr-form-h{margin:0 40px 0 0;color:var(--c-text);font-size:18px;line-height:26px;font-weight:600}
+.form-alert{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:12px 16px;border-radius:12px;background:var(--c-danger-bg);color:var(--c-danger);font-size:14px;line-height:20px;animation:err-in .2s var(--ease-out)}
+.form-alert svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.form-alert[hidden]{display:none}
+
+.fields{display:flex;flex-direction:column;gap:20px;margin:24px 0 0;transition:opacity .2s ease}
+form[aria-busy="true"] .fields{opacity:.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.field > label{position:absolute;top:0;left:0;z-index:3;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  font-size:14px;line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
+  transition:transform .2s var(--ease-out),color .2s ease,background-color 0s .2s}
+.field:focus-within > label,.field:has(.ctl input:not(:placeholder-shown)) > label,.field:has(.ctl input:-webkit-autofill) > label{
+  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:#fff;transition:transform .2s var(--ease-out),color .2s ease,background-color 0s}
+.field:focus-within > label{color:var(--c-accent-text)}
+.field.is-bad > label{color:var(--c-danger)}
+.field > label i{font-style:normal;color:var(--c-accent-text)}
+.ctl input::placeholder{color:var(--c-text-muted);opacity:1;transition:opacity .2s ease}
+.field:not(:focus-within) .ctl input::placeholder{opacity:0}
+.ctl{position:relative;display:flex;align-items:center;height:44px;border-radius:10px;background:#fff}
+/* the ring sits above the input, so the autofill white inset shadow never covers it */
+.ctl::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c-border-strong);pointer-events:none;transition:box-shadow .22s ease}
+.ctl:focus-within::after{box-shadow:inset 0 0 0 1.5px var(--c-accent)}
+.ctl input{flex:1 1 auto;min-width:0;height:100%;padding:0 16px;border:0;outline:0;background:transparent;color:var(--c-text);font-size:14px;line-height:20px;border-radius:10px}
+.ctl input:-webkit-autofill,.ctl input:-webkit-autofill:hover,.ctl input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px #fff inset;box-shadow:0 0 0 100px #fff inset;-webkit-text-fill-color:var(--c-text);caret-color:var(--c-text);transition:background-color 9999s ease 0s}
+@media (pointer:coarse){.ctl input{font-size:16px}}
+.ctl .ok{width:20px;height:20px;margin-right:14px;color:var(--c-success);flex-shrink:0;opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .2s var(--ease-out)}
+.field.is-ok .ctl .ok{opacity:1;transform:none}
+.field.is-bad .ctl::after{box-shadow:inset 0 0 0 1.5px var(--c-danger)}
+.err{display:flex;gap:4px;align-items:flex-start;font-size:12px;line-height:18px;color:var(--c-danger)}
+.err::before{content:'';flex-shrink:0;width:14px;height:14px;margin-top:2px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.err:empty{display:none}
+.field.is-bad .err{animation:err-in .18s var(--ease-out)}
+@keyframes err-in{from{opacity:0;transform:translateY(-4px)}}
+.is-shake .ctl{animation:shake .32s var(--ease-in-out)}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.sug{align-self:flex-start;min-height:24px;padding:0;border:0;background:none;color:var(--c-text-2);font-size:12px;line-height:18px;cursor:pointer;animation:err-in .18s var(--ease-out)}
+.sug b{color:var(--c-accent-text);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.sug[hidden]{display:none}
+
+.submit{margin:28px 0 0}
+.submit .tx-btn{width:100%}
+.submit .tx-btn svg{width:18px;height:18px;flex-shrink:0}
+[aria-busy="true"].tx-btn{cursor:progress;pointer-events:none}
+.btn-spinner{display:none;animation:tx-spin .8s linear infinite}
+[aria-busy="true"] > .btn-spinner{display:block}
+[aria-busy="true"] > .btn-ic{display:none}
+.legal{margin:32px 0 0;color:var(--c-text-muted);font-size:14px;line-height:20px;text-align:center}
+.legal a{color:var(--c-text-2);font-weight:600;text-decoration:underline;text-decoration-color:var(--slate-300);text-underline-offset:3px;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.legal a:hover{color:var(--c-accent-text);text-decoration-color:currentColor}}
+
+.view{transition:opacity .2s ease,transform .28s var(--ease-out)}
+.view.is-out{opacity:0;transform:translateY(8px)}
+.view[hidden]{display:none}
+.view:focus{outline:none}
+.done{padding:8px 0 0;text-align:center}
+.sent-anim{display:block;width:112px;height:112px;margin:0 auto}
+.sent-anim svg{display:block;width:100%;height:100%}
+.done-h{margin:20px 0 0;color:var(--c-text);font-size:32px;line-height:44px;font-weight:700}
+.done-lead{margin:12px auto 0;max-width:420px;font-size:16px;line-height:28px;color:var(--c-text-2);text-wrap:balance}
+.done-mail{white-space:nowrap}
+.done-mail svg{display:inline-block;width:20px;height:20px;margin-right:6px;vertical-align:-4px;color:var(--c-accent)}
+.done-mail b{font-weight:700;color:var(--c-text);white-space:normal;overflow-wrap:anywhere}
+.done-edit-q{margin:20px 0 0;font-size:14px;line-height:20px;color:var(--c-text-2)}
+.done-edit{display:inline-flex;align-items:center;min-height:44px;margin:0 0 0 2px;padding:0;border:0;background:none;cursor:pointer;vertical-align:middle;font:inherit;font-size:14px;line-height:20px;font-weight:600;color:var(--c-accent-text);text-underline-offset:3px}
+.done-edit:hover{text-decoration:underline}
+.done-edit:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:4px}
+
+@media (max-width:639px){
+  .row2{grid-template-columns:1fr;gap:18px}
+  .legal br{display:none}
+  .rdlg{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh;opacity:1;transform:translateY(100%);transition:transform .36s cubic-bezier(.32,.72,0,1)}
+  .rdlg-in{padding:4px 20px calc(24px + env(safe-area-inset-bottom))}
+  .rdlg-grab{position:sticky;top:0;z-index:4;display:flex;justify-content:center;align-items:center;height:24px;background:#fff;cursor:grab;touch-action:none}
+  .rdlg-grab span{width:36px;height:4px;border-radius:2px;background:var(--slate-300)}
+  .rdlg-x{top:-3px;right:10px}
+  .rdlg .fr-form-h{touch-action:none}
+  .rdlg.is-dragging{transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rdlg,.view,.ctl::after,.field > label{transition:none}
+  .rdlg{transform:none}
+  .is-shake .ctl,.err,.sug,.form-alert{animation:none}
+}
+</style>
+</head>
+<body class="site pg-fr">
+<main>
+  <header class="fr-hub">
+    <div class="tx-container">
+      <p class="fr-hub__t"><span class="ic i-gift" aria-hidden="true"></span>Free Resources</p>
+      <p><span class="nb">รวม <span class="keep">e-book</span> และ checklist ภาษี</span> <span class="nb">ที่ทีม eTaxGo เขียนให้เจ้าของธุรกิจและฝ่ายบัญชี</span> <span class="nb">อ่านเข้าใจง่าย <span class="keep">ใช้งานได้จริง</span></span></p>
+      <div class="fr-hub__rule"></div>
+    </div>
+  </header>
+
+  <div class="tx-container fr-main" id="top">
+    <div class="fr-stage" aria-hidden="true">
+      <img class="fr-cover" src="../../asset/etaxgo-free-resource-e-tax-starter-guide-page/hero-visual.webp" alt="" width="398" height="566" fetchpriority="high">
+      <span class="fr-free">ฟรี</span>
+    </div>
+
+    <div class="fr-info">
+      <div class="fr-card">
+        <div class="fr-tags"><span class="tx-badge tx-badge--red"><span class="keep">e-Tax</span> Invoice</span><span class="tx-badge"><span class="keep">e-book</span></span><span class="tx-badge">ภาษาไทย</span></div>
+        <h1><span class="nb"><span class="keep">e-Tax</span> Starter Guide</span><small><span class="nb">คู่มือเปลี่ยนจากใบกำกับภาษีกระดาษ</span> <span class="nb">สู่ <span class="keep">e-Tax</span> Invoice</span></small></h1>
+        <p class="fr-lead"><span class="nb">เข้าใจ <span class="keep">e-Tax</span> Invoice &amp; <span class="keep">e-Receipt</span></span> <span class="nb">เลือกรูปแบบที่เหมาะกับธุรกิจ</span> <span class="nb">พร้อม 6 ขั้นตอนเริ่มต้น</span> <span class="nb">และ checklist <span class="keep">เตรียมความพร้อม</span></span></p>
+        <button class="tx-btn tx-btn--primary" type="button" id="mainCta" data-open="main_download"><span class="ic i-download" aria-hidden="true"></span>ดาวน์โหลดฟรี</button>
+      </div>
+
+      <section class="fr-block" id="detail" aria-labelledby="detail-h">
+        <h2 id="detail-h">รายละเอียด</h2>
+        <p>ถ้ายังออกใบกำกับภาษีเป็นกระดาษ หรือส่ง PDF ทางอีเมลแล้วคิดว่าเป็น <span class="keep">e-Tax</span> แล้ว เล่มนี้ช่วยให้เห็นภาพตั้งแต่ <span class="keep">e-Tax</span> Invoice &amp; <span class="keep">e-Receipt</span> คืออะไร ต่างจากแบบ Time Stamp อย่างไร และแบบไหนเหมาะกับธุรกิจของคุณ มี worksheet ให้ลองคำนวณต้นทุนแฝงของเอกสารกระดาษ และ <span class="nb">6 ขั้นตอนที่ทำตามได้ทีละขั้น</span><span class="keep">จนพร้อมเปลี่ยน</span></p>
+      </section>
+
+      <section class="fr-block" aria-labelledby="inside-h">
+        <h2 id="inside-h">ภายใน <span class="keep">e-book</span> นี้มีอะไรบ้าง</h2>
+        <ul class="fr-inside">
+          <li><span class="fr-ck"><span class="ic i-ok" aria-hidden="true"></span></span><div><b><span class="keep">e-Tax</span> ต่างจากการส่ง PDF ทางอีเมลอย่างไร</b><span><span class="nb"><span class="keep">e-Tax</span> Invoice &amp; <span class="keep">e-Receipt</span> คืออะไร</span> <span class="nb">และทำไม PDF ทั่วไป</span><span class="nb">ยังไม่นับเป็น <span class="keep">e-Tax</span></span></span></div></li>
+          <li><span class="fr-ck"><span class="ic i-ok" aria-hidden="true"></span></span><div><b>Time Stamp หรือ <span class="keep">e-Tax</span> Invoice &amp; <span class="keep">e-Receipt</span></b><span><span class="nb">เปรียบเทียบ 2 รูปแบบ</span> <span class="nb">และแบบไหน<span class="keep">เหมาะกับธุรกิจคุณ</span></span></span></div></li>
+          <li><span class="fr-ck"><span class="ic i-ok" aria-hidden="true"></span></span><div><b>Worksheet ต้นทุนแฝงของเอกสารกระดาษ</b><span>ค่าพิมพ์ ค่าส่ง ค่าจัดเก็บ และเวลาของทีม</span></div></li>
+          <li><span class="fr-ck"><span class="ic i-ok" aria-hidden="true"></span></span><div><b>6 ขั้นตอนเริ่มต้นใช้ <span class="keep">e-Tax</span></b><span><span class="nb">ทำตามได้ทีละขั้น</span> <span class="nb">ตั้งแต่เตรียมข้อมูล<span class="keep">จนพร้อมออกเอกสาร</span></span></span></div></li>
+          <li><span class="fr-ck"><span class="ic i-ok" aria-hidden="true"></span></span><div><b>Checklist เตรียมความพร้อม</b><span><span class="nb">เช็กว่าธุรกิจพร้อมเปลี่ยนหรือยัง</span> <span class="nb">ก่อน<span class="keep">เริ่มใช้งานจริง</span></span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="fr-block" aria-labelledby="who-h">
+        <h2 id="who-h">เหมาะกับใคร</h2>
+        <ul class="fr-who"><li>เจ้าของธุรกิจ</li><li>ฝ่ายบัญชี</li><li>ฝ่าย IT</li></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="sheet tx-section" id="about" aria-labelledby="about-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow">จากทีม eTaxGo</span>
+        <h2 id="about-h">เขียนโดยทีมที่ทำ <span class="keep">e-Tax</span> ทุกวัน</h2>
+        <p><span class="nb">eTaxGo คือระบบออกใบกำกับภาษี</span><span class="nb">อิเล็กทรอนิกส์จาก Gofive</span> <span class="nb">ช่วยธุรกิจออก <span class="keep">e-Tax</span> ได้ครบ</span> <span class="nb">ถูกต้องตามข้อกำหนด ในระบบเดียว</span></p>
+      </div>
+      <ul class="tx-grid fr-trust">
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-badge-check" aria-hidden="true"></span></span><h3>รับรองโดย ETDA</h3><p><span class="nb">ผู้ให้บริการที่ผ่านการรับรอง</span><span class="keep">มาตรฐานจาก ETDA</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-shield" aria-hidden="true"></span></span><h3>ISO/IEC 27001</h3><p><span class="nb">มาตรฐานระบบบริหาร</span><span class="keep">ความปลอดภัยของข้อมูล</span></p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-file-check" aria-hidden="true"></span></span><h3>PDF/A-3 และลายเซ็นดิจิทัล</h3><p>นำส่งกรมสรรพากรให้อัตโนมัติ</p></li>
+        <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-plug" aria-hidden="true"></span></span><h3>เชื่อมระบบที่ใช้อยู่</h3><p>API ระบบบัญชี Shopee Lazada และ Excel</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tx-section" aria-labelledby="rel-h">
+    <div class="tx-container">
+      <div class="fr-rel">
+        <img src="../../asset/etaxgo-free-resource-e-tax-starter-guide-page/related-thumbnail.webp" alt="ปก e-book คู่มือ VAT ฉบับคนทำธุรกิจ" width="400" height="566" loading="lazy">
+        <div>
+          <span class="tx-eyebrow">อ่านต่ออีกเล่ม</span>
+          <h2 id="rel-h"><span class="nb">คู่มือ VAT</span> <span class="nb">ฉบับคนทำธุรกิจ</span></h2>
+          <p class="fr-rel__sub"><span class="nb">เข้าใจภาษีมูลค่าเพิ่ม</span> <span class="nb">ตั้งแต่จดทะเบียน<span class="keep">จนยื่น ภ.พ.30</span></span></p>
+          <p><span class="nb">สรุปเรื่อง VAT ที่เจ้าของธุรกิจต้องรู้</span> <span class="nb">พร้อมตัวอย่างตัวเลขและ checklist</span> <span class="nb">งาน VAT รายเดือน</span> <span class="keep">หยิบไปใช้ได้ทันที</span></p>
+          <a class="tx-btn tx-btn--primary tx-btn--lg" href="https://www.etaxgo.com/free-resource/vat-guide-for-business/" data-cta="related_vat-guide">ดูรายละเอียดและดาวน์โหลดฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tx-section fr-faq" id="faq" aria-labelledby="faq-h">
+    <div class="tx-container">
+      <div class="tx-sechead tx-sechead--center">
+        <span class="tx-eyebrow" lang="en">FAQ</span>
+        <h2 id="faq-h">คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="fq0" aria-expanded="false" aria-controls="fa0"><span>e-book ฟรีจริงไหม</span><span class="ic i-chevron-down" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="fa0" role="region" aria-labelledby="fq0"><div><p>ฟรีจริง ไม่มีเงื่อนไขการซื้อ แค่กรอกข้อมูลเพื่อรับไฟล์</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="fq1" aria-expanded="false" aria-controls="fa1"><span>ได้รับไฟล์อย่างไร</span><span class="ic i-chevron-down" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>หลังกดรับไฟล์ ไฟล์ PDF จะเริ่มดาวน์โหลดทันที และเราส่งลิงก์ไปที่อีเมลของคุณด้วย เผื่อเปิดอ่านภายหลัง</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="fq3" aria-expanded="false" aria-controls="fa3"><span>ข้อมูลที่กรอกจะถูกนำไปใช้อย่างไร</span><span class="ic i-chevron-down" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>ใช้เพื่อส่ง <span class="keep">e-book</span> ให้คุณ และให้ทีมงานติดต่อกลับเรื่องระบบ <span class="keep">e-Tax</span> ตามนโยบายความเป็นส่วนตัวของ Gofive</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="fq4" aria-expanded="false" aria-controls="fa4"><span>เนื้อหาเป็นข้อมูลล่าสุดไหม</span><span class="ic i-chevron-down" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>เนื้อหาอ้างอิงข้อมูลของกรมสรรพากรและ ETDA ณ เดือนธันวาคม 2569 กฎหมายภาษีอาจเปลี่ยนแปลงได้ กรณีเฉพาะของธุรกิจควรปรึกษานักบัญชีหรือกรมสรรพากร</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="fq5" aria-expanded="false" aria-controls="fa5"><span><span class="nb">อยากให้ทีมงานช่วยดูระบบให้</span> <span class="nb">ต้องทำอย่างไร</span></span><span class="ic i-chevron-down" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>กดปุ่ม “ขอคำปรึกษาฟรี” ด้านล่าง หรือโทร <a class="tx-link num nb" href="tel:027845855" aria-label="โทร 02-784-5855">02-784-5855</a> (จ.–ศ. 09:00–18:00) ทีมงานจะช่วยประเมินระบบให้เหมาะกับธุรกิจของคุณ</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet price-band vis-bg" id="start" aria-labelledby="cta-h">
+    <div class="tx-container price-band__in">
+      <div class="price-band__copy">
+        <h2 id="cta-h"><span class="nb">พร้อมเปลี่ยนมาใช้ <span class="keep">e-Tax</span></span> <span class="nb">แล้วหรือยัง?</span></h2>
+        <p><span class="nb">ให้ทีมงาน eTaxGo ช่วยประเมินระบบ</span> <span class="nb">ให้เหมาะกับธุรกิจของคุณ</span></p>
+      </div>
+      <div class="price-band__btns">
+        <a class="tx-btn tx-btn--primary tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener" data-cta="consult"><span class="ic i-calendar" aria-hidden="true"></span>ขอคำปรึกษาฟรี</a>
+        <a class="tx-btn tx-btn--secondary tx-btn--lg num" href="tel:027845855" data-cta="call"><span class="ic i-phone" aria-hidden="true"></span>โทร 02-784-5855</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fr-bar" id="frBar">
+  <img src="../../asset/etaxgo-free-resource-e-tax-starter-guide-page/hero-visual.webp" alt="" width="398" height="566" loading="lazy">
+  <b>e-Tax Starter Guide</b>
+  <button class="tx-btn tx-btn--primary" type="button" data-open="mobile_bar" tabindex="-1"><span class="ic i-download" aria-hidden="true"></span>ดาวน์โหลดฟรี</button>
+</div>
+
+<dialog class="rdlg" id="dlg" aria-labelledby="formTitle">
+    <div class="rdlg-grab" aria-hidden="true"><span></span></div>
+    <div class="rdlg-in">
+      <button type="button" class="rdlg-x" id="dlgClose" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <section class="fr-form">
+          <!-- View 1: form -->
+          <div class="view" id="viewForm">
+            <h2 class="fr-form-h" id="formTitle">กรอกข้อมูลเพื่อดาวน์โหลด <span class="nb">e-Tax Starter Guide</span></h2>
+
+            <div class="form-alert" id="formAlert" role="alert" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span id="formAlertText"></span></div>
+
+            <form id="frForm" novalidate>
+              <div class="fields">
+                <div class="field">
+                  <label for="name">ชื่อ-นามสกุล <i>*</i></label>
+                  <div class="ctl"><input id="name" name="name" type="text" autocomplete="name" placeholder="เช่น สมชาย ใจดี" enterkeyhint="next" aria-describedby="name-e" required><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                  <span class="err" id="name-e" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="company">ชื่อบริษัท <i>*</i></label>
+                  <div class="ctl"><input id="company" name="company" type="text" autocomplete="organization" placeholder="เช่น บริษัท ตัวอย่าง จำกัด" enterkeyhint="next" aria-describedby="company-e" required><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                  <span class="err" id="company-e" aria-live="polite"></span>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label for="email">อีเมลองค์กร <i>*</i></label>
+                    <div class="ctl"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@company.com" enterkeyhint="next" aria-describedby="email-e" required><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                    <button type="button" class="sug" id="emailSug" hidden></button>
+                    <span class="err" id="email-e" aria-live="polite"></span>
+                  </div>
+                  <div class="field">
+                    <label for="phone">เบอร์ติดต่อ <i>*</i></label>
+                    <div class="ctl"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="08X-XXX-XXXX" enterkeyhint="done" aria-describedby="phone-e" required><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+                    <span class="err" id="phone-e" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submit">
+                <button type="submit" class="tx-btn tx-btn--primary tx-btn--lg" id="submitBtn"><svg class="btn-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span id="submitLbl">รับฟรีทันที</span></button>
+              </div>
+              <!-- Implied consent. TODO(dev): send gdpr=1 with the lead; this line is the consent notice. -->
+              <p class="legal">เมื่อกดรับไฟล์ จะถือว่าคุณ<span class="nb">ได้อ่านและยอมรับ</span><br>
+                <a href="https://www.etaxgo.com/terms" target="_blank" rel="noopener">ข้อตกลงและเงื่อนไข</a> และ <a href="https://www.etaxgo.com/privacy-policy" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a></p>
+            </form>
+          </div>
+
+          <!-- View 2: success -->
+          <div class="view is-out done" id="viewDone" tabindex="-1" hidden>
+            <div class="sent-anim" id="sentSlot"></div>
+            <template id="sentTpl"><svg class="sent-anim" fill="none" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="sentClip"><rect height="256" width="256" y="0" x="0" /></clipPath></defs><g transform="matrix(0.5,0,0,0.5,0,0)"><g clip-path="url(#sentClip)"><g display="none"><animate repeatCount="1" begin="0s" calcMode="discrete" dur="4s" values="none; inline; inline" keyTimes="0; 0.749583; 1" attributeName="display" /><g transform="translate(148,128)"><animateMotion repeatCount="1" dur="4s" begin="0s" calcMode="spline" keyTimes="0; 0.75; 0.816667; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0 0 1 1" keyPoints="0; 0; 1; 1" path="M0 0 C-3.333 0 -20 0 -20 0" fill="freeze" /><g transform="scale(2,2)"><animateTransform repeatCount="1" type="scale" attributeName="transform" dur="4s" begin="0s" calcMode="spline" values="2 2; 2 2; 4 4; 4.4 4.4; 3.8 3.8; 4.1 4.1; 3.95 3.95; 4 4; 4 4" keyTimes="0; 0.75; 0.816667; 0.866667; 0.908333; 0.933333; 0.958333; 0.983333; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0 0 1 1" fill="freeze" /><g transform="translate(-12,-12)"><g transform="matrix(1,0,0,1,12.077,12)"><path fill="#EB1C26" d="M-10.068,-9.161C-10.068,-9.161,-10.076,-1.538,-10.076,-1.538C-10.077,-1.33,-9.917,-1.157,-9.71,-1.141C-9.71,-1.141,4.949,-0.001,4.949,-0.001C4.949,-0.001,-9.71,1.139,-9.71,1.139C-9.917,1.155,-10.077,1.328,-10.076,1.536C-10.076,1.536,-10.068,9.16,-10.068,9.16C-10.068,9.784,-9.412,10.19,-8.854,9.91C-8.854,9.91,9.458,0.751,9.458,0.751C10.077,0.442,10.077,-0.441,9.458,-0.751C9.458,-0.751,-8.854,-9.911,-8.854,-9.911C-9.412,-10.19,-10.068,-9.785,-10.068,-9.161Z" /></g></g></g></g></g><g display="none"><animate repeatCount="1" begin="0s" calcMode="discrete" dur="4s" values="none; inline; none; none" keyTimes="0; 0.232917; 0.799583; 1" attributeName="display" /><g transform="translate(128,128)"><animateMotion repeatCount="1" dur="4s" begin="0s" calcMode="spline" keyTimes="0; 0.75; 0.8; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0 0 1 1" keyPoints="0; 0; 1; 1" path="M0 0 C1.667 0 10 0 10 0" fill="freeze" /><g transform="scale(0.4,0.4)"><animateTransform repeatCount="1" type="scale" attributeName="transform" dur="4s" begin="0s" calcMode="spline" values="0.4 0.4; 0.4 0.4; 1.1 1.1; 1 1; 1 1; 0.17 0.17; 0.17 0.17" keyTimes="0; 0.233333; 0.291666; 0.325; 0.75; 0.8; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.833 1; 0 0 1 1" fill="freeze" /><g transform="translate(0,0)"><g transform="matrix(4,0,0,4,0,0)"><path fill="#EB1C26" fill-rule="evenodd" d="M18,0C18,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18,-9.941,18,0Z"><animate repeatCount="1" attributeName="d" dur="4s" begin="0s" calcMode="spline" values="M18,0C18,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18,-9.941,18,0Z; M18,0C18,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18,-9.941,18,0Z; M27,0C27,5.125,9.941,16.75,0,16.75C-9.941,16.75,-18,9.941,-18,0C-18,-9.941,-9.941,-16.375,0,-16.375C9.941,-16.375,27,-5.75,27,0Z; M16.125,0C16.125,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,16.125,-9.941,16.125,0Z; M18.625,0.125C18.625,10.066,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18.625,-9.816,18.625,0.125Z; M18,0C18,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18,-9.941,18,0Z; M18,0C18,9.941,9.941,18,0,18C-9.941,18,-18,9.941,-18,0C-18,-9.941,-9.941,-18,0,-18C9.941,-18,18,-9.941,18,0Z" keyTimes="0; 0.341667; 0.391667; 0.441667; 0.475; 0.5; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0 0 1 1" fill="freeze" /></path></g></g></g></g></g><g transform="matrix(4,0,0,4,80,80)" display="inline"><animate repeatCount="1" begin="0s" calcMode="discrete" dur="4s" values="inline; none; none" keyTimes="0; 0.232917; 1" attributeName="display" /><g transform="matrix(1,0,0,1,12.077,12)"><path fill="#EB1C26" d="M-10.068,-9.161C-10.068,-9.161,-10.076,-1.538,-10.076,-1.538C-10.077,-1.33,-9.917,-1.157,-9.71,-1.141C-9.71,-1.141,4.949,-0.001,4.949,-0.001C4.949,-0.001,-9.71,1.139,-9.71,1.139C-9.917,1.155,-10.077,1.328,-10.076,1.536C-10.076,1.536,-10.068,9.16,-10.068,9.16C-10.068,9.784,-9.412,10.19,-8.854,9.91C-8.854,9.91,9.458,0.751,9.458,0.751C10.077,0.442,10.077,-0.441,9.458,-0.751C9.458,-0.751,-8.854,-9.911,-8.854,-9.911C-9.412,-10.19,-10.068,-9.785,-10.068,-9.161Z" /></g></g><g display="none"><animate repeatCount="1" begin="0s" calcMode="discrete" dur="4s" values="none; inline; none; none" keyTimes="0; 0.232917; 0.474583; 1" attributeName="display" /><g transform="translate(128,128)"><animateTransform repeatCount="1" type="translate" attributeName="transform" dur="4s" begin="0s" calcMode="spline" values="128 128; 128 128; 128.745 128; 130.913 128; 134.232 128; 138.52 128; 143.558 128; 149.121 128; 155.001 128; 160.991 128; 166.873 128; 172.43 128; 177.468 128; 181.75 128; 185.077 128; 187.231 128; 188 128; 193.508 128; 207.812 128; 227.359 128; 248.649 128; 268.193 128; 282.458 128; 288 128; 288 128" keyTimes="0; 0.291667; 0.3; 0.308333; 0.316667; 0.325; 0.333333; 0.341667; 0.35; 0.358333; 0.366667; 0.375; 0.383333; 0.391667; 0.4; 0.408333; 0.416667; 0.425; 0.433333; 0.441667; 0.45; 0.458333; 0.466667; 0.475; 1" keySplines="0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1; 0 0 1 1" fill="freeze" /><g transform="scale(4,4) translate(-12,-12)"><g transform="matrix(1,0,0,1,12.077,12)"><path fill="#ffffff" d="M-10.068,-9.161C-10.068,-9.161,-10.076,-1.538,-10.076,-1.538C-10.077,-1.33,-9.917,-1.157,-9.71,-1.141C-9.71,-1.141,4.949,-0.001,4.949,-0.001C4.949,-0.001,-9.71,1.139,-9.71,1.139C-9.917,1.155,-10.077,1.328,-10.076,1.536C-10.076,1.536,-10.068,9.16,-10.068,9.16C-10.068,9.784,-9.412,10.19,-8.854,9.91C-8.854,9.91,9.458,0.751,9.458,0.751C10.077,0.442,10.077,-0.441,9.458,-0.751C9.458,-0.751,-8.854,-9.911,-8.854,-9.911C-9.412,-10.19,-10.068,-9.785,-10.068,-9.161Z" /></g></g></g></g><g display="none"><animate repeatCount="1" begin="0s" calcMode="discrete" dur="4s" values="none; inline; none; none" keyTimes="0; 0.449583; 0.824583; 1" attributeName="display" /><g transform="translate(128,128)"><g transform="rotate(180)"><animateTransform repeatCount="1" type="rotate" attributeName="transform" dur="4s" begin="0s" calcMode="spline" values="180; 180; 368; 356; 362; 359; 360; 360" keyTimes="0; 0.45; 0.516667; 0.558333; 0.591667; 0.616667; 0.641667; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.333 0 0.667 1; 0.167 0 0.667 1; 0.167 0 0.667 1; 0 0 1 1" fill="freeze" /><g transform="scale(1,1)"><animateTransform repeatCount="1" type="scale" attributeName="transform" dur="4s" begin="0s" calcMode="spline" values="1 1; 1 1; 2 2; 2 2; 1 1; 1 1" keyTimes="0; 0.45; 0.516667; 0.791667; 0.825; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0.167 0 0.667 1; 0.167 0 0.833 1; 0 0 1 1" fill="freeze" /><g transform="translate(-24,-24)"><g transform="matrix(1,0,0,1,24,24)"><path fill="#ffffff" d="M-15.694,3.946C-15.694,3.946,-7.057,12.69,-7.057,12.69C-6.65,13.103,-5.989,13.103,-5.582,12.69C-5.582,12.69,15.695,-8.852,15.695,-8.852C16.102,-9.264,16.102,-9.933,15.695,-10.346C15.695,-10.346,13.379,-12.691,13.379,-12.691C12.971,-13.103,12.31,-13.103,11.903,-12.691C11.903,-12.691,-6.319,5.758,-6.319,5.758C-6.319,5.758,-11.902,0.107,-11.902,0.107C-12.309,-0.306,-12.97,-0.306,-13.377,0.107C-13.377,0.107,-15.694,2.452,-15.694,2.452C-16.102,2.865,-16.102,3.533,-15.694,3.946Z"><animate repeatCount="1" attributeName="d" dur="4s" begin="0s" calcMode="spline" values="M-15.694,3.946C-15.694,3.946,-7.057,12.69,-7.057,12.69C-6.65,13.103,-5.989,13.103,-5.582,12.69C-5.582,12.69,15.695,-8.852,15.695,-8.852C16.102,-9.264,16.102,-9.933,15.695,-10.346C15.695,-10.346,13.379,-12.691,13.379,-12.691C12.971,-13.103,12.31,-13.103,11.903,-12.691C11.903,-12.691,-6.319,5.758,-6.319,5.758C-6.319,5.758,-11.902,0.107,-11.902,0.107C-12.309,-0.306,-12.97,-0.306,-13.377,0.107C-13.377,0.107,-15.694,2.452,-15.694,2.452C-16.102,2.865,-16.102,3.533,-15.694,3.946Z; M-15.694,3.946C-15.694,3.946,-7.057,12.69,-7.057,12.69C-6.65,13.103,-5.989,13.103,-5.582,12.69C-5.582,12.69,15.695,-8.852,15.695,-8.852C16.102,-9.264,16.102,-9.933,15.695,-10.346C15.695,-10.346,13.379,-12.691,13.379,-12.691C12.971,-13.103,12.31,-13.103,11.903,-12.691C11.903,-12.691,-6.319,5.758,-6.319,5.758C-6.319,5.758,-11.902,0.107,-11.902,0.107C-12.309,-0.306,-12.97,-0.306,-13.377,0.107C-13.377,0.107,-15.694,2.452,-15.694,2.452C-16.102,2.865,-16.102,3.533,-15.694,3.946Z; M-20.366,2.956C-20.366,2.956,-6.057,1.737,-6.057,1.737C-6,1.765,-6.313,1.828,-6.02,1.737C-6.02,1.737,9.133,0.57,9.133,0.57C9.126,0.547,9.375,0.781,9.445,0.638C9.445,0.638,9.441,-0.019,9.441,-0.019C9.437,-0.094,9.125,-0.156,9.09,-0.144C9.09,-0.144,-6.069,-1.633,-6.069,-1.633C-6.069,-1.633,-20.324,-2.9,-20.324,-2.9C-20.484,-2.875,-20.546,-2.813,-20.488,-2.784C-20.488,-2.784,-20.491,2.811,-20.491,2.811C-20.484,2.937,-20.734,2.937,-20.366,2.956Z; M-20.366,2.956C-20.366,2.956,-6.057,1.737,-6.057,1.737C-6,1.765,-6.313,1.828,-6.02,1.737C-6.02,1.737,9.133,0.57,9.133,0.57C9.126,0.547,9.375,0.781,9.445,0.638C9.445,0.638,9.441,-0.019,9.441,-0.019C9.437,-0.094,9.125,-0.156,9.09,-0.144C9.09,-0.144,-6.069,-1.633,-6.069,-1.633C-6.069,-1.633,-20.324,-2.9,-20.324,-2.9C-20.484,-2.875,-20.546,-2.813,-20.488,-2.784C-20.488,-2.784,-20.491,2.811,-20.491,2.811C-20.484,2.937,-20.734,2.937,-20.366,2.956Z" keyTimes="0; 0.75; 0.791667; 1" keySplines="0 0 1 1; 0.333 0 0.667 1; 0 0 1 1" fill="freeze" /></path></g></g></g></g></g></g></g></g></svg></template>
+            <h2 class="done-h" id="doneTitle">ไฟล์พร้อมแล้ว!</h2>
+            <p class="done-lead">ไฟล์เริ่มดาวน์โหลดแล้ว และเราส่งลิงก์ไปที่อีเมล<br><span class="done-mail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="doneEmail"></b></span> <span class="nb">เรียบร้อยแล้ว</span></p>
+            <!-- Download trigger only (no visible button): the file starts as soon as the form is sent. href is set by JS (FILE_URL). -->
+            <a id="dlBtn" download="eTaxGo-e-Tax-Starter-Guide.pdf" hidden></a>
+            <p class="done-edit-q">อีเมลไม่ถูกต้อง? <button type="button" class="done-edit" id="againBtn">แก้ไขแล้วส่งใหม่</button></p>
+          </div>
+      </section>
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+<script>
+(function () {
+  /* Scroll reveal (DESIGN.md F3.3) */
+  var root = document.documentElement;
+  root.classList.add('js');
+  var groups = [['.fr-stage', 0], ['.fr-card', 0], ['.fr-block', 0], ['.tx-sechead', 0], ['.fr-trust > li', 60], ['.fr-rel', 0], ['.faq-item', 30], ['.price-band__in > *', 60]];
+  var pending = [];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i * g[1], 280) + 'ms'); pending.push(el); });
+  });
+  function reveal() {
+    var line = window.innerHeight * 0.92;
+    pending = pending.filter(function (el) { if (el.getBoundingClientRect().top < line) { el.classList.add('is-in'); return false; } return true; });
+    if (!pending.length) { window.removeEventListener('scroll', reveal); window.removeEventListener('resize', reveal); }
+  }
+  window.addEventListener('scroll', reveal, { passive: true });
+  window.addEventListener('resize', reveal);
+  requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+  setTimeout(reveal, 50);
+
+  /* FAQ: one open at a time */
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.faq-item'), open = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  document.querySelectorAll('a[data-cta]').forEach(function (a) { a.addEventListener('click', function () { (window.dataLayer = window.dataLayer || []).push({ event: 'resource_cta_click', resource_id: 'etax-starter-guide', cta: a.getAttribute('data-cta') }); }); });
+
+  /* Sticky bar (below 1024): shows once the main button has scrolled above the screen */
+  var bar = document.getElementById('frBar'), main = document.getElementById('mainCta');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var on = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      bar.classList.toggle('on', on);
+      bar.querySelector('button').tabIndex = on ? 0 : -1;
+    }).observe(main);
+  }
+})();
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var form = $('frForm'), btn = $('submitBtn');
+  // The file link is given out only after a complete, sent form. TODO(dev): ideally the lead API returns this URL on success instead.
+  var FILE_URL = ''; // TODO(dev): the real PDF URL of e-Tax Starter Guide
+  var dl = window.dataLayer = window.dataLayer || [];
+  /* UI text for both languages, picked by the nearest lang (the <html> on the standalone page, the wrapper in wp/),
+     so th.html, en.html and wp/script.js share one identical script. */
+  var T = ((form.closest('[lang]') || document.documentElement).lang === 'en') ? {
+    name: 'Enter your full name', company: 'Enter your company name', emailBad: 'Check the email format', emailEmpty: 'Enter your work email',
+    phoneEmpty: 'Enter your phone number', phoneBad: 'Enter 9–10 digits starting with 0', sugA: 'Did you mean <b>', sugB: '</b>?',
+    sending: 'Sending…', submit: 'Get it free', check: function (n) { return 'Please check ' + n + (n > 1 ? ' fields' : ' field'); },
+    offline: 'You’re offline. Your details are still here, so try again once you’re connected.', sent: 'Sent. Your file is downloading.',
+    failed: 'Couldn’t send. Your details are still here, so please try again.'
+  } : {
+    name: 'กรุณากรอกชื่อ-นามสกุล', company: 'กรุณากรอกชื่อบริษัท', emailBad: 'รูปแบบอีเมลไม่ถูกต้อง', emailEmpty: 'กรุณากรอกอีเมลองค์กร',
+    phoneEmpty: 'กรุณากรอกเบอร์ติดต่อ', phoneBad: 'ใส่เบอร์ 9–10 หลัก ขึ้นต้นด้วย 0', sugA: 'หมายถึง <b>', sugB: '</b> ใช่ไหม?',
+    sending: 'กำลังส่ง…', submit: 'รับฟรีทันที', check: function (n) { return 'กรุณาตรวจสอบข้อมูล ' + n + ' ช่อง'; },
+    offline: 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต ข้อมูลที่กรอกยังอยู่ครบ ลองกดอีกครั้งเมื่อเชื่อมต่อแล้ว', sent: 'ส่งข้อมูลแล้ว ไฟล์กำลังดาวน์โหลด',
+    failed: 'ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง ข้อมูลที่กรอกยังอยู่ครบ'
+  };
+  var digits = function (s) { return (s || '').replace(/\D/g, ''); };
+
+  /* Validation: on blur, then live once a field has errored */
+  var rules = {
+    name: function (v) { return v.trim().length >= 2 ? '' : T.name; },
+    company: function (v) { return v.trim().length >= 2 ? '' : T.company; },
+    email: function (v) { v = v.trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : (v ? T.emailBad : T.emailEmpty); },
+    phone: function (v) { var d = digits(v); if (!d) return T.phoneEmpty; return /^0\d{8,9}$/.test(d) ? '' : T.phoneBad; }
+  };
+  var ORDER = ['name', 'company', 'email', 'phone'];
+  var touched = {};
+  function check(id) {
+    var el = $(id), f = el.closest('.field'), msg = rules[id](el.value || '');
+    $(id + '-e').textContent = msg;
+    f.classList.toggle('is-bad', !!msg);
+    f.classList.toggle('is-ok', !msg);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) touched[id] = true;
+    return msg;
+  }
+  ORDER.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('blur', function () { if (el.value) check(id); if (id === 'email') suggest(); });
+    el.addEventListener('input', function () { if (touched[id]) check(id); hideAlert(); });
+  });
+
+  function shake(el) {
+    if (reduce.matches) return;
+    el.classList.remove('is-shake'); void el.offsetWidth; el.classList.add('is-shake');
+    setTimeout(function () { el.classList.remove('is-shake'); }, 360);
+  }
+
+  /* Phone auto-format 08X-XXX-XXXX (mobile) / 02-XXX-XXXX (landline) */
+  var phone = $('phone');
+  phone.addEventListener('input', function () {
+    var d = digits(phone.value).slice(0, 10);
+    if (/^0[2-57]/.test(d)) phone.value = d.length > 5 ? d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5, 9) : d.length > 2 ? d.slice(0, 2) + '-' + d.slice(2) : d;
+    else phone.value = d.length > 6 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+  });
+
+  /* Email typo suggestion */
+  var email = $('email'), sug = $('emailSug');
+  var FIX = { 'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','yahoo.co':'yahoo.com' };
+  function suggest() {
+    var v = email.value.trim(), at = v.lastIndexOf('@'), dom = at > 0 ? v.slice(at + 1).toLowerCase() : '';
+    if (FIX[dom]) { var s = v.slice(0, at + 1) + FIX[dom]; sug.dataset.value = s; sug.innerHTML = T.sugA + s.replace(/</g, '&lt;') + T.sugB; sug.hidden = false; }
+    else sug.hidden = true;
+  }
+  sug.addEventListener('click', function () { email.value = sug.dataset.value; sug.hidden = true; check('email'); email.focus(); });
+
+  /* Alert + busy */
+  function showAlert(t) { $('formAlertText').textContent = t; $('formAlert').hidden = false; }
+  function hideAlert() { $('formAlert').hidden = true; }
+  function setBusy(on) {
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+    form.setAttribute('aria-busy', on ? 'true' : 'false');
+    $('submitLbl').textContent = on ? T.sending : T.submit;
+    form.querySelector('.fields').inert = on;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    hideAlert();
+    var bad = ORDER.filter(function (id) { return check(id); });
+    if (bad.length) {
+      bad.forEach(function (id) { shake($(id).closest('.field')); });
+      var first = $(bad[0]);
+      first.focus({ preventScroll: true });
+      first.closest('.field').scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
+      $('status').textContent = T.check(bad.length);
+      return;
+    }
+    if (!navigator.onLine) { showAlert(T.offline); return; }
+    setBusy(true);
+    // TODO(dev): POST name, company, email, phone, gdpr to the lead form endpoint.
+    //   success → setBusy(false); showDone();
+    //   failure → setBusy(false); showAlert(T.failed);
+    dl.push({ event: 'generate_lead', resource_id: 'etax-starter-guide', resource_name: 'e-Tax Starter Guide' });
+    setTimeout(function () { setBusy(false); showDone(); }, 1000);
+  });
+
+  /* View swap: crossfade out → in; focus follows the new view */
+  function swap(from, to, after) {
+    if (reduce.matches) { from.hidden = true; from.classList.add('is-out'); to.hidden = false; to.classList.remove('is-out'); after(); return; }
+    from.classList.add('is-out');
+    setTimeout(function () {
+      from.hidden = true; to.hidden = false;
+      void to.offsetWidth;
+      to.classList.remove('is-out'); after();
+    }, 200);
+  }
+  function showDone() {
+    $('doneEmail').textContent = email.value.trim();
+    if (FILE_URL) $('dlBtn').href = FILE_URL;
+    $('dlg').setAttribute('aria-labelledby', 'doneTitle');
+    swap($('viewForm'), $('viewDone'), function () { playSent(); $('viewDone').focus({ preventScroll: true }); $('status').textContent = T.sent; });
+    // Start the download straight away (no second click); the emailed link is the backup if a browser blocks it.
+    if (FILE_URL) { $('dlBtn').click(); dl.push({ event: 'resource_download', resource_id: 'etax-starter-guide' }); }
+  }
+  /* Sent animation (same asset and timing as the webinar page): a fresh copy is inserted on every reveal so its
+     clock starts at 0, then frozen at 2.9s on the white check. Reduced motion: that frame straight away. */
+  var sentSlot = $('sentSlot'), sentTpl = $('sentTpl'), SENT_END = 2.9, sentTimer;
+  function playSent() {
+    cancelAnimationFrame(sentTimer);
+    sentSlot.innerHTML = '';
+    sentSlot.appendChild(sentTpl.content.cloneNode(true));
+    var svg = sentSlot.querySelector('svg');
+    function hold() { svg.pauseAnimations(); svg.setCurrentTime(SENT_END); }
+    if (reduce.matches) { hold(); return; }
+    // Freeze on the SVG's own clock, not a wall-clock timeout: if the tab is in the background the SMIL
+    // clock stalls while timers still fire, which would freeze it on the first frame (the arrow).
+    (function tick() { if (svg.getCurrentTime() >= SENT_END) hold(); else sentTimer = requestAnimationFrame(tick); })();
+  }
+  /* Wrong email → back to the filled form, email selected, ready to resend */
+  $('againBtn').addEventListener('click', function () {
+    $('dlBtn').removeAttribute('href');
+    $('dlg').setAttribute('aria-labelledby', 'formTitle');
+    swap($('viewDone'), $('viewForm'), function () { email.focus(); email.select(); });
+  });
+})();
+/* Modal open/close + bottom-sheet drag */
+(function () {
+  var dlg = document.getElementById('dlg'), opener = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function open(btn) {
+    opener = btn; dlg.showModal(); document.documentElement.classList.add('is-locked'); document.documentElement.style.overflow = 'hidden'; /* inline too: wp/ drops html rules */
+    void dlg.offsetWidth; dlg.classList.add('is-open'); // reflow first so the transition runs (rAF can stall in background tabs)
+    var n = document.getElementById('name'); if (n && !document.getElementById('viewForm').hidden) n.focus();
+  }
+  function close() {
+    dlg.classList.remove('is-open');
+    setTimeout(function () { dlg.close(); }, reduce.matches ? 0 : (sheet.matches ? 360 : 300));
+  }
+  dlg.addEventListener('close', function () {
+    dlg.classList.remove('is-open', 'is-dragging'); dlg.style.transform = ''; dlg.style.transition = '';
+    document.documentElement.classList.remove('is-locked'); document.documentElement.style.overflow = ''; if (opener) opener.focus();
+  });
+
+  /* Drag down to close (bottom sheet, phones only). The sheet follows the finger with no easing;
+     on release it closes past 25% of its height (max 120px) or on a quick flick, otherwise it springs back. */
+  var sheet = window.matchMedia('(max-width: 639px)'), drag = null;
+  function zone(t) { return t.closest('.rdlg-grab') || (t.closest('.fr-form-h') && dlg.scrollTop === 0); }
+  dlg.addEventListener('pointerdown', function (e) {
+    if (!sheet.matches || e.button !== 0 || !zone(e.target)) return;
+    drag = { id: e.pointerId, y0: e.clientY, y: e.clientY, t: e.timeStamp, v: 0 };
+    try { dlg.setPointerCapture(e.pointerId); } catch (_) {} dlg.classList.add('is-dragging');
+  });
+  dlg.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dt = Math.max(1, e.timeStamp - drag.t);
+    drag.v = (e.clientY - drag.y) / dt; drag.y = e.clientY; drag.t = e.timeStamp;
+    var dy = e.clientY - drag.y0;
+    dlg.style.transform = 'translateY(' + (dy > 0 ? dy : dy / 6) + 'px)'; // resist dragging up
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dy = e.clientY - drag.y0, v = drag.v; drag = null;
+    dlg.classList.remove('is-dragging');
+    if (dy > Math.min(120, dlg.offsetHeight * 0.25) || (v > 0.5 && dy > 16)) {
+      dlg.style.transition = reduce.matches ? 'none' : 'transform .22s var(--ease-move)';
+      dlg.style.transform = 'translateY(' + dlg.offsetHeight + 'px)';
+      setTimeout(function () { dlg.close(); }, reduce.matches ? 0 : 220);
+    } else {
+      dlg.style.transition = 'transform .22s var(--ease-enter)'; dlg.style.transform = '';
+      setTimeout(function () { dlg.style.transition = ''; }, 220);
+    }
+  }
+  dlg.addEventListener('pointerup', endDrag);
+  dlg.addEventListener('pointercancel', endDrag);
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  document.getElementById('dlgClose').addEventListener('click', close);
+  document.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { (window.dataLayer = window.dataLayer || []).push({ event: 'resource_form_open', resource_id: 'etax-starter-guide', cta: b.getAttribute('data-open') }); open(b); }); });
+})();
+</script>
+</body>
+</html>
