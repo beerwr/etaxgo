@@ -51,5 +51,21 @@
       "en"
     ],
     "strip": []
+  },
+  "etaxgo-free-resource-vat-guide": {
+    "wrapper": ".efv-page",
+    "prefix": "efv",
+    "langs": [
+      "th"
+    ],
+    "strip": []
+  },
+  "etaxgo-free-resource-e-tax-starter-guide": {
+    "wrapper": ".efs-page",
+    "prefix": "efs",
+    "langs": [
+      "th"
+    ],
+    "strip": []
   }
 }
