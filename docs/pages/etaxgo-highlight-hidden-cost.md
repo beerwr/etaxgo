@@ -1,5 +1,7 @@
 # eTaxGo hidden cost landing page
 
+Status: review (user, 2026-12-10)
+
 ## Rebuild from the full Artifact (2026-11-27)
 
 The first two builds missed most of the Artifact: its sections fade in on scroll and its audience tabs render on click, so the earlier read saw only the hero, the calculator note, and the online-store tab. The page was rebuilt after scrolling the whole Artifact and opening every tab.

@@ -1,5 +1,7 @@
 # eTaxGo home page
 
+Status: review (user, 2026-12-10)
+
 ## First build (2026-12-02)
 
 - **Content source:** Claude Artifact "eTaxGo Website Redesign" (`claude.ai/artifact/MGNDbDvEGP9tHtK3JQByTA`), its `#home` view. The user asked for three separate pages from it: home (this page), [service](etaxgo-service.md) and [benefit](etaxgo-benefit.md) (user, 2026-12-02: "จาก artifact นี้ เราจะ build ใหม่ 3 page แยกกัน").

@@ -1,5 +1,7 @@
 # etaxgo-free-resource-e-tax-starter-guide — Free Resource: e-Tax Starter Guide
 
+Status: review (user, 2026-12-10)
+
 `website/pages/etaxgo-free-resource-e-tax-starter-guide/th.html` (TH only, no EN by decision: see "No EN" in the VAT guide note). Built 2026-12-09 on branch `etaxgo-landing-pages`.
 
 - **Planned live path:** `https://www.etaxgo.com/free-resource/e-tax-starter-guide/` (canonical, from the source Artifact).

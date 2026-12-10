@@ -1,5 +1,7 @@
 # eTaxGo Service Provider page
 
+Status: review (user, 2026-12-10)
+
 ## First build (2026-12-08)
 
 - **Content source:** Claude Artifact "eTaxGo Website Redesign", its `#service-provider` view (user, 2026-12-08: "ใน artifact น่าจะมี service provider page ด้วย build หน่อย"). The shared decisions (design source, shared CSS block, no navbar and no footer, sheets, radius) are in the [home note](etaxgo-home.md).
