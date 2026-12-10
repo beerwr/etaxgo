@@ -13,6 +13,12 @@ npx serve -p 3940 website
 - `http://localhost:3940/`: review gallery (the same page is the deployed root)
 - `http://localhost:3940/dev`: dev view with Dev Resources (Design Library, `CLAUDE.md`, `pages.json`) and the files behind every page
 
+Enable the git hooks once per clone (commit-message checks, and a push blocked until dead CSS is cleaned):
+
+```bash
+git config core.hooksPath tools/git-hooks
+```
+
 ## Repo layout
 
 ```
@@ -26,8 +32,12 @@ website/                deployed as-is by Vercel
   asset/                images, one folder per page; index-thumbs/ for gallery thumbnails
   fonts/                Gofive .woff2
 docs/pages/             decisions about each page
-docs/guides/            how-to guides (images, handoff, WordPress)
-tools/                  Python helpers (thumbnails, handoff checks, contrast, WordPress export)
+docs/guides/            how-to guides (content to page, images, handoff, WordPress)
+docs/review-log.md      issues QA missed, and the checks they became
+brief/                  content briefs as received
+tools/                  Python helpers (thumbnails, handoff checks, contrast, dead CSS, WordPress export)
+tools/git-hooks/        commit-msg and pre-push hooks
+.claude/                agents and workflows for the content-to-page flow
 .github/workflows/      thumbs.yml: refreshes gallery thumbnails
 ```
 

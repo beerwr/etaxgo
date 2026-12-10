@@ -13,6 +13,8 @@ Never copy a rule into a second file: link to its home. If two files disagree, t
 | Components, global design rules (Foundation F1–F4, Components C1–C7) | `DESIGN.md` (live: Design Library `website/pages/design-system/index.html`) |
 | A decision about one page, or a page exception | `docs/pages/<page-folder>.md` |
 | A procedure for one kind of task | `docs/guides/*.md` |
+| What a hand-off note (PR body) holds | `.github/pull_request_template.md` |
+| Issues the QA loop missed, and the checks they became | `docs/review-log.md` |
 
 ## Read first
 
@@ -20,6 +22,7 @@ Never copy a rule into a second file: link to its home. If two files disagree, t
 |---------------|------|
 | Building or styling anything | `DESIGN.md`: the Foundation section before any size, colour, gap or motion; the component section before using one |
 | Editing or reviewing a page | `docs/pages/<page-folder>.md` if it exists |
+| Receiving a content brief, building a new page, or deciding what a commit includes | `docs/guides/content-to-page.md` (stages, gates, save vs final) |
 | Exporting, converting, naming or placing an image | `docs/guides/images-and-assets.md` |
 | Handing off (EN build/sync, `wp/`, commit, "ready for dev") | `docs/guides/handoff-review.md` (mandatory), then `python3 tools/handoff-check.py <page-folder>` |
 | Generating or changing a `wp/` folder | `docs/guides/wordpress-handoff.md`, then `python3 tools/wp-handoff.py <page-folder>` |
@@ -28,21 +31,24 @@ Large files: never read them whole. `grep -n '<class or id>' <file> | cut -c1-20
 
 **Image rules that always apply:** production images are WebP (favicon and self-contained dev-handoff SVGs excepted). Export from Figma at 3× and save under `asset/`. Never ship a Figma URL (search `figma-alpha-api` before a commit).
 
-**Context budget:** this file loads every session. Keep it under 40 KB (`python3 tools/context-check.py`). No `CLAUDE.md` in subfolders, no notes in `website/` (deployed publicly).
+**Context budget:** this file loads every session. Keep it under 40 KB (`python3 tools/context-check.py`). No `CLAUDE.md` in subfolders and nothing under `.claude/rules/` (both load automatically; a git worktree inside the repo brings its own `CLAUDE.md`, so remove it once merged). No notes in `website/` (deployed publicly).
 
 ---
 
 ## How we work
 
-1. **Record a decision immediately, in its home**, in the same turn, in English.
+1. **Record a decision immediately, in its home**, in the same turn. Don't ask first and don't filter by importance. Write every record in English, including skills, agents (`.claude/agents/`) and workflows (`.claude/workflows/`); Thai only where it is data (trigger phrases, the user's quoted words, copy that ships as written).
 2. **A changed rule is overwritten in place**, never appended as a second version.
 3. **Raise a conflict with an existing rule immediately.** Never decide it silently.
 4. **TH is the source of truth while iterating.** Edit `th.html` only; don't build `en.html` or `wp/` until the user asks, then port in one pass and check parity.
-5. **Commit or push only when the user says "commit" or "push".**
+5. **Commit or push only when the user says "commit" or "push".** "โอเค", "ผ่าน", "เสร็จ" and finishing a build or review are not commit requests. Hooks: `git config core.hooksPath tools/git-hooks` once per clone (`commit-msg` checks the save/final rules, `pre-push` blocks dead CSS and debug leftovers).
 6. **No fake product UI.** Use icons, an illustration, or a real export.
 7. **"Like page X" means copy X's real values**, and show a screenshot of X next to ours.
 8. **Never change brand colours to pass contrast.** Report the ratio; the user decides.
-9. **Check every state yourself before showing anything** (320, 390, 640, 768, 1024, 1440: default, hover, focus, no overflow, no orphans), then attach screenshots.
+9. **Check every state yourself before showing anything** (320, 390, 640, 768, 1024, 1440: default, hover, selected, keyboard focus with the ring not clipped, no overflow, no orphans, no lone item on a second row), then attach screenshots.
+10. **"…ไหม" proposing an action is a request.** Do it; if you disagree, ask with buttons. Never record an idea as rejected unless the user rejected it.
+11. **Say before adding anything the brief and `DESIGN.md` don't ask for** (decoration, an illustration, a colour off the system). List it in the wrap-up under "added by me".
+12. **Agree the target only where no existing pattern fits.** A section that maps to a `DESIGN.md` component or a pattern on a built page: pick it and report the choice. A section with no pattern, a new layout, or a redesign the user asked to see options for: offer 2–3 directions, each with a reference and a pass criterion, and build it only after the user picks.
 
 ## Brand
 
@@ -88,8 +94,11 @@ website/                         deployed (Vercel outputDirectory)
   fonts/                         Gofive .woff2 (4 weights)
   preview-fonts.css              local preview of Thrive font families (never paste into Thrive)
   legacy/                        old files, not used in production
-docs/pages/  docs/guides/        notes (not deployed)
-tools/                           handoff-check, contrast-check, context-check, index-thumbs, inline-icons, wp-handoff (+ wp-pages.json)
+docs/pages/  docs/guides/        notes (not deployed); docs/review-log.md (QA misses)
+brief/                           content briefs as received (not deployed)
+tools/                           handoff-check, contrast-check, clean-css, context-check, index-thumbs, inline-icons, wp-handoff (+ wp-pages.json)
+tools/git-hooks/                 commit-msg, pre-push (enable: git config core.hooksPath tools/git-hooks)
+.claude/agents/  .claude/workflows/   content-checker, visual-planner; content-to-page, qa-loop, page-review (run only when the user asks)
 ```
 
 **Page folders:** `etaxgo-home`, `etaxgo-features-<name>`, `etaxgo-highlight-<name>`, `etaxgo-pricing`, … (same scheme as empeo). Assets: `asset/<page-folder>-page/`, flat, no `th/` `en/` subfolders. From a page: `../../asset/<page-folder>-page/hero-visual-01.webp`.

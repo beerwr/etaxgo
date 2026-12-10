@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""pre-push hook: enforces "3. Clean out dead code" in docs/guides/handoff-review.md.
+
+Enabled with the other hooks:  git config core.hooksPath tools/git-hooks
+Skip in an emergency:          git push --no-verify   (say why in the PR)
+
+For every page whose th.html, en.html or wp/ changed in the commits being pushed:
+Blocks the push (exit 1):
+  - dead CSS: a class no markup or script of the page uses, or an unused @keyframes
+    (tools/clean-css.py; fix with: python3 tools/clean-css.py <page> --apply)
+  - debug leftovers: console.log, outline: red, TODO/FIXME   (handoff-check)
+Warns only:
+  - files in the page's asset folder that nothing references (ask the user before deleting)
+
+Checks the working tree, so commit the fixes before pushing again.
+Test without pushing:  python3 tools/git-hooks/pre-push --test <page-folder> ...
+"""
+import pathlib, re, subprocess, sys
+
+ROOT = pathlib.Path(subprocess.run(["git", "rev-parse", "--show-toplevel"],
+                                   capture_output=True, text=True).stdout.strip() or ".")
+PAGE_RE = re.compile(r"^website/pages/([^/]+)/(th\.html|en\.html|wp/)")
+SKIP = {"design-system"}
+ZERO = "0" * 40
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, cwd=ROOT).stdout
+
+
+def changed_pages():
+    files = set()
+    for line in sys.stdin.read().splitlines():
+        parts = line.split()
+        if len(parts) != 4 or parts[1] == ZERO:          # deleting a branch
+            continue
+        local, remote = parts[1], parts[3]
+        if remote == ZERO:                                # new branch: compare with main
+            base = git("merge-base", local, "origin/main").strip() or git("merge-base", local, "main").strip()
+            rng = f"{base}..{local}" if base else local
+        else:
+            rng = f"{remote}..{local}"
+        files |= set(git("diff", "--name-only", rng).split())
+    return sorted({m.group(1) for f in files if (m := PAGE_RE.match(f)) and m.group(1) not in SKIP})
+
+
+def main():
+    pages = sys.argv[2:] if len(sys.argv) > 1 and sys.argv[1] == "--test" else changed_pages()
+    if not pages:
+        return 0
+    errors, warns = [], []
+    for page in pages:
+        if not (ROOT / "website/pages" / page).is_dir():
+            continue
+        cc = subprocess.run([sys.executable, str(ROOT / "tools/clean-css.py"), page],
+                            capture_output=True, text=True, cwd=ROOT)
+        if cc.returncode:
+            first = next((l for l in cc.stdout.splitlines() if l.startswith("⚠")), "dead CSS")
+            errors.append(f"{first.lstrip('⚠️ ').strip()}\n      fix: python3 tools/clean-css.py {page} --apply")
+        hc = subprocess.run([sys.executable, str(ROOT / "tools/handoff-check.py"), page, "--no-browser", "--lang", "all"],
+                            capture_output=True, text=True, cwd=ROOT).stdout
+        for l in hc.splitlines():
+            if "debug leftovers" in l:
+                errors.append(f"{page}: {l.strip().lstrip('⚠️ ').strip()}")
+            elif "not referenced" in l:
+                warns.append(f"{page}: {l.strip().lstrip('⚠️ ').strip()[:140]}")
+    for w in warns:
+        print(f"pre-push ⚠️  {w}")
+    if errors:
+        print("\npre-push ❌ clean code before push (docs/guides/handoff-review.md, section 3):")
+        for e in errors:
+            print(f"  - {e}")
+        print("\nCommit the fixes, then push again. Emergency only: git push --no-verify")
+        return 1
+    print(f"pre-push ✅ clean code: {', '.join(pages)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

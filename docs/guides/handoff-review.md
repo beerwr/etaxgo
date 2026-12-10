@@ -15,7 +15,7 @@ When the user asks for EN and `wp/` on a finished TH page, do it in one pass, in
 
 ## Handoff Code Review (mandatory before every handoff)
 
-**Rule (user, 2026-10-22):** before a page is handed off (EN build/sync, `wp/` generation, commit/PR, or "ready for dev"), re-check the code yourself. (Running this review does not itself authorise a commit — see rule 6 in *How to Handle Design Decisions* in root CLAUDE.md.) **Hand off with zero known bugs, optimised code and no dead code.** Never hand off on "probably fine": check every item below and report the result. If something can't be fixed, list it as a known issue in the handoff message instead of hiding it.
+**Rule (user, 2026-10-22):** before a page is handed off (EN build/sync, `wp/` generation, commit/PR, or "ready for dev"), re-check the code yourself. (Running this review does not itself authorise a commit: rule 5 in *How we work*, root CLAUDE.md.) **Hand off with zero known bugs, optimised code and no dead code.** Never hand off on "probably fine": check every item below and report the result. If something can't be fixed, list it as a known issue in the handoff message instead of hiding it.
 
 **Run the checker first:** `python3 tools/handoff-check.py <page-folder>` (e.g. `etaxgo-404`; add `--no-browser` for static checks only, `--lang th|en`, `--widths 1440,375`). It automates most of sections 1–3 below: CSS brace and `<div>` balance, Figma URLs, `.png`/`.jpg` references, missing files, `<img>` alt/width/height, one `<h1>` and no skipped levels, unused keyframes and CSS classes, the reduced-motion path, debug leftovers, TH/EN `<style>` parity and Thai text left in EN, unused files in the asset folder, and — in headless Chromium (Playwright) at 1440/1024/768/375/320 — console errors, 404s, sideways scroll, unlabelled icon-only controls, orphans (including inside each forced `<br>` line) and mid-word line breaks. Exit code 1 means errors. It only reports; it never edits or commits. **Still check by hand:** interactions with real clicks, nothing escaping its card, the scroll/IntersectionObserver fallback, image sizes vs display size, and duplicate CSS rules. Known limits: a mid-word split the Thai dictionary also misses (e.g. "คลา / วด์") is not flagged; "unused CSS class" can be a false positive for a class built from a string in JS.
 
@@ -54,13 +54,14 @@ When the user asks for EN and `wp/` on a finished TH page, do it in one pass, in
 - **TH/EN `<style>` blocks** are byte-identical, or the differences are documented.
 - **`wp/`** is regenerated from the standalone pages by its script, never patched by hand.
 
-**3. Clean out dead code**
+**3. Clean out dead code** (no dead code ships: the `pre-push` hook in `tools/git-hooks/` blocks a push until this is clean)
+- **Dead CSS:** `python3 tools/clean-css.py <page-folder>` lists it (dry run); `--apply` removes it from TH, EN and `wp/` at once, so parity holds. It keeps `.nb` and the `.br-*` utilities, and never removes a class only `wp/` CSS defines.
 - **Delete:**
   - CSS selectors that match nothing on the page.
   - Unused keyframes.
   - JS for removed sections or elements.
   - Commented-out markup, unless the comment is a restore note recorded in the page notes (`docs/pages/<page>.md`).
-- **Remove debug leftovers:** `console.log`, test overlays, `outline:1px solid red`, temporary inline styles, and `TODO`s that are already done.
+- **Remove debug leftovers:** `console.log`, test overlays, `outline:1px solid red`, temporary inline styles, and `TODO`s that are already done. **`TODO(dev): …` is allowed** (user, 2026-12-10): it marks work left for the WordPress developer (real file URL, lead-form endpoint, tracking tags), so it stays in the page and in `wp/`. List each one under "Known issues still open" in the hand-off note. Any other `TODO` or `FIXME` blocks the push.
 - **Unused assets:** list files in the page's asset folder that nothing references any more, then ask the user before deleting them. Some are kept on purpose, so check `docs/pages/<page>.md`.
 
 **4. Report**
