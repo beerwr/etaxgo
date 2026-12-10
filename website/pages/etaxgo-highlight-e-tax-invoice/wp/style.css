@@ -100,9 +100,6 @@
 .eti-page .tx-btn--secondary { background:var(--c-surface); color:var(--c-text) !important; border-color:var(--c-border) }
 .eti-page .tx-btn--secondary:hover { background:var(--c-bg-subtle); border-color:var(--c-border-strong) }
 .eti-page .tx-btn--secondary:active { background:var(--c-bg-sunk) }
-.eti-page .tx-btn--ghost { background:transparent; color:var(--c-text-2) !important }
-.eti-page .tx-btn--ghost:hover { background:var(--c-bg-sunk); color:var(--c-text) !important }
-.eti-page .tx-btn--icon { width:var(--h); padding:0 !important }
 .eti-page .tx-btn:focus-visible { outline:var(--focus-ring); outline-offset:var(--focus-offset) }
 .eti-page .tx-btn.is-loading { color:transparent !important; pointer-events:none }
 .eti-page .tx-btn.is-loading .ic { visibility:hidden }
@@ -128,8 +125,8 @@
 .eti-page textarea.tx-input { height:auto; min-height:96px; padding:12px 16px !important; resize:vertical }
 .eti-page .tx-input::placeholder { color:var(--c-text-muted) !important; transition:opacity var(--dur-base) var(--ease-out) }
 .eti-page .tx-field:not(:focus-within) .tx-input::placeholder { opacity:0 }
-.eti-page .tx-input:hover, .eti-page .tx-input.is-hover { border-color:var(--c-border-strong) }
-.eti-page input.tx-input:focus, .eti-page textarea.tx-input:focus, .eti-page .tx-dd__btn:focus-visible, .eti-page .tx-dd__btn[aria-expanded="true"], .eti-page .tx-input.is-focus { outline:none; border-color:var(--c-accent); box-shadow:0 0 0 .5px var(--c-accent) }
+.eti-page .tx-input:hover { border-color:var(--c-border-strong) }
+.eti-page input.tx-input:focus, .eti-page textarea.tx-input:focus, .eti-page .tx-dd__btn:focus-visible, .eti-page .tx-dd__btn[aria-expanded="true"] { outline:none; border-color:var(--c-accent); box-shadow:0 0 0 .5px var(--c-accent) }
 .eti-page .tx-input[aria-invalid="true"] { border-color:var(--c-danger); box-shadow:0 0 0 .5px var(--c-danger) }
 .eti-page .tx-input:disabled { background:var(--c-bg-sunk); color:var(--c-text-disabled) !important; cursor:not-allowed }
 .eti-page .tx-input--num { font-variant-numeric:tabular-nums; letter-spacing:.02em }
@@ -603,7 +600,7 @@
   .eti-page .cta__btns { width:100%; margin-top:28px !important }
   .eti-page .cta__trust { flex-direction:column; align-items:flex-start; width:fit-content; margin-top:32px !important; padding:24px 8px 0 !important }
 }
-.eti-page .lead__terms a, .eti-page .tx-sechead p .tx-link, .eti-page .faq-more .tx-link { display:inline-block; padding-block:10px !important; margin-block:-10px !important }
+.eti-page .lead__terms a, .eti-page .tx-sechead p .tx-link { display:inline-block; padding-block:10px !important; margin-block:-10px !important }
 @media (max-width:639px) {
   .eti-page .stats__list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px }
   .eti-page .stats__item b { font-size:40px !important; line-height:48px !important }
