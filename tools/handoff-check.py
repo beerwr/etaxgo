@@ -226,7 +226,8 @@ def check_css(r, name, html):
         leftovers.append("console.log")
     if re.search(r"outline\s*:\s*\d+px\s+solid\s+red", css):
         leftovers.append("outline: red")
-    if re.search(r"\b(TODO|FIXME)\b", markup + js):
+    # TODO(dev): is a hand-off note for the WordPress developer, not a leftover (handoff-review.md, section 3)
+    if re.search(r"\b(TODO(?!\(dev\):)|FIXME)\b", markup + js):
         leftovers.append("TODO/FIXME")
     if leftovers:
         r.warn(f"debug leftovers: {', '.join(leftovers)}")

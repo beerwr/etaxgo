@@ -1,5 +1,7 @@
 # eTaxGo benefit page
 
+Status: review (user, 2026-12-10)
+
 ## First build (2026-12-02)
 
 - **Content source:** Claude Artifact "eTaxGo Website Redesign", its `#benefit` view. Built together with the [home](etaxgo-home.md) and [service](etaxgo-service.md) pages. Read the home note for the shared decisions: design source, the shared CSS block, no navbar and no footer,

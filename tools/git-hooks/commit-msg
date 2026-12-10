@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""commit-msg hook: enforces docs/guides/content-to-page.md, stage 8 (Save or final).
+
+Enable once per clone:  git config core.hooksPath tools/git-hooks
+Skip in an emergency:   git commit --no-verify   (say why in the message)
+
+Blocks the commit (exit 1):
+  - a staged line adds a Figma asset URL (figma-alpha-api); CLAUDE.md, Image rules
+Warns only (the commit goes through):
+  - the first line isn't "<Page name>: <what changed>"               (stage 8)
+  - a page's note is missing, or has no `Status:` line            (stage 1)
+  - Status before `final` but en.html or wp/ is staged             (stage 8: a save is TH only)
+  - Status before `final` and the message doesn't start with WIP   (stage 8)
+  - Status `final`, TH staged, EN missing (page has EN in pages.json) (stage 8: EN + wp/ together)
+  - a changed page has no entry in website/pages.json               (CLAUDE.md, Deploy checklist 1)
+  - `handoff-check --no-browser` finds errors                      (stage 8: report, don't block)
+
+Test without committing:
+  python3 tools/git-hooks/commit-msg --test "WIP x: msg" website/pages/<p>/th.html ...
+"""
+import json, pathlib, re, subprocess, sys
+
+ROOT = pathlib.Path(subprocess.run(["git", "rev-parse", "--show-toplevel"],
+                                   capture_output=True, text=True).stdout.strip() or ".")
+PAGE_RE = re.compile(r"^website/pages/([^/]+)/(th\.html|en\.html|wp/.*)$")
+SKIP_PAGES = {"design-system"}
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, cwd=ROOT).stdout
+
+def main():
+    test = len(sys.argv) > 1 and sys.argv[1] == "--test"
+    if test:
+        msg, files = sys.argv[2], sys.argv[3:]
+        added = []
+        for f in files:
+            p = ROOT / f
+            if p.is_file():
+                added += [(f, l) for l in p.read_text(errors="ignore").splitlines()]
+        read = lambda f: (ROOT / f).read_text(errors="ignore") if (ROOT / f).is_file() else ""
+    else:
+        msg = pathlib.Path(sys.argv[1]).read_text(errors="ignore")
+        files = git("diff", "--cached", "--name-only", "--diff-filter=ACMR").split()
+        added, cur = [], None
+        for l in git("diff", "--cached", "-U0", "--no-color").splitlines():
+            if l.startswith("+++ b/"):
+                cur = l[6:]
+            elif l.startswith("+") and not l.startswith("+++"):
+                added.append((cur, l[1:]))
+        read = lambda f: git("show", f":{f}")
+    msg_first = next((l for l in msg.splitlines() if l.strip() and not l.startswith("#")), "")
+
+    errors, warns = [], []
+
+    # 0. message format (stage 8): "<Page name>: <what changed>" or "WIP <page-folder>: ..."
+    if not msg_first.startswith(("Merge ", "Revert ")) and not re.match(r"^(WIP )?[^:]{2,60}: \S", msg_first):
+        warns.append(f"message: first line should be '<Page name>: <what changed>' (stage 8). Got: {msg_first[:60]!r}")
+
+    # 1. Figma asset URLs: block
+    for f, l in added:
+        if "figma-alpha-api" in l and not f.startswith("tools/git-hooks/"):
+            errors.append(f"{f}: Figma asset URL (figma-alpha-api). Export the image at 3x and save it under asset/ (docs/guides/images-and-assets.md).")
+
+    # 2. pages in this commit
+    pages = {}
+    for f in files:
+        m = PAGE_RE.match(f)
+        if m and m.group(1) not in SKIP_PAGES:
+            pages.setdefault(m.group(1), set()).add(m.group(2).split("/")[0])
+
+    try:
+        gallery = json.loads(read("website/pages.json") or "[]")
+    except ValueError:
+        gallery = []
+        warns.append("website/pages.json is not valid JSON.")
+    def entry(page):
+        return next((e for e in gallery if f"/pages/{page}/" in f"{e.get('th')}{e.get('en')}"), None)
+    for page, parts in sorted(pages.items()):
+        note = ROOT / "docs/pages" / f"{page}.md"
+        status = None
+        if note.is_file():
+            m = re.search(r"^\W*Status\W*:\W*([a-z-]+)", note.read_text(errors="ignore"), re.M | re.I)
+            status = m and m.group(1).lower()
+        if not note.is_file():
+            warns.append(f"{page}: no page note (docs/pages/{page}.md). Ask the user once if the page is finished, then create the note with a Status: line.")
+        elif not status:
+            warns.append(f"{page}: page note has no Status: line. Ask the user once if the page is finished and write it (guide, stage 1).")
+        elif status != "final" and status != "handed-off":
+            if parts & {"en.html", "wp"}:
+                warns.append(f"{page}: Status is '{status}' but en.html or wp/ is staged. A save commits TH only (stage 8).")
+            if not msg_first.startswith("WIP"):
+                warns.append(f"{page}: Status is '{status}', so this is a save: start the message with 'WIP {page}:' (stage 8).")
+        elif status == "final" and "th.html" in parts and "en.html" not in parts and (entry(page) or {}).get("en"):
+            warns.append(f"{page}: Status is final but en.html isn't staged. Was 'Build EN and wp/ now?' asked (stage 8)?")
+
+        if gallery and entry(page) is None:
+            warns.append(f"{page}: no entry in website/pages.json (stage 5, new page).")
+
+    # 3. handoff-check, static only: report, don't block
+    for page, parts in sorted(pages.items()):
+        lang = "all" if "en.html" in parts else "th"
+        out = subprocess.run([sys.executable, "tools/handoff-check.py", page, "--lang", lang, "--no-browser"],
+                             capture_output=True, text=True, cwd=ROOT).stdout
+        m = re.search(r"Result: (\d+) error", out)
+        if m and m.group(1) != "0":
+            bad = [l.strip() for l in out.splitlines() if "❌" in l][:5]
+            warns.append(f"{page}: handoff-check --no-browser found {m.group(1)} error(s): " + " | ".join(bad))
+
+    if warns:
+        print("\n⚠️  commit-msg hook warnings (commit continues):", file=sys.stderr)
+        for w in warns:
+            print(f"   - {w}", file=sys.stderr)
+    if errors:
+        print("\n❌ commit blocked by tools/git-hooks/commit-msg:", file=sys.stderr)
+        for e in errors:
+            print(f"   - {e}", file=sys.stderr)
+        return 1
+    if test:
+        print("✅ would commit" + (" with warnings" if warns else ""), file=sys.stderr)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

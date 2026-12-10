@@ -257,9 +257,6 @@ p,li,dd{text-wrap:pretty}
 .tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
 .tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
 .tx-btn--secondary:active{background:var(--c-bg-sunk)}
-.tx-btn--ghost{background:transparent;color:var(--c-text-2)}
-.tx-btn--ghost:hover{background:var(--c-bg-sunk);color:var(--c-text)}
-.tx-btn--icon{width:var(--h);padding:0}
 .tx-btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 .tx-btn.is-loading{color:transparent;pointer-events:none}
 .tx-btn.is-loading .ic{visibility:hidden}
@@ -294,8 +291,8 @@ p,li,dd{text-wrap:pretty}
 textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
 .tx-input::placeholder{color:var(--c-text-muted);transition:opacity var(--dur-base) var(--ease-out)}
 .tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
-.tx-input:hover,.tx-input.is-hover{border-color:var(--c-border-strong)}
-input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__btn[aria-expanded="true"],.tx-input.is-focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
+.tx-input:hover{border-color:var(--c-border-strong)}
+input.tx-input:focus, textarea.tx-input:focus, .tx-dd__btn:focus-visible, .tx-dd__btn[aria-expanded="true"]{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
 .tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
 .tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
 .tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
@@ -853,7 +850,7 @@ input.tx-input:focus,textarea.tx-input:focus,.tx-dd__btn:focus-visible,.tx-dd__b
 
 /* ═══ Mobile review (user, 2026-12-01: "review both mobile exp", then "Fix all") ═══ */
 /* tap targets: inline links get a taller hit area without moving the text */
-.lead__terms a,.tx-sechead p .tx-link,.faq-more .tx-link{display:inline-block;padding-block:10px;margin-block:-10px}
+.lead__terms a, .tx-sechead p .tx-link{display:inline-block;padding-block:10px;margin-block:-10px}
 @media (max-width:639px){
   /* stats: 2 × 2 instead of four stacked rows */
   .stats__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}

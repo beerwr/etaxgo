@@ -1,5 +1,7 @@
 # etaxgo-free-resource-vat-guide — Free Resource: คู่มือ VAT ฉบับคนทำธุรกิจ
 
+Status: review (user, 2026-12-10)
+
 `website/pages/etaxgo-free-resource-vat-guide/th.html` (TH only, no EN by decision). Built 2026-12-09 on branch `etaxgo-landing-pages`.
 
 - **Planned live path:** `https://www.etaxgo.com/free-resource/vat-guide-for-business/` (canonical, from the source Artifact).
