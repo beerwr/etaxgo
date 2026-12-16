@@ -1,6 +1,6 @@
 # eTaxGo home page
 
-Status: review (user, 2026-12-10)
+Status: final (user, 2026-12-16)
 
 ## First build (2026-12-02)
 
