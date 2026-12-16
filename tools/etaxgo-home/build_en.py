@@ -160,7 +160,7 @@ PAIRS = [
  ('<h3>เชื่อมต่อระบบเดิมได้ทุกรูปแบบ</h3><p>Excel, Open API, SFTP, Shopee, Lazada และ LINE <span class="nb">ทีมบัญชีทำงานกับระบบที่คุ้นเคย</span><wbr><span class="nb">ได้ต่อเนื่อง</span> <span class="nb">ไม่ต้องเปลี่ยนวิธีทำงาน</span></p>',
   '<h3>Connects to the systems you already use</h3><p>Excel, Open API, SFTP, Shopee, Lazada and LINE. Your accounting team keeps working in the tools they know, without changing how they' + NB + 'work</p>'),
  ('<h3>หมดกังวลเรื่องพื้นที่เก็บเอกสาร</h3><p>ทุกแพ็กเกจมี DocOne <span class="nb">เก็บ PDF และ XML ได้ไม่จำกัด</span> <span class="nb">ไม่มีค่าเก็บรายเดือนเพิ่ม</span></p>',
-  '<h3>No more worrying about storage</h3><p>Every package includes DocOne, with unlimited PDF and XML storage and no extra monthly' + NB + 'fee</p>'),
+  '<h3>No more worrying about storage</h3><p>Every package includes DocOne, with unlimited PDF and XML storage&nbsp;and&nbsp;no extra monthly' + NB + 'fee</p>'),
  ('<h3>บริหารทุกบริษัทและทุกสาขา<span class="nb">ในบัญชีเดียว</span></h3><p>ดูแลทุกนิติบุคคลในเครือจากที่เดียว <span class="nb">ไม่ต้องซื้อหลาย License</span></p>',
   '<h3>Every company and branch in one' + NB + 'account</h3><p>Manage every legal entity in your group from one place, without buying multiple' + NB + 'licenses</p>'),
  ('<h3>ฟอร์มเอกสาร<span class="nb">ตามแบบของบริษัทคุณ</span></h3><p>ทีมเราจัดทำฟอร์ม PDF <span class="nb">ให้เหมือนแบบเดิม</span><wbr><span class="nb">ที่คู่ค้าของคุณคุ้นเคย</span></p>',
@@ -229,6 +229,13 @@ PAIRS += [('aria-label="ลูกค้าที่ใช้ eTaxGo"', 'aria-lab
 
 # Tablet line-length fixes on the English output (2026-12-08): later pairs act on the English text.
 PAIRS += [('on a schedule set per&nbsp;branch', 'on a schedule set&nbsp;per&nbsp;branch'), ('acceptance on one&nbsp;screen', 'acceptance on&nbsp;one&nbsp;screen'), ('<b>ISO/IEC 27001</b>Information security standard</span>', '<b>ISO/IEC 27001</b>Information security&nbsp;standard</span>')]
+
+
+# Draft sections (2026-12-16): badge hero, carousel hero, channel map, certificate links.
+PAIRS += [
+ ('aria-label="ดูหนังสือรับรอง ETDA สพธอ.69-021 (ไฟล์ PDF เปิดในแท็บใหม่)"',
+  'aria-label="View the ETDA certificate no. 69-021 (PDF, opens in a new tab)"'),
+]
 
 
 def main():

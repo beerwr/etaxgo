@@ -22,8 +22,6 @@ PAIRS = [
  ('content="eTaxGo เป็น 1 ใน 17 ผู้ให้บริการที่ ETDA รับรองให้จัดทำและนำส่งข้อมูล e-Tax Invoice &amp; e-Receipt (EMG) ตามมาตรฐาน ขมธอ. 35-2567 ใช้ CA ของ eTaxGo ได้ทันที ดูแลครบตั้งแต่จัดทำจนถึงเก็บรักษา"',
   'content="eTaxGo is one of 17 providers certified by ETDA to create and submit e-Tax Invoice &amp; e-Receipt data (EMG) under ETDA Recommendation 35-2567. Use eTaxGo\'s CA right away, with everything handled from creation to storage."'),
  # comments
- ('lead with "ผู้ให้บริการที่ ETDA รับรอง ระดับ Advanced", not "1 ใน 17")',
-  'lead with "ETDA-certified, Advanced level", not "1 of 17")'),
  # hero
  ('<h1 id="hero-h1"><span class="hero__line"><span class="nb">eTaxGo ผู้ให้บริการ e-Tax</span></span> <span class="hero__line"><em class="nb">ระดับ Advanced</em></span> <span class="hero__line"><span class="nb">ที่ได้รับการรับรองจาก ETDA</span></span></h1>',
   '<h1 id="hero-h1"><span class="hero__line"><span class="nb">eTaxGo, an</span> <em class="nb">Advanced-level</em></span> <span class="hero__line"><span class="nb">e-Tax provider</span></span> <span class="hero__line"><span class="nb">certified by ETDA</span></span></h1>'),
@@ -32,8 +30,6 @@ PAIRS = [
  ('<span class="ic i-calendar" aria-hidden="true"></span>คุยกับผู้เชี่ยวชาญ</a>', '<span class="ic i-calendar" aria-hidden="true"></span>Talk to an expert</a>'),
  ('<span class="ic i-file-check" aria-hidden="true"></span>หนังสือรับรอง สพธอ.69-021<span class="sr-only"> (ไฟล์ PDF บนเว็บไซต์ ETDA)</span>',
   '<span class="ic i-file-check" aria-hidden="true"></span>ETDA certificate 69-021<span class="sr-only"> (PDF on the ETDA website)</span>'),
- ('<p class="seal__h"><span class="seal__l1"><span class="nb">ผู้ให้บริการที่ ETDA รับรอง</span></span><span class="seal__l2 nb">ระดับ Advanced</span></p>',
-  '<p class="seal__h"><span class="seal__l1"><span class="nb">ETDA-certified provider</span></span><span class="seal__l2 nb">Advanced level</span></p>'),
  # about
  ('<h2 id="what-h"><span class="nb">ผู้ให้บริการที่ ETDA</span> <span class="nb">ตรวจประเมินและรับรอง</span> <em><span class="nb">ให้ทำงานเอกสาร e-Tax</span> <span class="nb">แทนธุรกิจได้</span></em></h2>',
   '<h2 id="what-h">A provider assessed and certified by ETDA <em>to handle e-Tax documents for your' + NB + 'business</em></h2>'),
@@ -163,6 +159,19 @@ PAIRS = [
  ('<b class="num">10+ ปี</b>ให้บริการ e-Tax</span>', '<b class="num">10+ years</b>providing e-Tax</span>'),
  # shared script
  ("f.format(n) + ' ใบต่อเดือน'", "f.format(n) + ' documents per month'"),
+]
+
+
+# Draft sections (2026-12-16): badge hero, carousel hero, channel map, certificate links.
+PAIRS += [
+ ('aria-label="ดูหนังสือรับรอง ETDA สพธอ.69-021 (ไฟล์ PDF เปิดในแท็บใหม่)"',
+  'aria-label="View the ETDA certificate no. 69-021 (PDF, opens in a new tab)"'),
+ ('unchanged (user, 2026-12-16: "เอาตาม 100%")',
+  'unchanged (user, 2026-12-16)'),
+ ('<span>สพธอ.69-021</span>',
+  '<span>No. 69-021</span>'),
+ ('<span class="nb">ผู้ให้บริการที่ ETDA รับรอง</span> <em class="nb">ระดับ Advanced</em>',
+  '<span class="nb">ETDA-certified provider</span> <em class="nb">Advanced level</em>'),
 ]
 
 

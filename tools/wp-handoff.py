@@ -131,6 +131,8 @@ class Gen:
         if inner.strip(): out.append(f'{ind}{pre} {{\n{inner}\n{ind}}}')
       elif pre.startswith('@font-face'):
         continue
+      elif pre.startswith('@property'):   # registered custom properties are global: keep as written
+        out.append(f'{ind}{pre} {{{body}}}')
       elif pre.startswith('@keyframes'):
         name = pre.split()[1]
         if name in self.keyframes: out.append(f'{ind}@keyframes {self.P}-{name} {{{body}}}')

@@ -11,7 +11,7 @@
 </svg>
 
 <main>
-  <section class="hero hero--desk" id="top" aria-labelledby="hero-h1">
+  <section class="hero hero--stage" id="top" aria-labelledby="hero-h1">
     <div class="tx-container hero__grid">
       <div class="hero__copy">
         <span class="tx-badge"><span class="ic i-badge-check" aria-hidden="true"></span>บริการ e-Tax Invoice &amp; e-Receipt</span>
@@ -23,17 +23,17 @@
         </div>
       </div>
 
-      <div class="hero__visual hero__visual--card vis-bg wfl" role="img" aria-label="eTaxGo ทำงานใน 3 ขั้นตอน: ส่งข้อมูลจากระบบที่ใช้อยู่ ออก e-Tax และลงนามให้อัตโนมัติ แล้วส่งถึงลูกค้าและกรมสรรพากรทันที">
-        <ol class="wfl__stage" aria-hidden="true">
-          <li class="wfl__card is-on"><div class="sc sc-hub"><span class="sc-ring"></span><span class="sc-ring sc-ring--2"></span><span class="sc-core"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt=""></span><span class="sc-t p1"><svg><use href="#lg-excel"/></svg></span><span class="sc-t p2"><svg><use href="#lg-shopee"/></svg></span><span class="sc-t p3"><svg><use href="#lg-api"/></svg></span><span class="sc-t p4"><img class="sc-heart" src="../../../../asset/etaxgo-service-page/logo-mark-lazada.webp" width="178" height="144" alt=""></span><span class="sc-t p5"><svg><use href="#lg-sftp"/></svg></span><span class="sc-t p6"><svg><use href="#lg-qr"/></svg></span></div><p class="wfl__cap">ส่งข้อมูลจากระบบที่ใช้อยู่</p></li>
-          <li class="wfl__card"><div class="sc sc-doc"><span class="sc-sheet sc-sheet--back"></span><span class="sc-sheet"><i class="sc-sheet__h"></i><i></i><i></i><i class="s"></i><i class="sc-sheet__tb"></i><i></i><i class="s"></i></span><span class="sc-tag sc-tag--xml">XML</span><span class="sc-tag sc-tag--pdf">PDF/A-3</span><span class="sc-seal"><span class="ic i-badge-check"></span></span></div><p class="wfl__cap">ออก e-Tax และลงนามให้อัตโนมัติ</p></li>
-          <li class="wfl__card"><div class="sc sc-send"><span class="sc-core"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt=""></span><span class="sc-wire"><i></i><i></i></span><span class="sc-dests"><svg class="sc-fork" viewBox="0 0 36 172" aria-hidden="true"><path d="M0 86C20 86 16 38 36 38"/><path d="M0 86C20 86 16 134 36 134"/></svg><span class="sc-dest"><span class="sc-t"><span class="ic i-users"></span></span><b>ลูกค้า</b><span class="sc-ok"><span class="ic i-check"></span></span></span><span class="sc-dest"><span class="sc-t"><span class="ic i-landmark"></span></span><b>กรมสรรพากร</b><span class="sc-ok"><span class="ic i-check"></span></span></span></span></div><p class="wfl__cap">ส่งถึงลูกค้าและสรรพากรทันที</p></li>
-        </ol>
+      <div class="hero__visual">
+        <div class="stage" data-carousel>
+          <figure class="shot" data-pos="l" data-label="ภาพรวมเอกสาร"><div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-dashboard.webp" width="2400" height="1136" alt="หน้าจอภาพรวมเอกสารในระบบ eTaxGo" decoding="async"></figure>
+          <figure class="shot" data-pos="c" data-label="ส่งกรมสรรพากร"><div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../../../asset/etaxgo-highlight-hidden-cost-page/ui-rd-submissions.webp" width="2020" height="1112" alt="หน้าจอติดตามการนำส่งกรมสรรพากรในระบบ eTaxGo" decoding="async"></figure>
+          <figure class="shot" data-pos="r" data-label="สรุปรายเดือน"><div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="../../../../asset/etaxgo-highlight-hidden-cost-page/ui-monthly-summary.webp" width="2020" height="1112" alt="หน้าจอสรุปรายเดือนของ eTaxGo: ยอดขายและภาษีมูลค่าเพิ่มของแต่ละเดือน" decoding="async"></figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="tx-section after-hero" id="how" aria-labelledby="how-h">
+  <section class="tx-section" id="how" aria-labelledby="how-h">
     <div class="tx-container">
       <div class="tx-sechead tx-sechead--center">
         <span class="tx-eyebrow" lang="en">How it works</span>
@@ -80,19 +80,26 @@
         <h2 id="ch-h"><span class="nb">เชื่อมกับระบบ</span><wbr><span class="nb">ที่คุณใช้อยู่ได้ทันที</span> <em class="nb">ไม่ต้องเปลี่ยนวิธีทำงาน</em></h2>
         <p>ใช้หลายช่องทางพร้อมกันได้ในบัญชีเดียว</p>
       </div>
+      <div class="chmap" role="img" aria-label="ข้อมูลจาก Excel Import, Web Portal, Open API, SFTP, Shopee, Lazada, LINE OA และ QR Code เข้าสู่ eTaxGo แล้วส่งต่อให้ผู้ซื้อ สรรพากร และเก็บใน DocOne">
+        <ul class="chmap__in"><li><span class="chmap__mk"><svg><use href="#lg-excel"/></svg></span><span>Excel Import</span></li><li><span class="chmap__mk"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span><span>Web Portal</span></li><li><span class="chmap__mk"><svg><use href="#lg-api"/></svg></span><span>Open API</span></li><li><span class="chmap__mk"><svg><use href="#lg-sftp"/></svg></span><span>SFTP</span></li><li><span class="chmap__mk"><svg><use href="#lg-shopee"/></svg><img class="lg-light" src="../../../../asset/etaxgo-service-page/logo-square-lazada.webp" width="192" height="192" alt="" loading="lazy" decoding="async"></span><span><span class="nb">Shopee และ</span> <span class="nb">Lazada</span></span></li><li><span class="chmap__mk"><svg><use href="#lg-qr"/></svg></span><span><span class="nb">LINE OA และ</span> <span class="nb">QR Code</span></span></li></ul>
+        <span class="chmap__wire"><i></i></span>
+        <span class="chmap__core"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span>
+        <span class="chmap__wire"><i></i></span>
+        <ul class="chmap__out"><li><span class="ic i-users"></span><span>ผู้ซื้อ</span></li><li><span class="ic i-landmark"></span><span>สรรพากร</span></li><li><span class="ic i-database"></span><span>DocOne</span></li></ul>
+      </div>
       <ul class="tx-grid channels">
-        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-excel"/></svg></span><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit1"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit1"><b>เหมาะกับ</b>ทีมบัญชี<span class="nb">ที่ทำงานกับ Excel เป็นหลัก</span></span></div><h3>Excel Import</h3>
-          <ul class="tx-checks"><li>นำเข้าได้ครั้งละสูงสุด <span class="nb"><span class="num">200</span> เอกสาร</span> <span class="nb">(ไฟล์ไม่เกิน 10MB)</span></li><li>ดาวน์โหลด <span class="nb">Template มาตรฐานได้ทันที</span></li><li>Preview และตรวจข้อมูล<span class="nb">ก่อนยืนยันทุกครั้ง</span> <span class="nb">ลดความผิดพลาด</span></li></ul></li>
-        <li><div class="ch-head"><span class="ch-mark ch-mark--img"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit2"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit2"><b>เหมาะกับ</b>ธุรกิจที่อยากเริ่มใช้ทันที <span class="nb">ไม่ต้องเชื่อมระบบ</span></span></div><h3>สร้างบน Web Portal</h3>
-          <ul class="tx-checks"><li>ออกใบกำกับภาษี ใบเสร็จรับเงิน <span class="nb">ใบเพิ่มหนี้ ใบลดหนี้</span></li><li>Preview ก่อนออกเอกสารจริง</li><li>กรอกเลขผู้เสียภาษี <span class="nb">ระบบดึงชื่อและที่อยู่ให้</span></li></ul></li>
-        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-api"/></svg></span><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit3"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit3"><b>เหมาะกับ</b>องค์กรที่มี ERP <span class="nb">หรือระบบบัญชีของตัวเอง</span></span></div><h3>Open API</h3>
-          <ul class="tx-checks"><li>เชื่อม ERP หรือโปรแกรมบัญชี<span class="nb">กับ eTaxGo โดยตรง</span></li><li>ส่งข้อมูลแล้วระบบออกเอกสารให้อัตโนมัติ <span class="nb">ไม่ต้องคีย์ซ้ำ</span></li><li>ยืนยันตัวตนด้วย OAuth2 <span class="nb">และป้องกันการออกเอกสารซ้ำ</span></li></ul></li>
-        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-sftp"/></svg></span><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit4"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit4"><b>เหมาะกับ</b>องค์กรที่ออกเอกสาร<span class="nb">หลักหมื่นใบต่อเดือน</span></span></div><h3>SFTP</h3>
-          <ul class="tx-checks"><li>ส่งได้สูงสุด <span class="nb"><span class="num">10,000</span> ใบต่อไฟล์</span></li><li>รับผลกลับพร้อม PDF, XML <span class="nb">และทะเบียนรายวัน/รายเดือน</span></li><li>ทำงานอัตโนมัติ <span class="nb">ไม่ต้องมีคนคอยอัปโหลด</span></li></ul></li>
-        <li><div class="ch-head"><div class="ch-logos"><span class="ch-mark"><svg role="img" aria-label="Shopee"><use href="#lg-shopee"/></svg></span><span class="ch-mark"><img class="lg-light" src="../../../../asset/etaxgo-service-page/logo-square-lazada.webp" alt="Lazada" width="192" height="192" loading="lazy" decoding="async"></span></div><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit5"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit5"><b>เหมาะกับ</b><span class="nb">ร้านค้าออนไลน์</span><wbr><span class="nb">บน Marketplace</span></span></div><h3>Shopee และ Lazada</h3>
-          <ul class="tx-checks"><li>เชื่อมร้านได้จากหน้าตั้งค่า</li><li>ออกใบกำกับภาษีให้ออเดอร์ที่ผู้ซื้อขอ <span class="nb">พร้อมหักส่วนลดให้ถูกต้อง</span></li><li>Lazada ออกเอกสารให้ทันที<span class="nb">ที่ผู้ซื้อยืนยันรับสินค้า</span></li></ul></li>
-        <li><div class="ch-head"><span class="ch-mark"><svg role="img" aria-label="LINE"><use href="#lg-qr"/></svg></span><button type="button" class="ch-info" aria-label="เหมาะกับใคร" aria-describedby="fit6"><span class="ic i-info" aria-hidden="true"></span></button><span class="ch-tip" role="tooltip" id="fit6"><b>เหมาะกับ</b>ร้านค้าปลีกและร้านอาหาร<span class="nb">ที่มีหลายสาขา</span></span></div><h3>LINE OA และ QR Code</h3>
-          <ul class="tx-checks"><li>รองรับการขอใบกำกับภาษีผ่าน LINE</li><li>QR Code แยกตามสาขา <span class="nb">ลูกค้าสแกนที่หน้าร้านได้เลย</span></li><li>ส่ง PDF กลับให้ลูกค้าทาง LINE อัตโนมัติ</li></ul></li>
+        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-excel"/></svg></span></div><h3>Excel Import</h3>
+          <ul class="tx-checks"><li>นำเข้าได้ครั้งละสูงสุด <span class="nb"><span class="num">200</span> เอกสาร</span> <span class="nb">(ไฟล์ไม่เกิน 10MB)</span></li><li>ดาวน์โหลด <span class="nb">Template มาตรฐานได้ทันที</span></li><li>Preview และตรวจข้อมูล<span class="nb">ก่อนยืนยันทุกครั้ง</span> <span class="nb">ลดความผิดพลาด</span></li></ul><p class="ch-fit"><b>เหมาะกับ</b> ทีมบัญชี<span class="nb">ที่ทำงานกับ Excel เป็นหลัก</span></p></li>
+        <li><div class="ch-head"><span class="ch-mark ch-mark--img"><img src="../../../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span></div><h3>สร้างบน Web Portal</h3>
+          <ul class="tx-checks"><li>ออกใบกำกับภาษี ใบเสร็จรับเงิน <span class="nb">ใบเพิ่มหนี้ ใบลดหนี้</span></li><li>Preview ก่อนออกเอกสารจริง</li><li>กรอกเลขผู้เสียภาษี <span class="nb">ระบบดึงชื่อและที่อยู่ให้</span></li></ul><p class="ch-fit"><b>เหมาะกับ</b> ธุรกิจที่อยากเริ่มใช้ทันที <span class="nb">ไม่ต้องเชื่อมระบบ</span></p></li>
+        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-api"/></svg></span></div><h3>Open API</h3>
+          <ul class="tx-checks"><li>เชื่อม ERP หรือโปรแกรมบัญชี<span class="nb">กับ eTaxGo โดยตรง</span></li><li>ส่งข้อมูลแล้วระบบออกเอกสารให้อัตโนมัติ <span class="nb">ไม่ต้องคีย์ซ้ำ</span></li><li>ยืนยันตัวตนด้วย OAuth2 <span class="nb">และป้องกันการออกเอกสารซ้ำ</span></li></ul><p class="ch-fit"><b>เหมาะกับ</b> องค์กรที่มี ERP <span class="nb">หรือระบบบัญชีของตัวเอง</span></p></li>
+        <li><div class="ch-head"><span class="ch-mark"><svg aria-hidden="true"><use href="#lg-sftp"/></svg></span></div><h3>SFTP</h3>
+          <ul class="tx-checks"><li>ส่งได้สูงสุด <span class="nb"><span class="num">10,000</span> ใบต่อไฟล์</span></li><li>รับผลกลับพร้อม PDF, XML <span class="nb">และทะเบียนรายวัน/รายเดือน</span></li><li>ทำงานอัตโนมัติ <span class="nb">ไม่ต้องมีคนคอยอัปโหลด</span></li></ul><p class="ch-fit"><b>เหมาะกับ</b> องค์กรที่ออกเอกสาร<span class="nb">หลักหมื่นใบต่อเดือน</span></p></li>
+        <li><div class="ch-head"><div class="ch-logos"><span class="ch-mark"><svg role="img" aria-label="Shopee"><use href="#lg-shopee"/></svg></span><span class="ch-mark"><img class="lg-light" src="../../../../asset/etaxgo-service-page/logo-square-lazada.webp" alt="Lazada" width="192" height="192" loading="lazy" decoding="async"></span></div></div><h3>Shopee และ Lazada</h3>
+          <ul class="tx-checks"><li>เชื่อมร้านได้จากหน้าตั้งค่า</li><li>ออกใบกำกับภาษีให้ออเดอร์<wbr><span class="nb">ที่ผู้ซื้อขอ</span> <span class="nb">พร้อมหักส่วนลดให้ถูกต้อง</span></li><li>Lazada ออกเอกสารให้ทันที<span class="nb">ที่ผู้ซื้อยืนยันรับสินค้า</span></li></ul><p class="ch-fit"><b>เหมาะกับ</b> <span class="nb">ร้านค้าออนไลน์</span><wbr><span class="nb">บน Marketplace</span></p></li>
+        <li><div class="ch-head"><span class="ch-mark"><svg role="img" aria-label="LINE"><use href="#lg-qr"/></svg></span></div><h3>LINE OA และ QR Code</h3>
+          <ul class="tx-checks"><li>รองรับการขอใบกำกับภาษีผ่าน LINE</li><li>QR Code แยกตามสาขา <span class="nb">ลูกค้าสแกนที่หน้าร้านได้เลย</span></li><li>ส่ง PDF กลับให้ลูกค้าทาง LINE อัตโนมัติ</li></ul><p class="ch-fit"><b>เหมาะกับ</b> ร้านค้าปลีก<wbr><span class="nb">และร้านอาหาร</span><wbr><span class="nb">ที่มีหลายสาขา</span></p></li>
       </ul>
     </div>
   </section>
