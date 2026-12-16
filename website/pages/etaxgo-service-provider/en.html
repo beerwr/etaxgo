@@ -278,7 +278,7 @@ p,li,dd{text-wrap:pretty}
 
 /* ── Hero: red sheet, white copy, lead form beside ── */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;padding:var(--hero-pt) 0 112px}
-.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--hero-scrim);pointer-events:none}
+.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:rgba(0,0,0,.82);pointer-events:none}
 .hero .tx-container{max-width:1680px} /* user, 2026-12-01: "ขยาย max width section" (was 1440) */
 /* the form card is 600 wide from 1280, 460 at 1024–1279 (user, 2026-11-26: "ขยาย box field อีกหน่อย เล็กไป", then "ขยาย width"; was 480 / 420, then 544) */
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
@@ -404,7 +404,6 @@ p,li,dd{text-wrap:pretty}
 @media (max-width: 1023px){
   :root{--fs-display:48px;--lh-display:64px;--fs-h1:36px;--lh-h1:52px;--fs-h2:26px;--lh-h2:36px;--sec-pad:96px;--sheet-r:32px;--panel-r:32px}
   .hero{background-image:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp');background-size:100% auto;background-position:center top;--hero-pt:72px;padding-bottom:120px}
-  .hero::before{background:var(--hero-scrim-v)}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:80px}
   .hero__copy{max-width:680px}
   .stats__item b{font-size:56px;line-height:64px}
@@ -433,6 +432,9 @@ p,li,dd{text-wrap:pretty}
 .i-layers{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/></svg>")}
 .i-rocket{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/><path d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/><path d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0'/><path d='M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/></svg>")}
 .i-pen{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/><path d='m15 5 4 4'/></svg>")}
+.i-file-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3Cpath d='M12 18v-6'/%3E%3C/svg%3E")/*icon:lucide/file-plus*/}
+.i-landmark{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' x2='21' y1='22' y2='22'/%3E%3Cline x1='6' x2='6' y1='18' y2='11'/%3E%3Cline x1='10' x2='10' y1='18' y2='11'/%3E%3Cline x1='14' x2='14' y1='18' y2='11'/%3E%3Cline x1='18' x2='18' y1='18' y2='11'/%3E%3Cpolygon points='12 2 20 7 4 7'/%3E%3C/svg%3E")/*icon:lucide/landmark*/}
+.i-archive{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")/*icon:lucide/archive*/}
 .i-clock{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>")}
 
 /* Hero: product window built from the real app (apps/web: DocumentCountCard, DocumentTable, StatusBadge) */
@@ -611,7 +613,6 @@ main{--hero-overlap:72px}
   main{--hero-overlap:160px}
   .hero{--hero-pt:96px}
   /* even scrim: the copy now sits over the middle of the photo */
-  .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.9) 100%)}
 }
 @media (min-width:1024px){main{--hero-overlap:240px}.hero{--hero-pt:104px}.hero__grid{gap:56px}}
 /* desktop: headline and lead each on one line (user, 2026-12-01: "desktop ลอง ... บรรทัดเดียว") */
@@ -808,20 +809,9 @@ main{--hero-overlap:72px}
 @media (max-width:639px){.calc .tx-btn{white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px;text-align:center;line-height:var(--lh-body)}}
 @media (min-width:1024px) and (max-width:1279px){.split{gap:40px}}
 
-/* ── Supporting-visual background (user, 2026-12-02: like Venio Marketing Automation "Building Blocks", in eTaxGo colours).
-      Brand red base, magenta glow top left, sky-blue to violet glow top right, orange-amber dune bottom right, fine grain.
-      Use .vis-bg on any panel that holds a supporting visual; the white UI floats on top with a red-tinted shadow. ── */
-:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='.38'/%3E%3C/svg%3E")}
+/* ── Supporting-visual background: flat ink (user, 2026-12-16: "ไม่เอา Gradient เลย"). Use .vis-bg on any panel that holds a supporting visual. ── */
 .vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);
-  background:var(--grain) 0 0/180px 180px,
-    radial-gradient(62% 58% at 102% -4%,#5CC8FF 0%,rgba(59,130,246,.9) 28%,rgba(124,58,237,.45) 52%,rgba(124,58,237,0) 72%),
-    radial-gradient(80% 110% at 116% 108%,#FFC93D 0%,#FF9A1F 26%,#FF5A1F 44%,rgba(255,90,31,0) 58%),
-    radial-gradient(90% 75% at -5% -10%,#F5338A 0%,rgba(245,51,138,.55) 35%,rgba(245,51,138,0) 65%),
-    linear-gradient(155deg,#E8175A 0%,#EB1C26 42%,#D8141F 70%,#C4161F 100%)}
-/* vibrant "dune" wallpaper (user, 2026-12-02: "อยากให้ออกโทนแดงมากกว่า", then a laptop photo with the macOS-style red, magenta and orange
-   wallpaper: "เอาตามสีจอนี้ แต่ให้ปรับ vibrant ใหม่"): brand red base, a magenta-pink glow top left, a sky-to-blue glow fading
-   through violet top right ("ลองเพิ่มน้ำเงินฟ้าแซมไปด้วย ไม่เอาวงขาวๆ": no white sheen ring), an orange-to-amber dune bottom right.
-   Our own gradient, not the Apple wallpaper image. */
+  background:var(--c-inverse-bg)}
 
 /* ── Radius scaled to card size (user, 2026-12-02: "round radius เยอะไป การ์ดไม่ได้ใหญ่มาก").
       Small cards 16, wide panels 24 (20 tablet, 16 phone), inner rows and chips 12. Full-width sheets keep --sheet-r. ── */
@@ -833,7 +823,7 @@ main{--hero-overlap:72px}
 .faq-item, .faq-q, .perks .tx-icobox{border-radius:12px}
 
 /* ── Card visuals (user, 2026-12-02: "มีแต่ Plain ไม่มีภาพประกอบ"): real captures, photos and logos only (rule 6).
-      .cv sits at the top of a card: a red .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
+      .cv sits at the top of a card: an ink .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
       a phone capture (.cv--phone), or a photo (.cv--photo). ── */
  /* flex-start: a stretched item squashed the capture (user, 2026-12-02: "อย่าบี้ UI สิ") */
 /* full-bleed: the visual fills the card's top, left and right edges, the card clips it to its own corners
@@ -1062,28 +1052,6 @@ main{--hero-overlap:72px}
 /* ═══ Service Provider page (pg-sp, from the Artifact's Service Provider view, 2026-12-08) ═══ */
 /* Hero: the certificate card hangs over the hero edge less than Home's app window (it is shorter) */
 .pg-sp .price-band{margin-bottom:var(--sheet-inset)} /* the page ends on the red band: same inset below it as Service */
-.hero__visual--seal{max-width:960px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:64px;padding:64px 80px;color:#fff;text-align:left}
-.seal{position:relative;width:260px;height:260px}
-.seal__ring{display:block;width:100%;height:100%;overflow:visible;animation:sealSpin 40s linear infinite}
-@keyframes sealSpin{to{transform:rotate(360deg)}}
-.seal__core{position:absolute;inset:58px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 20px 40px rgba(155,15,23,.45)}
-.seal__core img{width:62%;height:auto}
-@media (prefers-reduced-motion:reduce){.seal__ring{animation:none}}
-.seal__h{display:flex;flex-direction:column;gap:4px}
-.seal__l1{font-size:28px;line-height:40px;font-weight:600;color:rgba(255,255,255,.92)}
-.seal__l2{font-size:28px;line-height:40px;font-weight:700} /* same size as the line above (user, 2026-12-08: "ระดับ Advanced size เท่าด้านบน") */
-@media (max-width:1023px){
-  .hero__visual--seal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:36px;padding:56px 40px}
-  .seal__h{align-items:center}
-}
-@media (max-width:639px){
-  .hero__visual--seal{gap:28px;padding:40px 16px 32px}
-  .seal{width:200px;height:200px}
-  .seal__core{inset:45px}
-  .seal__l1{font-size:20px;line-height:30px}
-  .seal__l2{font-size:20px;line-height:30px}
-}
-@media (max-width:379px){.seal__l2,.seal__l1{font-size:18px;line-height:28px}}
 /* New standard lead: 3 lines on desktop (user, 2026-12-08: "เพิ่ม max width ขยายให้เหลือ 3 บรรทัด desktop") */
 @media (min-width:1024px){#standard .tx-sechead{max-width:none}#standard .tx-sechead p{max-width:760px}}
 /* Provider types: four cards, EMG (ours) marked in red */
@@ -1113,7 +1081,7 @@ main{--hero-overlap:72px}
 .pg-sp main{--hero-overlap:0px}
 .pg-sp .hero{background:var(--c-surface);color:var(--c-text);--hero-pt:64px;padding-bottom:0}
 .pg-sp .hero::before{display:none}
-.pg-sp .hero .tx-container{max-width:1440px} /* user, 2026-12-08: "hero visual 1440 max width" */
+.pg-sp .hero .tx-container{max-width:1280px} /* same edges as the sections below (user, 2026-12-16: "ปรับเป็น 1280"; was 1440) */
 .pg-sp .hero .tx-badge{color:var(--red-700);background:var(--red-50);border-color:transparent}
 .pg-sp .hero h1{color:var(--c-text)}
 .pg-sp .hero__lead{color:var(--c-text-2)}
@@ -1121,8 +1089,6 @@ main{--hero-overlap:72px}
 .pg-sp .hero__actions .tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--slate-300)}
 .pg-sp .hero__actions .tx-btn:focus-visible{outline-color:var(--c-accent)}
 .pg-sp .hero__visual{margin-bottom:0}
-.pg-sp .hero__visual--seal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:32px;padding:56px 40px}
-.pg-sp .seal__h{align-items:center}
 @media (min-width:1024px){
   .pg-sp .hero{--hero-pt:80px}
   .pg-sp .hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) !important;justify-items:stretch;text-align:left;gap:64px}
@@ -1130,31 +1096,45 @@ main{--hero-overlap:72px}
   .pg-sp .hero__lead{margin-inline:0}
   .pg-sp .hero__actions{justify-content:flex-start}
 }
-@media (max-width:639px){.pg-sp .hero{--hero-pt:48px}.pg-sp .hero__visual--seal{padding:40px 16px 32px;gap:28px}}
-/* What a Service Provider is: centred head, then the four duties as a horizontal stepper (Service page's .wf5, 4 steps)
-   (user, 2026-12-08: "เอาเป็นแนวนอนแทน"); vertical below 1024 as on Service */
-.wf5{--sd:56px;--sg:24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sg);text-align:center}
-.wf5 li{position:relative;display:flex;flex-direction:column;align-items:center}
-.wf5__n{position:relative;z-index:1;display:grid;place-items:center;width:var(--sd);height:var(--sd);border-radius:50%;background:var(--c-accent);color:#fff;font-size:22px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 0 0 8px var(--c-bg,#fff)}
-.wf5 li:not(:last-child)::after{content:'';position:absolute;top:calc(var(--sd) / 2 - 1px);left:50%;width:calc(100% + var(--sg));height:2px;background:#FBCACD}
-.wf5 h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.wf5 p{margin-top:8px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2)}
+@media (max-width:639px){.pg-sp .hero{--hero-pt:48px}}
+/* What a Service Provider is: centred head, then the four duties around the eTaxGo mark (marketing draft's cycle; user, 2026-12-16).
+   Below 1024 the mark sits on top and the duties are one list. */
+.cycle{position:relative;max-width:1100px;margin:56px auto 0}
+.duties{--node:64px;counter-reset:duty;display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:88px 0;align-items:center}
+.duties > li{counter-increment:duty;display:grid;grid-template-columns:minmax(0,1fr) var(--node);column-gap:20px;align-items:start;text-align:right}
+.duties > li:nth-child(1),.duties > li:nth-child(4){grid-column:1}
+.duties > li:nth-child(2),.duties > li:nth-child(3){grid-column:3;grid-template-columns:var(--node) minmax(0,1fr);text-align:left}
+.duties > li:nth-child(-n+2){grid-row:1}
+.duties > li:nth-child(n+3){grid-row:2}
+.duties__node{position:relative;grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;width:var(--node);height:var(--node);border-radius:50%;background:var(--c-surface);color:var(--c-accent);box-shadow:0 0 0 1px #FBCACD,0 10px 24px rgba(196,22,31,.14)}
+.duties__node .ic{width:28px;height:28px}
+.duties__node::after{content:counter(duty);position:absolute;top:-4px;right:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c-inverse-bg);color:#fff;font-size:12px;line-height:1;font-weight:700}
+.duties h3{grid-column:1;margin-top:8px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.duties p{grid-column:1;margin-top:4px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2)}
+.duties > li:nth-child(2) .duties__node,.duties > li:nth-child(3) .duties__node{grid-column:1}
+.duties > li:nth-child(2) :is(h3,p),.duties > li:nth-child(3) :is(h3,p){grid-column:2}
+.cycle__core{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.cycle__ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--c-accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cycle__ring .rail{stroke:#FBCACD}
+.cycle__ring .run{stroke-dasharray:6 9;animation:cycle-run 1.2s linear infinite}
+@keyframes cycle-run{to{stroke-dashoffset:-15}}
+.cycle__mark{display:grid;place-items:center;width:136px;height:136px;border-radius:50%;background:var(--c-surface);box-shadow:0 0 0 10px var(--red-50),0 18px 40px rgba(196,22,31,.18)}
+.cycle__mark img{width:84px;height:84px;border-radius:50%}
 @media (max-width:1023px){
-  .wf5{--sd:48px;grid-template-columns:minmax(0,1fr);gap:0;max-width:560px;margin-inline:auto;text-align:left}
-  .wf5 li{display:grid;grid-template-columns:var(--sd) minmax(0,1fr);column-gap:20px;align-items:start;padding-bottom:32px}
-  .wf5 li:last-child{padding-bottom:0}
-  .wf5__n{grid-row:span 2;font-size:18px}
-  .wf5 h3{margin-top:10px}
-  .wf5 p{grid-column:2;margin-top:4px}
-  .wf5 li:not(:last-child)::after{top:var(--sd);left:calc(var(--sd) / 2 - 1px);width:2px;height:calc(100% - var(--sd))}
+  .cycle{display:flex;flex-direction:column;align-items:center;max-width:480px;margin-top:40px}
+  .cycle__core{position:relative;left:auto;top:auto;transform:none;order:-1;width:200px;height:200px;margin-bottom:40px}
+  .cycle__mark{width:108px;height:108px}
+  .cycle__mark img{width:66px;height:66px}
+  .duties{--node:56px;grid-template-columns:minmax(0,1fr);gap:28px;width:100%}
+  .duties > li:nth-child(n){grid-column:1;grid-row:auto;grid-template-columns:var(--node) minmax(0,1fr);text-align:left}
+  .duties > li:nth-child(n) .duties__node{grid-column:1}
+  .duties > li:nth-child(n) :is(h3,p){grid-column:2}
+  .duties h3{margin-top:2px}
 }
-@media (max-width:639px){.wf5{--sd:40px}.wf5 li{column-gap:16px;padding-bottom:28px}.wf5__n{font-size:16px;box-shadow:0 0 0 6px var(--c-bg,#fff)}.wf5 h3{margin-top:6px}}
-.wf5--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1023px){.wf5--4{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.cycle__ring .run{animation:none}}
 .about-head{max-width:880px;margin-inline:auto}
 .about-sub{margin-top:56px;text-align:center;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
-.about-sub + .wf5{margin-top:40px}
-@media (max-width:639px){.about-sub{margin-top:40px}.about-sub + .wf5{margin-top:28px}}
+@media (max-width:639px){.about-sub{margin-top:40px}}
 /* Proximity: the hero and "What is a Service Provider" are separate groups, so the gap between them is clearly larger than the gaps
    inside the section (user, 2026-12-08: "Proximity หน่อย เว้นกับอันบนเพิ่ม"): 152 desktop, 128 tablet, 96 phone */
 .pg-sp .hero{padding-bottom:48px}
@@ -1166,10 +1146,54 @@ main{--hero-overlap:72px}
 @media (min-width:1024px) and (max-width:1279px){
   .pg-sp .hero__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) !important;gap:48px}
   .pg-sp .hero h1{font-size:40px;line-height:56px}
-  .pg-sp .hero__visual--seal{padding:48px 32px}
   .sp-types,.dk-grid--4{--cols:2}
   .dk-grid--4 > li:last-child{grid-column:auto}
 }
+/* ETDA logo opens the certificate PDF (user, 2026-12-16). */
+.certrow a{display:block;border-radius:8px;transition:opacity var(--dur-fast) var(--ease-out)}
+.certrow a:hover{opacity:.75}
+.certrow a:focus-visible{outline:var(--focus-ring);outline-offset:4px}
+/* ── Tone: ink and deep red (user, 2026-12-16, values from the marketing draft). Same block on Home, Service, Benefit and Service Provider. ── */
+.tx-sechead h2 em{color:var(--red-700)}
+.sheet--ink .tx-sechead h2 em{color:#F87171}
+.sheet.price-band.vis-bg{background:var(--red-700)}
+@media (min-width:640px){
+  .sheet--ink .vcmp__cell--us{background:#1C2537}
+  .sheet--ink .vcmp__row--head .vcmp__cell--us{background:#222B3D}
+}
+@media (max-width:639px){.sheet--ink .vcmp__cell--us{background:#222B3D}}
+
+/* Hero badge: the draft's glass shield as it is, gradients included (user, 2026-12-16: "เอาตาม 100%"); the only exception to the no-gradient rule. */
+.pg-sp .hero{background:linear-gradient(180deg,#F8FAFC 0%,#fff 100%);overflow-x:clip}   /* clip: the light behind the badge is wider than a phone */
+.pg-sp .hero h1 em{color:var(--red-700)}
+.trophy-panel{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:8px 0 0;text-align:center}
+.badge{position:relative;display:flex;flex-direction:column;align-items:center;width:360px;padding-top:72px}
+.badge::before{content:'';position:absolute;z-index:-1;left:50%;top:-10px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(235,28,38,.16),rgba(235,28,38,.05) 60%,rgba(235,28,38,0));pointer-events:none}   /* soft red light behind */
+.badge__float{perspective:1000px;animation:tx-badge-float 6s ease-in-out infinite}
+@keyframes tx-badge-float{50%{transform:translateY(-10px)}}
+.badge__spin{position:relative;width:200px;height:240px;transform-style:preserve-3d;transform:scale(1.5) rotateY(-20deg);animation:tx-badge-sway 7s ease-in-out infinite alternate}
+@keyframes tx-badge-sway{from{transform:scale(1.5) rotateY(-20deg)}to{transform:scale(1.5) rotateY(20deg)}}
+.badge__layer{position:absolute;inset:0;width:200px;height:240px;overflow:visible;fill:rgba(254,202,202,.05);stroke:rgba(248,113,113,.45);stroke-width:1;transform:translateZ(var(--z))}
+.badge__face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:38px;transform:translateZ(9px);
+  clip-path:path("M100 6C130 22 160 28 192 28L192 112C192 172 150 212 100 234C50 212 8 172 8 112L8 28C40 28 70 22 100 6Z");
+  background:radial-gradient(60% 40% at 26% 14%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(255,236,238,.62) 0%,rgba(254,202,202,.36) 40%,rgba(252,165,165,.28) 70%,rgba(248,113,113,.42) 100%);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.badge__rim{position:absolute;inset:0;width:200px;height:240px;fill:none;stroke:rgba(255,255,255,.9);stroke-width:3;pointer-events:none}
+.badge__face::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6) 50%,rgba(255,255,255,0));transform:skewX(-14deg);animation:tx-badge-glint 7s ease-in-out infinite;pointer-events:none}
+@keyframes tx-badge-glint{0%,10%{left:-60%}30%,100%{left:130%}}
+.badge__face img{position:relative;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,.6),0 10px 20px -8px rgba(155,15,23,.45)}
+.badge__cap{position:relative;margin-top:12px;font-size:10px;line-height:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(155,15,23,.72)}
+.badge__title{position:relative;margin-top:4px;font-size:15px;line-height:19px;font-weight:700;color:#9B0F17;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.badge__stars{position:absolute;left:0;right:0;top:206px;font-size:9px;line-height:1;letter-spacing:.4em;color:rgba(155,15,23,.55)}
+.badge__ribbon{position:absolute;left:-22px;right:-22px;top:166px;height:32px;transform:translateZ(16px);filter:drop-shadow(0 6px 8px rgba(127,29,29,.35))}
+.badge__ribbon span{display:grid;place-items:center;height:100%;padding:0 30px;background:linear-gradient(180deg,#EF4444 0%,#C4161F 100%);color:#fff;font-size:13px;line-height:1;font-weight:700;letter-spacing:.06em;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)}
+.badge__floor{display:block;width:250px;height:24px;margin-top:86px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,23,42,.22),rgba(15,23,42,0));animation:tx-badge-shadow 6s ease-in-out infinite}
+@keyframes tx-badge-shadow{50%{transform:scale(.86);opacity:.75}}
+.trophy__h{display:flex;flex-direction:column;gap:2px;font-size:24px;line-height:34px;font-weight:700;color:var(--c-text)}
+.trophy__h em{color:var(--red-700)}
+@media (max-width:639px){ .badge{transform:scale(.72);margin:-56px 0 -64px} .trophy__h{font-size:20px;line-height:30px} }
+@media (prefers-reduced-motion:reduce){ .badge__float,.badge__floor,.badge__spin{animation:none} .badge__face::after{display:none} }
+.trophy__h em{font-style:normal}
 </style>
 </head>
 <body class="site pg-sp">
@@ -1187,16 +1211,18 @@ main{--hero-overlap:72px}
         </div>
       </div>
 
-      <!-- Hero visual: a round seal on the red panel, ETDA Certified text turning round the eTaxGo icon, and one clear headline
-           (user, 2026-12-08: picked option C "round seal"; lead with "ETDA-certified, Advanced level", not "1 of 17") -->
-      <div class="hero__visual hero__visual--seal vis-bg">
-        <div class="seal" aria-hidden="true">
-          <svg class="seal__ring" viewBox="0 0 260 260"><defs><path id="sealPath" d="M130 130m-108 0a108 108 0 1 1 216 0a108 108 0 1 1-216 0"/></defs><circle cx="130" cy="130" r="128" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><circle cx="130" cy="130" r="88" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 5"/><text fill="#fff" font-size="15" font-weight="700" letter-spacing="3.2"><textPath href="#sealPath" textLength="672">ETDA CERTIFIED  ✦  SERVICE PROVIDER ADVANCED  ✦  </textPath></text></svg>
-          <span class="seal__core"><img src="../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt=""></span>
+      <!-- Hero visual: the glass shield from the marketing draft, unchanged (user, 2026-12-16) -->
+      <div class="hero__visual trophy-panel">
+        <div class="badge" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute"><defs><path id="sp-shield" d="M100 6C130 22 160 28 192 28L192 112C192 172 150 212 100 234C50 212 8 172 8 112L8 28C40 28 70 22 100 6Z"/></defs></svg>
+          <div class="badge__float"><div class="badge__spin">
+            <svg class="badge__layer" style="--z:-9px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:-7.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:-6px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:-4.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:-3px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:-1.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:0px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:1.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:3px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:4.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:6px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><svg class="badge__layer" style="--z:7.5px" viewBox="0 0 200 240"><use href="#sp-shield"/></svg>
+            <div class="badge__face"><svg class="badge__rim" viewBox="0 0 200 240"><use href="#sp-shield"/></svg><img src="../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt=""><span class="badge__cap" lang="en">ETDA Certified</span><b class="badge__title" lang="en">Service Provider<br>Advanced</b><span class="badge__stars">✦ ✦ ✦</span></div>
+            <div class="badge__ribbon"><span>No. 69-021</span></div>
+          </div></div>
+          <span class="badge__floor"></span>
         </div>
-        <div class="seal__copy">
-          <p class="seal__h"><span class="seal__l1"><span class="nb"><span class="keep">ETDA-certified</span> provider</span></span><span class="seal__l2 nb">Advanced level</span></p>
-        </div>
+        <p class="trophy__h"><span class="nb"><span class="keep">ETDA-certified</span> provider</span> <em class="nb">Advanced level</em></p>
       </div>
     </div>
   </section>
@@ -1210,12 +1236,15 @@ main{--hero-overlap:72px}
         <p>A business that issues <span class="nb"><span class="keep">e-Tax</span> Invoice &amp; <span class="keep">e-Receipt</span></span> must create, deliver, submit and store its documents to Revenue Department rules. A Service Provider is a company whose system ETDA has assessed and certified to do this work for you, so you don't have to build the system&nbsp;yourself.</p>
       </div>
       <h3 class="about-sub">What eTaxGo does for you</h3>
-      <ol class="wf5 wf5--4">
-        <li><span class="wf5__n" aria-hidden="true">1</span><h3>Create</h3><p>XML and PDF/A-3 built to Revenue Department&nbsp;specs</p></li>
-        <li><span class="wf5__n" aria-hidden="true">2</span><h3>Sign and deliver</h3><p>Digitally signed, then sent to your&nbsp;buyer</p></li>
-        <li><span class="wf5__n" aria-hidden="true">3</span><h3>Submit</h3><p>Data sent to the Revenue Department, with the&nbsp;result</p></li>
-        <li><span class="wf5__n" aria-hidden="true">4</span><h3>Store</h3><p>Kept in the DocOne document vault, searchable any&nbsp;time</p></li>
+      <div class="cycle">
+      <ol class="duties">
+        <li><span class="duties__node" aria-hidden="true"><span class="ic i-file-plus"></span></span><h3>Create</h3><p>XML and PDF/A-3 built to Revenue Department&nbsp;specs</p></li>
+        <li><span class="duties__node" aria-hidden="true"><span class="ic i-pen"></span></span><h3>Sign and deliver</h3><p>Digitally signed, then sent to your&nbsp;buyer</p></li>
+        <li><span class="duties__node" aria-hidden="true"><span class="ic i-landmark"></span></span><h3>Submit</h3><p>Data sent to the Revenue Department, with the&nbsp;result</p></li>
+        <li><span class="duties__node" aria-hidden="true"><span class="ic i-archive"></span></span><h3>Store</h3><p>Kept in the DocOne document vault, searchable any&nbsp;time</p></li>
       </ol>
+      <div class="cycle__core" aria-hidden="true"><svg class="cycle__ring" viewBox="0 0 260 260" focusable="false"><path class="rail" d="M70.6,35.0 A112,112 0 0,1 189.4,35.0"/><path class="run" d="M70.6,35.0 A112,112 0 0,1 189.4,35.0"/><path d="M179.4,34.7 L189.4,35.0 L184.7,26.2"/><path class="rail" d="M225.0,70.6 A112,112 0 0,1 225.0,189.4"/><path class="run" d="M225.0,70.6 A112,112 0 0,1 225.0,189.4"/><path d="M225.3,179.4 L225.0,189.4 L233.8,184.7"/><path class="rail" d="M189.4,225.0 A112,112 0 0,1 70.6,225.0"/><path class="run" d="M189.4,225.0 A112,112 0 0,1 70.6,225.0"/><path d="M80.6,225.3 L70.6,225.0 L75.3,233.8"/><path class="rail" d="M35.0,189.4 A112,112 0 0,1 35.0,70.6"/><path class="run" d="M35.0,189.4 A112,112 0 0,1 35.0,70.6"/><path d="M34.7,80.6 L35.0,70.6 L26.2,75.3"/></svg><span class="cycle__mark"><img src="../../asset/etaxgo/brand/logo/etaxgo-app-icon-round.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span></div>
+      </div>
     </div>
   </section>
 
@@ -1296,7 +1325,7 @@ main{--hero-overlap:72px}
         <h2 id="sec-h">Security standards <em>trusted by leading financial&nbsp;institutions</em></h2>
         <p>Every document is digitally signed and can be verified as the original. Your data is protected to ETDA's higher&nbsp;requirements.</p>
       </div>
-      <ul class="certrow" aria-label="Standards and certifications"><li><img src="../../asset/etaxgo-home-page/security-etda-sp-advanced.webp" alt="ETDA Service Provider Advanced" width="510" height="234" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-rd-service-provider.webp" alt="Service Provider for e-Tax Invoice &amp; e-Receipt" width="516" height="216" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-ebxml.webp" alt="ebXML" width="407" height="175" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27001.webp" alt="ISO/IEC 27001" width="120" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-29110.webp" alt="ISO/IEC 29110" width="120" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27701.webp" alt="ISO/IEC 27701" width="231" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-home-page/security-atsi.webp" alt="ATSI, Association of Thai Software Industry" width="611" height="596" loading="lazy" decoding="async"></li></ul>
+      <ul class="certrow" aria-label="Standards and certifications"><li><a href="https://www.etda.or.th/edsp/69-021.pdf" target="_blank" rel="noopener" aria-label="View the ETDA certificate no. 69-021 (PDF, opens in a new tab)"><img src="../../asset/etaxgo-home-page/security-etda-sp-advanced.webp" alt="ETDA Service Provider Advanced" width="510" height="234" loading="lazy" decoding="async"></a></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-rd-service-provider.webp" alt="Service Provider for e-Tax Invoice &amp; e-Receipt" width="516" height="216" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-ebxml.webp" alt="ebXML" width="407" height="175" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27001.webp" alt="ISO/IEC 27001" width="120" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-29110.webp" alt="ISO/IEC 29110" width="120" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-highlight-hidden-cost-page/security-iso-27701.webp" alt="ISO/IEC 27701" width="231" height="120" loading="lazy" decoding="async"></li><li><img src="../../asset/etaxgo-home-page/security-atsi.webp" alt="ATSI, Association of Thai Software Industry" width="611" height="596" loading="lazy" decoding="async"></li></ul>
       <ul class="tx-grid standards standards--sm">
         <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-pen" aria-hidden="true"></span></span><h3>PKI digital signature</h3><p>Both XML (XAdES) and PDF (PAdES) files signed through an&nbsp;HSM</p></li>
         <li class="tx-card tx-card--feature"><span class="tx-icobox"><span class="ic i-file-check" aria-hidden="true"></span></span><h3>PDF/A-3 with embedded XML</h3><p>One complete file you can verify as the original, to Revenue Department&nbsp;rules</p></li>
@@ -1381,7 +1410,7 @@ main{--hero-overlap:72px}
   root.classList.add('js');
   var groups = [
     ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
-    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.wf5 > li', 70], ['.standards > li', 40], ['.cmp', 0], ['.vcmp', 0], ['.dk-grid > li', 50],
+    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.duties > li', 70], ['.standards > li', 40], ['.cmp', 0], ['.vcmp', 0], ['.dk-grid > li', 50],
     ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
     ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
     ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]

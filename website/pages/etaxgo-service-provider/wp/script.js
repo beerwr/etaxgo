@@ -13,7 +13,7 @@
   root.classList.add('js');
   var groups = [
     ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
-    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.wf5 > li', 70], ['.standards > li', 40], ['.cmp', 0], ['.vcmp', 0], ['.dk-grid > li', 50],
+    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.duties > li', 70], ['.standards > li', 40], ['.cmp', 0], ['.vcmp', 0], ['.dk-grid > li', 50],
     ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
     ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
     ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]

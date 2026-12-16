@@ -15,7 +15,7 @@
     ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
     ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.wf5 > li', 70], ['.standards > li', 40], ['.cmp', 0], ['.dk-grid > li', 50],
     ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
-    ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
+    ['.models > li', 70], ['.chmap', 0], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
     ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]
   ];
   var pending = [];
@@ -66,22 +66,47 @@
     document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
   })();
 
-  /* Service hero: step through the three scenes, one at a time, while the panel is on screen */
+  /* Service hero: coverflow of three screens. Every 5 s the right one comes to the front; a side screen or a dot brings
+     that screen forward. Pauses on hover, on keyboard focus, off screen and in a hidden tab; reduced motion = no autoplay. */
   (function () {
-    var v = page.querySelector('.wfl'); if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var cards = v.querySelectorAll('.wfl__card'), i = 0, t = null;
-    function step() {
-      var prev = cards[i];
-      prev.classList.remove('is-on'); prev.classList.add('is-out');
-      setTimeout(function () { prev.classList.remove('is-out'); }, 700);
-      i = (i + 1) % cards.length;
-      cards[i].classList.add('is-on');
+    var stage = page.querySelector('.stage[data-carousel]'); if (!stage) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = [].slice.call(stage.querySelectorAll('.shot')), order = cards.slice();
+    var t = null, hover = false, focus = false, seen = !('IntersectionObserver' in window);
+    var nav = document.createElement('div');
+    nav.className = 'stage-dots';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'เลือกหน้าจอที่จะดู');
+    var dots = cards.map(function (card) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', card.getAttribute('data-label'));
+      b.addEventListener('click', function () { bring(card); });
+      nav.appendChild(b);
+      return b;
+    });
+    stage.parentNode.insertBefore(nav, stage.nextSibling);
+    function paint() {
+      order.forEach(function (c, i) { c.setAttribute('data-pos', 'lcr'.charAt(i)); });
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', cards[i] === order[1] ? 'true' : 'false'); });
     }
-    function run(on) { if (on && !t) t = setInterval(step, 4200); if (!on && t) { clearInterval(t); t = null; } }
-    var seen = false;
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(seen && !document.hidden); }).observe(v);
-    document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
+    function next() { order.push(order.shift()); paint(); }
+    function run() {
+      clearInterval(t); t = null;
+      if (!reduce && seen && !hover && !focus && !document.hidden) t = setInterval(next, 5000);
+    }
+    function bring(card) {
+      if (card === order[2]) next(); else if (card === order[0]) { order.unshift(order.pop()); paint(); }
+      run();
+    }
+    cards.forEach(function (c) { c.addEventListener('click', function () { bring(c); }); });
+    stage.addEventListener('mouseenter', function () { hover = true; run(); });
+    stage.addEventListener('mouseleave', function () { hover = false; run(); });
+    nav.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); run(); });
+    nav.addEventListener('focusout', function () { focus = false; run(); });
+    if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(stage);
+    document.addEventListener('visibilitychange', run);
+    paint(); run();
   })();
 
   /* Benefit calculator: Artifact unit costs (paper 0.60, ink 0.50, storage 0.15, delivery 20.00), all editable */

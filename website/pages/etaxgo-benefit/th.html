@@ -290,7 +290,7 @@ input.tx-input:focus, textarea.tx-input:focus{outline:none;border-color:var(--c-
 
 /* ── Hero: red sheet, white copy, lead form beside ── */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;padding:var(--hero-pt) 0 112px}
-.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--hero-scrim);pointer-events:none}
+.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:rgba(0,0,0,.82);pointer-events:none}
 .hero .tx-container{max-width:1680px} /* user, 2026-12-01: "ขยาย max width section" (was 1440) */
 /* the form card is 600 wide from 1280, 460 at 1024–1279 (user, 2026-11-26: "ขยาย box field อีกหน่อย เล็กไป", then "ขยาย width"; was 480 / 420, then 544) */
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
@@ -417,7 +417,6 @@ input.tx-input:focus, textarea.tx-input:focus{outline:none;border-color:var(--c-
 @media (max-width: 1023px){
   :root{--fs-display:48px;--lh-display:64px;--fs-h1:36px;--lh-h1:52px;--fs-h2:26px;--lh-h2:36px;--sec-pad:96px;--sheet-r:32px;--panel-r:32px}
   .hero{background-image:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp');background-size:100% auto;background-position:center top;--hero-pt:72px;padding-bottom:120px}
-  .hero::before{background:var(--hero-scrim-v)}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:80px}
   .hero__copy{max-width:680px}
   .stats__item b{font-size:56px;line-height:64px}
@@ -498,7 +497,7 @@ input.tx-input:focus, textarea.tx-input:focus{outline:none;border-color:var(--c-
 .calc__range{width:100%;margin-top:16px;accent-color:var(--c-accent);height:24px;cursor:pointer}
 .calc__range:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
 .calc__scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--c-text-muted);font-variant-numeric:tabular-nums}
-.calc__out{position:relative;padding:40px;color:#fff;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,var(--red-700) 0%,var(--red-800) 100%);display:flex;flex-direction:column;justify-content:center}
+.calc__out{position:relative;padding:40px;color:#fff;background:var(--c-inverse-bg);display:flex;flex-direction:column;justify-content:center}
 .calc__out > span{font-size:var(--fs-sm);color:#FDE8E9}
 .calc__total{margin-top:6px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .calc__total small{font-size:32px;margin-left:8px}
@@ -561,7 +560,6 @@ input.tx-input:focus, textarea.tx-input:focus{outline:none;border-color:var(--c-
 @media (hover:hover){.sheet .faq-item:not(.open):hover{background:#FCFCFC;box-shadow:inset 0 0 0 1px var(--c-border)}}
 
 /* contrast fixes (tools/contrast-check.py) */
-.calc__out{background:linear-gradient(150deg,var(--red-700) 0%,var(--red-800) 100%)}
 /* round 4 (2026-11-27): icons everywhere, stats as their own section (reference design), photo in hidden cost */
 /* Standards: empeo security band (empeo-highlight-payroll-outsourcing .security) */
 /* CTA photo (user, 2026-11-27: "CTA Section ขอภาพด้วย") */
@@ -652,7 +650,6 @@ main{--hero-overlap:72px}
   main{--hero-overlap:160px}
   .hero{--hero-pt:96px}
   /* even scrim: the copy now sits over the middle of the photo */
-  .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.9) 100%)}
 }
 @media (min-width:1024px){main{--hero-overlap:240px}.hero{--hero-pt:104px}.hero__grid{gap:56px}}
 /* desktop: headline and lead each on one line (user, 2026-12-01: "desktop ลอง ... บรรทัดเดียว") */
@@ -717,11 +714,11 @@ main{--hero-overlap:72px}
 .cmp tbody tr:nth-child(odd){background:#FAFAFA}
 .cmp tbody th{font-weight:600}
 .cmp td{color:var(--c-text-2)}
-.cmp .is-hl{background:rgba(235,28,38,.06)}
-.cmp tbody tr:nth-child(odd) .is-hl{background:rgba(235,28,38,.09)}
-.cmp td.is-hl{color:var(--c-text);font-weight:600}
-.cmp td.is-hl .ic{width:18px;height:18px;margin-right:8px;vertical-align:-3px;color:var(--c-success)}
-.cmp thead .is-hl{box-shadow:inset 0 4px 0 var(--c-accent)}
+.cmp .is-hl{background:#1C2537;color:#fff}
+.cmp tbody tr:nth-child(odd) .is-hl{background:#222B3D}
+.cmp td.is-hl{color:#fff;font-weight:600}
+.cmp td.is-hl .ic{width:18px;height:18px;margin-right:8px;vertical-align:-3px;color:#4ADE80}
+@media (min-width:768px) and (max-width:1023px){.cmp th,.cmp td{padding-left:18px;padding-right:18px}}   /* the sheet narrows the table: keeps the row labels on one line */
 @media (max-width:767px){
   .cmp table,.cmp thead,.cmp tbody{display:block}
   .cmp colgroup{display:none}
@@ -888,20 +885,9 @@ main{--hero-overlap:72px}
 @media (max-width:639px){.calc .tx-btn{white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px;text-align:center;line-height:var(--lh-body)}}
 @media (min-width:1024px) and (max-width:1279px){.split{gap:40px}}
 
-/* ── Supporting-visual background (user, 2026-12-02: like Venio Marketing Automation "Building Blocks", in eTaxGo colours).
-      Brand red base, magenta glow top left, sky-blue to violet glow top right, orange-amber dune bottom right, fine grain.
-      Use .vis-bg on any panel that holds a supporting visual; the white UI floats on top with a red-tinted shadow. ── */
-:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='.38'/%3E%3C/svg%3E")}
+/* ── Supporting-visual background: flat ink (user, 2026-12-16: "ไม่เอา Gradient เลย"). Use .vis-bg on any panel that holds a supporting visual. ── */
 .vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);
-  background:var(--grain) 0 0/180px 180px,
-    radial-gradient(62% 58% at 102% -4%,#5CC8FF 0%,rgba(59,130,246,.9) 28%,rgba(124,58,237,.45) 52%,rgba(124,58,237,0) 72%),
-    radial-gradient(80% 110% at 116% 108%,#FFC93D 0%,#FF9A1F 26%,#FF5A1F 44%,rgba(255,90,31,0) 58%),
-    radial-gradient(90% 75% at -5% -10%,#F5338A 0%,rgba(245,51,138,.55) 35%,rgba(245,51,138,0) 65%),
-    linear-gradient(155deg,#E8175A 0%,#EB1C26 42%,#D8141F 70%,#C4161F 100%)}
-/* vibrant "dune" wallpaper (user, 2026-12-02: "อยากให้ออกโทนแดงมากกว่า", then a laptop photo with the macOS-style red, magenta and orange
-   wallpaper: "เอาตามสีจอนี้ แต่ให้ปรับ vibrant ใหม่"): brand red base, a magenta-pink glow top left, a sky-to-blue glow fading
-   through violet top right ("ลองเพิ่มน้ำเงินฟ้าแซมไปด้วย ไม่เอาวงขาวๆ": no white sheen ring), an orange-to-amber dune bottom right.
-   Our own gradient, not the Apple wallpaper image. */
+  background:var(--c-inverse-bg)}
 
 /* ── Radius scaled to card size (user, 2026-12-02: "round radius เยอะไป การ์ดไม่ได้ใหญ่มาก").
       Small cards 16, wide panels 24 (20 tablet, 16 phone), inner rows and chips 12. Full-width sheets keep --sheet-r. ── */
@@ -913,13 +899,13 @@ main{--hero-overlap:72px}
 .faq-item, .faq-q, .perks .tx-icobox{border-radius:12px}
 
 /* ── Card visuals (user, 2026-12-02: "มีแต่ Plain ไม่มีภาพประกอบ"): real captures, photos and logos only (rule 6).
-      .cv sits at the top of a card: a red .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
+      .cv sits at the top of a card: an ink .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
       a phone capture (.cv--phone), or a photo (.cv--photo). ── */
 .cv{position:relative;overflow:hidden;height:184px;margin-bottom:20px;padding:20px 0 0 20px}
 .cv.vis-bg{border-radius:12px}
-.cv img{display:block;width:var(--w,124%);max-width:none;height:auto;border-radius:8px 0 0 0;background:#fff;box-shadow:0 2px 6px rgba(155,15,23,.12),0 16px 32px rgba(155,15,23,.28)}
+.cv img{display:block;width:var(--w,124%);max-width:none;height:auto;border-radius:8px 0 0 0;background:#fff;box-shadow:0 2px 6px rgba(2,6,23,.12),0 16px 32px rgba(2,6,23,.28)}
 .cv--phone{display:flex;justify-content:center;align-items:flex-start;padding:20px 0 0} /* flex-start: a stretched item squashed the capture (user, 2026-12-02: "อย่าบี้ UI สิ") */
-.cv--phone img{flex:none;height:auto;max-width:calc(100% - 32px) !important;width:188px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 16px 24px rgba(155,15,23,.3))}
+.cv--phone img{flex:none;height:auto;max-width:calc(100% - 32px) !important;width:188px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 16px 24px rgba(2,6,23,.3))}
 .cv + h3,.cv + .tx-badge + h3{margin-top:0}
 .cv + .tx-badge{align-self:flex-start}
 /* full-bleed: the visual fills the card's top, left and right edges, the card clips it to its own corners
@@ -997,13 +983,13 @@ main{--hero-overlap:72px}
 /* ── Perks: the 2x visual (user, 2026-12-08: "ขอดูสวยกว่านี้ ไม่ต้องใช้ Font Gofive ได้"). A system display face for the figure,
       and a two-bar comparison: general expenses 1x, e-Tax system 2x. ── */
 .perks__x{gap:20px}
-.perks__n{display:flex;align-items:flex-start;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:136px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 12px 40px rgba(120,10,20,.35)}
+.perks__n{display:flex;align-items:flex-start;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:136px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 12px 40px rgba(2,6,23,.35)}
 .perks__n i{margin-left:4px;font-style:normal;font-size:.5em;line-height:1.1;font-weight:600;opacity:.85}
 .perks__bars{display:grid;gap:10px;width:min(340px,80%)}
 .perks__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:var(--fs-sm);font-weight:600}
 .perks__bar em{font-style:normal;white-space:nowrap}
 .perks__bar i{font-style:normal;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;font-weight:800}
-.perks__bar.is-hi{background:#fff;color:var(--red-700,#C4161F);box-shadow:0 12px 28px rgba(120,10,20,.3)}
+.perks__bar.is-hi{background:#fff;color:var(--red-700,#C4161F);box-shadow:0 12px 28px rgba(2,6,23,.3)}
 @media (max-width:639px){.perks__n{font-size:104px}.perks__bars{width:88%}.perks__bar{height:36px;font-size:var(--fs-xs)}.perks__bar[style*="52%"]{--w:62% !important}}
 .perks h3 + p{text-wrap:balance}
 /* ── Red CTA band, stacked (below 1024): everything centred (user, 2026-12-08: "ตามรูปถ้าแบบนี้ก็ align center เถอะ") ── */
@@ -1059,6 +1045,18 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
   .roles .cv, .roles > li:last-child .cv{height:auto;min-height:0;aspect-ratio:2/1}
   .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
 }
+/* ── Tone: ink and deep red (user, 2026-12-16, values from the marketing draft). Same block on Home, Service, Benefit and Service Provider. ── */
+.tx-sechead h2 em{color:var(--red-700)}
+.sheet.price-band.vis-bg{background:var(--red-700)}
+.calc__out > span{color:var(--c-inverse-text-2)}
+.perks__x span{color:#fff}
+.perks__x .perks__bar.is-hi{color:var(--red-700)}
+/* Phones: each answer is its own ink tile, since the topic row breaks the column. */
+@media (max-width:767px){
+  .cmp .is-hl{margin:0 12px 12px 0;padding:10px 12px;border-radius:8px}
+  .cmp thead .is-hl{margin-top:12px}
+}
+@media (max-width:379px){.cmp thead img{height:18px}}
 </style>
 </head>
 <body class="site pg-benefit">
@@ -1109,7 +1107,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
   </section>
 
   <!-- ═══ Tax and sales benefits ═══ -->
-  <section class="sheet tx-section after-hero" id="perks" aria-labelledby="perk-h">
+  <section class="tx-section after-hero" id="perks" aria-labelledby="perk-h">
     <div class="tx-container">
       <div class="tx-sechead tx-sechead--center">
         <span class="tx-eyebrow" lang="en">Tax benefits</span>
@@ -1132,7 +1130,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
   </section>
 
   <!-- ═══ Paper vs e-Tax ═══ -->
-  <section class="tx-section" id="compare" aria-labelledby="cmp-h">
+  <section class="sheet tx-section" id="compare" aria-labelledby="cmp-h">
     <div class="tx-container">
       <div class="tx-sechead tx-sechead--center">
         <span class="tx-eyebrow" lang="en">Paper vs e-Tax</span>
@@ -1142,7 +1140,7 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
         <table>
           <caption class="sr-only">เปรียบเทียบใบกำกับภาษีกระดาษ กับ e-Tax กับ eTaxGo</caption>
           <colgroup><col class="c-k"><col><col></colgroup>
-          <thead><tr><th scope="col"><span class="sr-only">หัวข้อ</span></th><th scope="col">ใบกำกับภาษีกระดาษ</th><th scope="col" class="is-hl"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal.webp" width="1102" height="282" alt="">e-Tax กับ eTaxGo</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">หัวข้อ</span></th><th scope="col">ใบกำกับภาษีกระดาษ</th><th scope="col" class="is-hl"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1048" height="240" alt="">e-Tax กับ eTaxGo</th></tr></thead>
           <tbody>
             <tr><th scope="row">การจัดทำและจัดเก็บ</th><td>พิมพ์และเก็บเป็นแฟ้มกระดาษ</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>สร้างและเก็บบนระบบออนไลน์</td></tr>
             <tr><th scope="row">การลงนาม</th><td>ลายเซ็นปากกา</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ลายมือชื่อดิจิทัลที่ตรวจสอบได้</td></tr>
