@@ -957,6 +957,16 @@ main :is(.tx-card,.flow,.model,.stack-list) :is(p,li):not(:has(.nb)),main li > d
 @media (min-width:1024px) and (max-width:1279px){ #benefit-roles .tx-card{padding-inline:20px} #benefit-roles .tx-frame{margin-inline:-20px} #benefit-roles .tx-checks .nb{white-space:normal} }
 .keep{display:inline-block;white-space:nowrap}
 .nw{white-space:nowrap}   /* a number or hyphenated name that never splits, at any width */
+/* Table hover (user, 2026-12-17): the brief's lift, in a lighter slate instead of its red glow. The other side steps back. */
+@media (hover:hover) and (pointer:fine) and (min-width:640px){
+  .cmp--duel tbody :is(th,td){transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+  .cmp--duel tbody tr:hover td:not(.is-hl){opacity:.6}
+  .cmp--duel tbody tr:nth-child(n):hover td.is-hl{z-index:1;border-radius:14px;border-bottom-color:transparent;background:#34415B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 32px -16px rgba(0,0,0,.6)}
+  .cmp--duel::after{transition:bottom var(--dur-fast) var(--ease-out)}
+  .cmp--duel:has(tbody tr:last-child:hover)::after{bottom:0}   /* the column card ends with the last row while it is lit */
+  .cmp--duel tbody tr:last-child:hover td.is-hl{border-radius:14px 14px 24px 24px}
+}
+@media (prefers-reduced-motion:reduce){ .cmp--duel tbody :is(th,td),.cmp--duel::after{transition:none} }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

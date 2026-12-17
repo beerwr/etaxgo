@@ -1061,6 +1061,15 @@ main :is(.tx-card,.flow,.model,.stack-list) :is(p,li):not(:has(.nb)),main li > d
 /* the two cells of a pair start at the same height (user 2026-12-16) */
 @media (max-width:639px){ .vcmp__cell--us,.vcmp__cell--them{align-items:flex-start} }
 .nw{white-space:nowrap}   /* a number or hyphenated name that never splits, at any width */
+/* Table hover (user, 2026-12-17): the brief's lift, in a lighter slate instead of its red glow. The other side steps back. */
+@media (hover:hover) and (pointer:fine) and (min-width:640px){
+  .sheet--ink .vcmp--duo .vcmp__cell{position:relative;transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+  .sheet--ink .vcmp--duo .vcmp__row:not(.vcmp__row--head):hover .vcmp__cell--us{z-index:1;border-radius:14px;border-bottom-color:transparent;background:#34415B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 32px -16px rgba(0,0,0,.6);transform:scale(1.03)}
+  .sheet--ink .vcmp--duo .vcmp__row:not(.vcmp__row--head):hover .vcmp__cell--them{opacity:.6}
+  .sheet--ink .vcmp--duo .vcmp__row:not(.vcmp__row--head):last-child:hover .vcmp__cell--us{margin-bottom:-18px;padding-bottom:38px;border-radius:14px 14px 24px 24px}   /* grows to the card's edge */
+}
+@media (hover:hover) and (pointer:fine) and (min-width:640px) and (max-width:1199px){ .sheet--ink .vcmp--duo .vcmp__row:not(.vcmp__row--head):last-child:hover .vcmp__cell--us{padding-bottom:36px} }
+@media (prefers-reduced-motion:reduce){ .sheet--ink .vcmp--duo .vcmp__cell{transition:none} .sheet--ink .vcmp--duo .vcmp__row:not(.vcmp__row--head):hover .vcmp__cell--us{transform:none} }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
