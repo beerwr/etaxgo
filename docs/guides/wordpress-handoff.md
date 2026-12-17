@@ -96,7 +96,7 @@ Thrive registers each weight as a separate font family — **never put `@font-fa
 |--------|--------------------|
 | 400 | `gofive-text` |
 | 500 (default) | `gofive-medium` |
-| 600–700 | `gofive-bold` |
+| 600–800 | `gofive-bold` |
 
 ```css
 /* default body */

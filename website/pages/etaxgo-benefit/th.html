@@ -172,50 +172,88 @@
   :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
 }
 
-/* ═══════════════ Base ═══════════════ */
+/* ── Page tokens: the brief (etaxgo-Web-final-embedded.html), only what differs from tokens.css ── */
+:root {
+  --fs-hero:52px;
+  --lh-hero:68px;
+  --fs-h1:48px;
+  --lh-h1:64px;
+  --sec-pad:120px;
+  --sheet-inset:40px;
+  --sheet-r:48px;
+  --panel-r:32px;
+  --card-r:24px;
+  --tile-r:16px;
+  --shadow-soft:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --shadow-lift:0 2px 4px rgba(15,23,42,.04),0 16px 40px rgba(15,23,42,.10);
+  --shadow-hero:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22);
+  --shadow-on-red:0 2px 6px rgba(155,15,23,.12),0 24px 48px rgba(155,15,23,.32);
+}
+/* Breakpoints (the only values): phone <640 · tablet 640–1023 · desktop ≥1024 · wide ≥1280 */
+@media (max-width:1279px){ :root{ --fs-hero:48px; --lh-hero:64px; } }
+@media (max-width:1023px){ :root{ --fs-h1:36px; --lh-h1:52px; --fs-h2:26px; --lh-h2:36px; --grid-gap:20px; --sec-pad:96px;
+  --sheet-inset:32px; --sheet-r:32px; --panel-r:24px; --card-r:20px; --tile-r:12px; } }
+@media (max-width:639px){ :root{ --fs-hero:28px; --lh-hero:40px; --fs-h1:28px; --lh-h1:40px; --fs-h2:24px; --lh-h2:34px;
+  --gutter:16px; --grid-gap:16px; --sec-pad:64px; --sheet-inset:12px; --sheet-r:24px; --panel-r:20px; --card-r:16px; } }
+@media (max-width:359px){ :root{ --fs-hero:24px; --lh-hero:36px; } }
+@media (prefers-reduced-motion:reduce){ :root{ --dur-fast:0ms; --dur-base:0ms; --dur-slow:0ms; } }
+
+/* ═══════════════ 2. Base ═══════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-sans);color:var(--c-text);background:var(--c-bg);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 img,svg{display:block}
 ul,ol{list-style:none}
-.nb{white-space:nowrap}
-h1, h2, h3, blockquote, .tx-sechead p{text-wrap:balance}
+em{font-style:normal}
+h1,h2,h3,blockquote{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
+.nb{white-space:nowrap}          /* one Thai phrase that must not break inside */
+        /* a phrase pinned to the word before it */
 .num{font-variant-numeric:tabular-nums}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [id]{scroll-margin-top:var(--scroll-offset)}
-#calc{scroll-margin-top:var(--calc-offset,120px)} /* land with the cost chips in view (user, 2026-12-01) */
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+/* phones: a phrase still moves to the next line as one unit, but wraps inside itself if it is wider than the line */
+@media (max-width:1023px){ .nb{display:inline-block;white-space:normal} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 
-/* icons (Lucide, CSS mask) */
+/* Icons: Lucide, drawn with a CSS mask so they take currentColor. <span class="ic i-NAME" aria-hidden="true"></span> */
 .ic{display:inline-block;width:20px;height:20px;flex-shrink:0;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.i-arrow-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")/*icon:lucide/arrow-right*/}
-.i-badge-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/badge-check*/}
-.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/}
-.i-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/shield-check*/}
-.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/calendar-check*/}
 
-/* ═══════════════ DS components used on this page (copied from the Design Library) ═══════════════ */
+/* ═══════════════ 3. Layout ═══════════════ */
 .tx-container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.tx-container--wide{max-width:1440px}
 .tx-section{padding:var(--sec-pad) 0}
+/* Sheet: rounded block inset from the viewport edge. Grey by default; --ink = dark; .vis-bg = red. */
+.sheet{margin:0 var(--sheet-inset);border-radius:var(--sheet-r);background:var(--c-bg-subtle)}
+.sheet + .sheet{margin-top:var(--sheet-inset)}
+.sheet--ink{background:var(--c-inverse-bg);color:var(--c-inverse-text)}
+main > .sheet:last-child{margin-bottom:var(--sheet-inset)}
+@media (max-width:639px){ .sheet > .tx-container{padding-left:24px;padding-right:24px} }
 
+/* Red "vibrant dune" background: closing CTA sheet and supporting-visual panels only */
+.vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);color:#fff;background:var(--c-inverse-bg)}
+.sheet.vis-bg{border-radius:var(--sheet-r)}
+
+/* ═══════════════ 4. Section head ═══════════════ */
 .tx-eyebrow{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;color:var(--c-accent-text)}
 .tx-sechead{max-width:var(--measure)}
 .tx-sechead--center{margin:0 auto;text-align:center}
-.tx-sechead h2{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);margin-top:8px}
-.tx-sechead h2 em{font-style:normal;color:var(--c-accent)}
-.tx-sechead p{color:var(--c-text-2);margin-top:12px;max-width:var(--measure-narrow)}
+.tx-sechead h2{margin-top:8px;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);text-wrap:balance}
+.tx-sechead h2 em{color:var(--c-accent)}
+.tx-sechead p{margin-top:12px;max-width:var(--measure-narrow);font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2);text-wrap:balance}
 .tx-sechead--center p{margin-left:auto;margin-right:auto}
-.tx-sechead:has(#shot-h),.tx-sechead:has(#uc-h),.tx-sechead:has(#how-h){max-width:none}
-.tx-sechead:has(#how-h) p{max-width:none}
 .tx-sechead + *{margin-top:var(--sp-12)}
+.tx-sechead .tx-badge{height:30px;padding:0 14px;font-size:var(--fs-sm);color:var(--red-700);background:var(--red-50)}
+@media (max-width:639px){ .tx-sechead p{font-size:var(--fs-body);line-height:var(--lh-body)} }
+.sheet--ink .tx-eyebrow,.sheet--ink .tx-sechead p{color:var(--c-inverse-text-2)}
+.subhead{margin-top:var(--sp-16);text-align:center;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.subhead + *{margin-top:32px}
+@media (max-width:639px){ .subhead{font-size:20px;line-height:30px;margin-top:48px} }
 
-
-.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
-  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);
-  text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
+/* ═══════════════ 5. Buttons and links ═══════════════ */
+.tx-btn{--h:40px;--px:18px;--fs:var(--fs-sm);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);
+  border:1px solid transparent;border-radius:var(--r-md);font-size:var(--fs);line-height:1;font-weight:var(--fw-semibold);text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;
   transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .tx-btn .ic{width:18px;height:18px}
 .tx-btn--lg{--h:48px;--px:24px;--fs:var(--fs-body)}
@@ -224,1013 +262,867 @@ p,li,dd{text-wrap:pretty}
 .tx-btn--primary:active{background:var(--c-accent-press)}
 .tx-btn--secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
 .tx-btn--secondary:hover{background:var(--c-bg-subtle);border-color:var(--c-border-strong)}
-.tx-btn--secondary:active{background:var(--c-bg-sunk)}
+.tx-btn--inverse{background:#fff;color:var(--red-700)}            /* the one button on a red panel */
+.tx-btn--inverse:hover{background:var(--red-50)}
 .tx-btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+:is(.tx-actions,.hero__actions,.price-band__btns){display:flex;flex-wrap:wrap;gap:12px}
+@media (hover:hover) and (pointer:fine){ .tx-btn .i-arrow-right{transition:transform var(--dur-fast) var(--ease-out)} .tx-btn:hover .i-arrow-right{transform:translateX(3px)} }
+@media (max-width:639px){ :is(.tx-actions,.hero__actions,.price-band__btns){flex-direction:column;align-items:center;width:100%} :is(.tx-actions,.hero__actions,.price-band__btns) .tx-btn{width:100%;max-width:320px} }
 
-
-/* C2 field: floating label, from the empeo register form (user, 2026-11-26). The label rests inside the 44px box and rises
-   onto the top border at 12px when the field is focused, filled, autofilled, or is a dropdown. Every .tx-input needs a placeholder
-   (a hint, or " ") because the rest state keys off :placeholder-shown. On a non-white surface set --tx-field-bg. */
-.tx-field{position:relative;display:grid;gap:6px;width:100%}
-.tx-label{position:absolute;top:0;left:0;z-index:2;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
-  font-size:var(--fs-sm);line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
-  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s var(--dur-base)}
-.tx-field:focus-within > .tx-label,.tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.tx-field:has(.tx-input:autofill) > .tx-label,
-.tx-field:has(.tx-dd) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{
-  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:var(--tx-field-bg,var(--c-surface));
-  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s}
-.tx-field:focus-within > .tx-label,.tx-field:has(.tx-dd__btn[aria-expanded="true"]) > .tx-label,.tx-field:has(.tx-input.is-focus) > .tx-label{color:var(--c-accent-text)}
-.tx-field:has([aria-invalid="true"]) > .tx-label{color:var(--c-danger)}
-.tx-field:has(.tx-input:disabled) > .tx-label{color:var(--c-text-disabled)}
-.tx-input{width:100%;height:44px;padding:0 16px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:var(--r-lg);font-size:var(--fs-sm);line-height:20px;color:var(--c-text);
-  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
-.tx-input::placeholder{color:var(--c-text-muted);transition:opacity var(--dur-base) var(--ease-out)}
-.tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
-.tx-input:hover{border-color:var(--c-border-strong)}
-input.tx-input:focus, textarea.tx-input:focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
-.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
-.tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
-.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.tx-input:-webkit-autofill,.tx-input:-webkit-autofill:hover{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset;-webkit-text-fill-color:var(--c-text);caret-color:var(--c-text)}
-.tx-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--c-surface) inset,0 0 0 .5px var(--c-accent)}
-@media (pointer:coarse){.tx-input{font-size:16px}} /* iOS zooms into inputs under 16px */
-/* Dropdown: follows the app's Select (components/ui/select.tsx): 40px trigger, popup radius 8 + 4px padding, 36px options radius 6, red tint on hover and selected, check on selected */
-
-.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center}
-.tx-icobox .ic{width:22px;height:22px}
-
-.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
-.tx-badge .ic{width:14px;height:14px}
-
-.tx-checks{display:grid;gap:8px}
-.tx-checks li{position:relative;padding-left:28px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-.tx-checks li::before{content:'';position:absolute;top:2px;left:0;width:18px;height:18px;background:var(--c-success);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")/*icon:lucide/circle-check*/ center/contain no-repeat}
-
-
-/* ── Navbar (C6) ── */
-
-/* ═══════════════ Page: etaxgo-highlight-e-tax-invoice ═══════════════ */
-/* Layout after calendly.com (user, 2026-11-26): rounded "sheets" inset from the viewport,
-   a red hero sheet, feature rows with a square visual panel. Page exception: bigger headings,
-   section padding 120/96/64 (docs/pages/etaxgo-highlight-e-tax-invoice.md). */
-:root{--fs-display:64px;--lh-display:80px;--fs-h1:48px;--lh-h1:64px;--sec-pad:120px;
-  --sheet-inset:24px;--sheet-r:48px;--panel-r:40px}
-.tx-sechead h2, .hero h1, .standards h3{font-weight:700}
-.tx-sechead p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
-
-/* Sheets: rounded containers inset from the viewport edge */
-.sheet{margin:0 var(--sheet-inset);border-radius:var(--sheet-r);background:var(--c-bg-subtle)}
-.sheet + .sheet{margin-top:var(--sheet-inset)}
-.sheet.tx-section{padding:var(--sec-pad) 0}
-.sheet + .sheet{margin-top:var(--sheet-inset)}
-#how.sheet.tx-section{padding:88px 0}
-
-/* Visual panel (DESIGN.md F1.2) */
-
-/* ── Hero: red sheet, white copy, lead form beside ── */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#0A0A0A url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp') center 30% / cover no-repeat;color:#fff;--hero-pt:96px;padding:var(--hero-pt) 0 112px}
-.hero::before{content:'';position:absolute;z-index:-1;inset:0;background:rgba(0,0,0,.82);pointer-events:none}
-.hero .tx-container{max-width:1680px} /* user, 2026-12-01: "ขยาย max width section" (was 1440) */
-/* the form card is 600 wide from 1280, 460 at 1024–1279 (user, 2026-11-26: "ขยาย box field อีกหน่อย เล็กไป", then "ขยาย width"; was 480 / 420, then 544) */
-.hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
-/* Desktop: the hero fills the first screen and its text and form sit centred in the first screen
-   (user, 2026-11-26: the form sat low and ran into the bottom edge; then "ยืด margin bottom นิดนึง": bottom padding 104 desktop, 120 tablet, 80 phone). It grows past the screen only when the content needs it. */
-@media (min-width:1024px){
-  .hero{--hero-pt:48px;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding-bottom:104px}
-  .hero > .tx-container{width:100%}
-}
-.hero .tx-badge{height:28px;padding:0 12px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
-.hero h1{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-tight);margin-top:20px;color:#fff}
-.hero h1 em{font-style:normal;color:var(--c-accent)}
-.hero__line{display:block}
-.hero__lead{font-size:var(--fs-body);line-height:var(--lh-body);color:#E2E8F0;margin-top:16px;max-width:var(--measure-narrow)}
-.hero .tx-checks{margin-top:16px;gap:6px}
-.hero .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:#fff}
-.hero .tx-checks li::before{top:3px;background:#fff}
-
-/* Lead form card */
-/* implied consent under the button instead of a checkbox (user, 2026-11-27, the empeo pattern) */
-/* Page exception (user, 2026-11-26: "ฝั่งการ์ดยังตัวเล็กใน desktop view"): from 1280 the form card's type steps up one size next to the
-   64px headline: title 28/38, intro 16/24, fields 52 high with 16px text and label (C2 default is 44 / 14), terms line 14/21, button 56 / 18. */
-
-/* ── Integration logos: own white section, real brand logos ── */
-
-/* ── Product sheet: dashboard in a window on the ink panel, two real cards lifted out, stats below ── */
-/* Tabs: one per app menu (DESIGN C6 .tx-tab) */
-/* The rule under the tabs is an inset shadow, so the selected tab's 2px underline sits on it without overflowing: the row scrolls sideways only */
-/* Smoother screen tabs (user, 2026-11-27: "micro animation ยังไม่พอ … ควรจะ smooth กว่านี้"): one red indicator slides between tabs
-   instead of each tab drawing its own underline; the screen and its caption cross-fade with a 16px slide in the direction of travel
-   (a tab to the right comes in from the right). Opacity and transform only, 280ms; all instant under reduced motion. */
-/* the capture's own sidebar switches screens too (mouse only; the tabs stay the accessible control) */
-.stats__item{border-left:var(--line);padding:4px 32px 4px 48px}
-.stats__item b{display:block;font-size:80px;line-height:88px;font-weight:700;letter-spacing:-.03em;color:var(--c-accent);font-variant-numeric:tabular-nums}
-.stats__item h3{margin-top:28px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;color:var(--c-text)}
-.stats__item p{margin-top:10px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2);text-wrap:pretty}
-
-/* ── Use cases: photo cards ── */
-.standards{--cols:3}
-/* Use cases = the empeo IOMO "Popular models" carousel (user, 2026-11-26; empeo/website/pages/empeo-iomo th.html .hl-*),
-   values copied, empeo colours swapped for eTaxGo tokens. 16:9 slides in a row; the track starts on the content line
-   and the next slide peeks in from the right; caption over a dark wash on the left; dots + prev/next below.
-   Under 768 the caption moves under the photo. */
-
-/* ── How it works: feature row, step list + square visual ── */
-/* text 1 : visual 2, gap 56 (user, 2026-11-26: "Visual ใหญ่ขึ้น Text ซ้ายลดลงหน่อย", then "ใหญ่อีก" twice; was 1 : 1, 5 : 7, 4 : 7) */
-/* the divider sits under each step and carries the red countdown bar (8 s, matches AUTO_MS in the script) */
-.step{position:relative;border-bottom:var(--line)}
-.step::before{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--c-accent);transform:scaleX(0);transform-origin:left center;transition:transform var(--dur-slow) var(--ease-out)}
-/* the whole step is the hit area (user, 2026-11-27: "กดได้ทั้ง field"): the button's ::after stretches over the title and the
-   description; the focus ring wraps the whole step */
-.step:has(.step__btn:focus-visible){outline:var(--focus-ring);outline-offset:4px;border-radius:var(--r-md)}
-.step p{padding:6px 0 20px 52px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-/* Hover previews the whole step, not just its title: the number gets a lighter fill and the description brightens;
-   the active step keeps its solid red number and bright description. */
-.step p{transition:color var(--dur-base) var(--ease-out)}
-/* How it works: an animated workflow (user, 2026-11-26: the 3D icons and then a static flow diagram felt cramped, "ทำเป็น Visual
-   animation workflow แทน"). One tax invoice moves through the four stages, one scene per step, so each scene has room:
-   1 sources slide in and the lines fill · 2 ticks, then the XML badge · 3 a signature draws and the seal stamps · 4 lines run to
-   the customer, the Revenue Department and DocOne. Each scene keeps the ones before it, so step 4 shows the whole flow. Illustration only (lines, icons, logos), no product UI (CLAUDE.md rule 6).
-   The scene is drawn at 560×420 and scaled to the panel by JS (--wf-s). */
-#howVisual{aspect-ratio:4 / 3;display:block;position:relative}
-/* stages build up (user, 2026-11-27): imported documents keep flowing while the workflow advances; the outbound lines join at step 4 */
-/* sources */
-/* the document */
-/* a signature with an underline flourish, drawn in navy pen ink with a thin stroke so it reads as handwriting, not a scribble */
-/* destinations */
-.docs{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-
-/* ── Standards & onboarding: flat white cards on the sheet ── */
-.standards h3{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600}
-/* documents to prepare sit right under the section heading as a row of badges (user, 2026-11-27: "เอาไว้ใต้ เริ่มต้นง่าย ๆ ใน 3 ขั้นตอน แต่ละอันเป็น badge") */
-/* Onboarding as a stepper (user, 2026-11-27: "ทำให้มันดูเป็น progress หน่อย"): the red numbers sit on a track above the cards and a
-   line runs from each number to the next. The line fills left to right as the steps reveal on scroll. Under 768 the track turns
-   vertical: numbers in a left column, the line runs down between them. */
-/* centred stepper under the centred heading (user review, 2026-11-27): number over each column, line runs number to number */
-/* no card block (user, 2026-11-27): number, title, text and badges sit straight on the ink sheet */
-/* Onboarding on the dark ink sheet (user, 2026-11-26: "BG ดำ"): the cards become a faint white tint with a hairline, white heading,
-   slate-300 body (12.02 on slate-900), the red step number stays; the document badges turn translucent. */
-
-/* ── Testimonial: one large quote card ── */
-/* centred like the empeo tcard (user, 2026-11-27: "align center"); grey fill and a hairline set it off the white section without a heavy shadow ("เงาเยอะเกิน", then "เพิ่ม Contrast") */
-/* the empeo testimonial card (tcard): quote mark, one quote, then who said it (user, 2026-11-27) */
-/* the customer's logo uses its transparent asset directly, with no tile behind it */
-
-/* ── FAQ: heading left, questions right ── */
-/* FAQ = the Venio pricing FAQ design (user, 2026-11-26): centred heading, one 800px column of white cards, one open at a time */
-/* flat items on a grey tint, no border or shadow (user, 2026-11-26: "ไม่สวย เอาแบบไม่มีเงา ใช้ contrast bg แทน"); a closed item darkens on hover */
-.faq-item{background:var(--c-bg-subtle);border-radius:16px;transition:background-color var(--dur-fast) var(--ease-out)}
-@media (hover:hover){.faq-item:not(.open):hover{background:#EFEFEF}} /* neutral, one step darker than #F7F7F7 (slate-100 reads blue) */
-.faq-item h3{font:inherit}
-.faq-q{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px 10px 30px;border:0;border-radius:16px;background:none;cursor:pointer;text-align:left;font:inherit;font-size:20px;line-height:28px;font-weight:600;color:var(--c-text);transition:color var(--dur-fast) var(--ease-out)}
-.faq-q:hover{color:var(--c-accent-text)}
-.faq-q:focus-visible{outline:var(--focus-ring);outline-offset:-2px}
-.faq-q .ic{flex-shrink:0;width:22px;height:22px;color:var(--c-accent-text);transition:transform var(--dur-base) var(--ease-out)}
-.faq-item.open .faq-q .ic{transform:rotate(180deg)}
-
-/* ── Closing CTA: ink sheet ── */
-/* Closing CTA, centred (user, 2026-11-27: "improve cta section อีกนิด"): heading with the red second half, one line of copy, the two
-   buttons, then the trust row moved out of the hero (ETDA, ISO/IEC 27001, 10+ years). Flat ink, no gradient (DESIGN.md F2.4). */
-.cta__in{display:flex;flex-direction:column;align-items:center;text-align:center}
-
-/* ═══════════════ Motion (DESIGN.md F3.3: 120/180/280ms, opacity·transform·colour·shadow only) ═══════════════ */
-/* Scroll reveal: JS adds .js to <html> and .rv to blocks, so content stays visible without JS */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
-.js .rv.is-in{opacity:1;transform:none}
-@media (hover:hover) and (pointer:fine){
-  .tx-btn .i-arrow-right{transition:transform var(--dur-fast) var(--ease-out)}
-  .tx-btn:hover .i-arrow-right{transform:translateX(3px)}
-  .tx-icobox{transition:transform var(--dur-base) var(--ease-out)}
-}
-@media (prefers-reduced-motion: reduce){
-  .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none}
-  .step::before{transition:none !important;animation:none !important}
-  .faq-item, .faq-q, .faq-q .ic{transition:none}
-  .tx-btn:hover .i-arrow-right{transform:none}
-}
-
-/* ═══════════════ Breakpoints ═══════════════ */
-@media (max-width: 1279px){
-  .stats__item{padding:4px 20px 4px 28px}
-  .stats__item b{font-size:64px;line-height:72px}
-}
-@media (max-width: 1023px){
-  :root{--fs-display:48px;--lh-display:64px;--fs-h1:36px;--lh-h1:52px;--fs-h2:26px;--lh-h2:36px;--sec-pad:96px;--sheet-r:32px;--panel-r:32px}
-  .hero{background-image:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp');background-size:100% auto;background-position:center top;--hero-pt:72px;padding-bottom:120px}
-  .hero__grid{grid-template-columns:minmax(0,1fr);gap:80px}
-  .hero__copy{max-width:680px}
-  .stats__item b{font-size:56px;line-height:64px}
-  .standards{--cols:2}
-  #how.sheet.tx-section{padding:72px 0}
-}
-@media (max-width: 639px){
-  :root{--fs-display:34px;--lh-display:48px;--fs-h1:28px;--lh-h1:40px;--fs-h2:24px;--lh-h2:34px;--sec-pad:64px;--sheet-inset:8px;--sheet-r:24px;--panel-r:24px}
-  .hero{--hero-pt:48px;padding-bottom:80px}
-  .hero__grid{gap:72px}
-  .tx-sechead p{font-size:var(--fs-body);line-height:var(--lh-body)}
-  .stats__item{padding:0 0 0 20px}
-  .stats__item b{font-size:44px;line-height:52px}
-  .stats__item h3{margin-top:12px;font-size:var(--fs-body);line-height:var(--lh-body)}
-  .stats__item p{margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
-  .standards{--cols:1}
-  .faq-q{font-size:16px;line-height:24px;padding:10px 16px 10px 20px}
-  #how.sheet.tx-section{padding:48px 0}
-  }
-
-/* ═══════════════ Page: etaxgo-highlight-hidden-cost (Artifact "Variant B · Story-led" content on the e-tax-invoice page system) ═══════════════ */
-.i-store{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='8' cy='21' r='1'/><circle cx='19' cy='21' r='1'/><path d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/></svg>")}
-
-/* Hero: product window built from the real app (apps/web: DocumentCountCard, DocumentTable, StatusBadge) */
-.hero .tx-checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px} /* one row, as before (user, 2026-12-01: "horizontal เหมือนเดิม") */
-@media (max-width:639px){.hero .tx-checks{display:grid}}
-/* Hero headline breaks exactly after "ภาษี" (user, 2026-12-01: "ให้รีวิวการเว้นบรรทัด"), and the visual is as wide as the
-   two-line headline allows (the hero container is 1440 wide; user, 2026-12-01: "hero visual ยาวขึ้นนิดนึง"). */
-.hero__line{white-space:nowrap}
-@media (max-width:359px){.hero h1{font-size:28px;line-height:40px}}
-@media (min-width:1024px){
-  .hero__grid{grid-template-columns:432px minmax(0,1fr);gap:40px}
-  .hero h1{font-size:48px;line-height:64px}
-}
-@media (min-width:1280px){
-  .hero__grid{grid-template-columns:488px minmax(0,1fr)} /* 488 fits the three checks in one row */
-  .hero h1{font-size:52px;line-height:68px}
-}
-.hero .tx-checks li{font-size:var(--fs-sm);line-height:var(--lh-sm);color:#E2E8F0}
-.hero .tx-checks li::before{top:1px}
-.app img{display:block;width:100%;height:auto}
-.app{color:var(--c-text);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 32px 72px rgba(0,0,0,.45);font-size:12px;line-height:18px}
-/* Hero mockup (user, 2026-12-01: "อยากได้ UI จริง mockup สมจริงพร้อม animation"): browser window with the full app screen
-   (sidebar included), cycling through four real screens; desktop only, no phone and no caption (user, 2026-12-01). */
-.hero__visual{position:relative}
-/* Hero window (user, 2026-12-01: "Visual hero จะเล็กไปไหน height น้อยมาก ทำให้เหมือน UI จริงหน่อย"):
-   a real desktop browser window with coloured window buttons and an address bar, 16:9 overall. Full real screens with
-   the sidebar (user, 2026-12-01: "ไม่มี sidebar ด้วย"), made taller only with blank sidebar and grey canvas rows. */
-
-.app__screens{position:relative;aspect-ratio:16/9;background:#F7F7F7}
-/* the whole window, bar included, is 16:9 (user, 2026-12-01: "ใช้ ratio 16:9"); the screen fills what is left, top-aligned */
-.hero__visual .app{display:flex;flex-direction:column;aspect-ratio:16/9}
-.hero__visual .app__screens{flex:1;aspect-ratio:auto;min-height:0}
-.hero__visual .app__screens img{object-fit:cover;object-position:center top}
-/* screen change (user, 2026-12-01: "re animation ใหม่ได้ไหม อันนี้ภาพแตกๆ"): no scaling of the raster, and never two
-   half-transparent screens at once. The next screen fades in on top (280ms) while the previous one stays solid under it. */
-.app__screens img{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:0}
-.app__screens img.is-prev{opacity:1;z-index:1}
-.app__screens img.is-on{opacity:1;z-index:2;transition:opacity var(--dur-slow) var(--ease-out)}
-.app__screens img.is-in{opacity:0}
-
-/* Value strip under the hero */
-
-/* Hidden cost */
-.tx-sechead .tx-badge{height:30px;padding:0 14px;font-size:var(--fs-sm);color:var(--red-700);background:var(--red-50)}
-.tx-sechead .tx-badge .ic{width:16px;height:16px}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:var(--grid-gap);border-radius:var(--r-2xl);overflow:hidden;background:var(--c-surface);box-shadow:0 16px 48px rgba(15,23,42,.10);border:var(--line)}
-.calc__in{padding:40px}
-.calc__in .calc__h{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.calc__in > p{margin-top:4px;color:var(--c-text-2);font-size:var(--fs-sm);line-height:var(--lh-sm)}
-.calc__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:32px}
-.calc__row label{font-weight:600}
-.calc__num{display:inline-flex;align-items:baseline;gap:8px;font-size:28px;line-height:36px;font-weight:700;color:var(--c-accent-text);font-variant-numeric:tabular-nums}
-.calc__field{width:5.6ch;min-width:3ch;max-width:8ch;padding:0 2px;font:inherit;color:inherit;text-align:right;background:transparent;border:0;border-bottom:2px dashed currentColor;border-radius:0;outline:0;cursor:text;transition:border-color var(--dur-fast) var(--ease-out)}
-.calc__field:hover{border-bottom-style:solid}
-.calc__field:focus{border-bottom-style:solid}
-.calc__field:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
-.calc__range{width:100%;margin-top:16px;accent-color:var(--c-accent);height:24px;cursor:pointer}
-.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
-.calc__scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--c-text-muted);font-variant-numeric:tabular-nums}
-.calc__out{position:relative;padding:40px;color:#fff;background:var(--c-inverse-bg);display:flex;flex-direction:column;justify-content:center}
-.calc__out > span{font-size:var(--fs-sm);color:#FDE8E9}
-.calc__total{margin-top:6px;font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.calc__total small{font-size:32px;margin-left:8px}
-.calc__year{margin-top:6px;color:#FDE8E9}
-.calc__year b{color:#fff}
-.calc__out .tx-btn{align-self:flex-start;margin-top:28px;background:#fff;color:var(--red-700)}
-.calc__out .tx-btn:hover{background:var(--red-50)}
-.calc__out .tx-btn:focus-visible{outline-color:#fff}
-.calc__note{margin-top:16px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
-
-/* Solutions: pill tabs + split panel with a product visual per audience */
- /* chips 40px tall (user, 2026-12-01: "ลด height ลงอีก") */
-
-/* LINE + LIFF request (labels from apps/liff RequestForm) */
-
-/* ERP code card */
-
-/* Standards checklist card */
-
-/* Company tree */
-
-/* How it works: four cards (Artifact layout) */
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
-.how li{position:relative;padding:28px 24px;border-radius:var(--r-xl);background:var(--c-surface);border:var(--line);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
-@media (hover:hover){.how li:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}}
-.how h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.how p{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-
-/* Why eTaxGo (ink sheet): stats + standards + voices */
-
-/* Start in 3 steps */
-.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
-.start li{padding:32px 28px;border-radius:var(--r-xl);background:var(--c-surface);border:var(--line)}
-.start h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.start p{margin-top:8px;color:var(--c-text-2)}
-.start ul{margin-top:12px;display:grid;gap:6px}
-.start ul li{padding:0 0 0 16px;border:0;border-radius:0;background:none;position:relative;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-.start ul li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--c-text-muted)}
-
-/* Closing lead section (ink) */
-
-@media (max-width:1279px){
-  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:1023px){
-  .hero__grid{grid-template-columns:minmax(0,1fr)}
-  .calc{grid-template-columns:minmax(0,1fr)}
-  .start{grid-template-columns:1fr}
-}
-@media (max-width:639px){
-  .calc__in,.calc__out{padding:24px}
-  .calc__total{font-size:40px;line-height:48px}
-  .calc__total small{font-size:24px}
-  .calc__out .tx-btn{align-self:stretch}
-  .how{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){.how li{transition:none}}
-/* fixes after browser check */
-.sheet .faq-item{background:var(--c-surface)}
-@media (hover:hover){.sheet .faq-item:not(.open):hover{background:#FCFCFC;box-shadow:inset 0 0 0 1px var(--c-border)}}
-
-/* contrast fixes (tools/contrast-check.py) */
-/* round 4 (2026-11-27): icons everywhere, stats as their own section (reference design), photo in hidden cost */
-/* Standards: empeo security band (empeo-highlight-payroll-outsourcing .security) */
-/* CTA photo (user, 2026-11-27: "CTA Section ขอภาพด้วย") */
-/* Hidden cost: figures as a quiet strip, the calculator is the hero of the section (user, 2026-11-27) */
-/* Cost figures as a centred row of chips (user, 2026-12-01: "ทำเป็น tag chip แทน"): icon, figure and label inline in one pill.
-   The row wraps; under 640 each chip takes the full width. */
- /* outlined chip, icon without a fill (user, 2026-12-01) */
- /* figure at text size, tighter lines (user, 2026-12-01: "ลด Line height", "ตัวเลขเอาขนาดเท่า text") */
-.calc{box-shadow:0 24px 64px rgba(196,22,31,.14),0 0 0 1px var(--c-border)}
-.calc__in,.calc__out{padding:56px}
-.calc__in .calc__h{font-size:var(--fs-h3);line-height:var(--lh-h3)}
-.calc__in > p{font-size:var(--fs-body);line-height:var(--lh-body);margin-top:8px}
-.calc__num{font-size:36px;line-height:44px}
-.calc__total{font-size:72px;line-height:80px}
-.calc__total small{font-size:36px}
-@media (max-width:1023px){.calc__in,.calc__out{padding:40px}}
-@media (max-width:639px){.calc__in,.calc__out{padding:24px}.calc__in .calc__h{font-size:20px;line-height:30px}.calc__total{font-size:44px;line-height:52px}.calc__total small{font-size:24px}.calc__num{font-size:28px;line-height:36px}}
-
-/* ═══ No border lines (user, 2026-11-27: "ไม่เอา borderline พยายามใช้สีและเงาแทน")
-   Separation comes from tinted fills and soft shadows. Form inputs keep their outline: an input with no edge is hard to find. ═══ */
-:root{--shadow-soft:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);--shadow-lift:0 2px 4px rgba(15,23,42,.04),0 16px 40px rgba(15,23,42,.10)}
-/* hero */
-/* hero badge keeps its border: same as the e-Tax Invoice page (user, 2026-12-01: "eyebrow header hero ไม่เหมือนกัน ทำให้เหมือนกัน") */
-/* value strip: tinted band, no rules */
- /* white, no grey band (user, 2026-12-01: "เอา bg เทาออก") */
-/* hidden cost */
-.calc{box-shadow:0 24px 64px rgba(196,22,31,.14),var(--shadow-soft)}
-/* solutions */
-/* how it works */
-.how li{border:0;box-shadow:var(--shadow-soft)}
-@media (hover:hover){.how li:hover{box-shadow:var(--shadow-lift)}}
-/* stats: spacing only */
-.stats__item{border-left:0;padding-left:0}
-/* testimonial */
-/* onboarding badges on the ink sheet */
-/* FAQ */
-@media (hover:hover){.sheet .faq-item:not(.open):hover{box-shadow:var(--shadow-soft)}}
-/* calculator slider: custom track, no native border (user screenshot, 2026-11-27). JS sets --p = filled share */
-.calc__range{-webkit-appearance:none;appearance:none;height:8px;margin-top:24px;margin-bottom:12px;border:0;border-radius:999px;outline:0;background:linear-gradient(90deg,var(--c-accent) 0 var(--p,5%),#ECECF1 var(--p,5%) 100%)}
-.calc__range::-webkit-slider-runnable-track{height:8px;border:0;border-radius:999px;background:transparent}
-.calc__range::-moz-range-track{height:8px;border:0;border-radius:999px;background:#ECECF1}
-.calc__range::-moz-range-progress{height:8px;border-radius:999px;background:var(--c-accent)}
-.calc__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab;transition:transform var(--dur-fast) var(--ease-out)}
-.calc__range::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab}
-.calc__range:active::-webkit-slider-thumb{transform:scale(1.1);cursor:grabbing}
-.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:8px}
-/* checkbox: tinted fill instead of the native grey outline */
-/* Solutions visuals: the office photo fills the panel (user, 2026-12-01: "เอาภาพคน … สำนักงานเหมือนเดิม") and the real UI floats
-   in the corner away from the people, so it no longer covers them (the earlier complaint). Real captures and the user's LINE screens only. */
- /* even dim so the UI leads */
- /* full width, centred over the photo (user, 2026-12-01: "UI center ไปเลย ทับหน้าคนไป เน้นUI") */
-
-
-
-/* Solutions visuals explain themselves (user, 2026-12-01: "Visual ดูรู้เรื่องไหม ถ้าไม่รู้เรื่องอยากให้เพิ่ม Animation"):
-   each real screen zooms to the one area the tab is about and rings it, and a caption names the benefit. Shop: the two phones take turns.
-   Illustrative loop (7s), runs only while the panel is on screen; reduced motion shows the ring and caption without movement. */
-/* the phone in front is lifted and on top; the one behind is darkened, never see-through (review 2026-12-01) */
-/* below 1024 the UI sits at the bottom so the caption has room above it */
-
-/* ═══ Mobile review (user, 2026-12-01: "review both mobile exp", then "Fix all") ═══ */
-/* tap targets: inline links get a taller hit area without moving the text */
-@media (max-width:639px){
-  /* stats: 2 × 2 instead of four stacked rows */
-  .stats__item b{font-size:40px;line-height:48px}
-  /* How it works: icon left of the text, number top right */
-  .how li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px}
-  .how h3{margin-top:0;padding-right:40px}
-  .how p{grid-column:2;margin-top:4px}
-}
-/* footer contacts: 44px rows at every width */
-/* calculator slider: 40px hit area, the visible track stays 8px */
-.calc__range{height:40px;margin-top:8px;margin-bottom:0;background-size:100% 8px;background-position:center;background-repeat:no-repeat}
-
-/* ═══ Centred hero (user, 2026-12-01: "ลอง align center ดู เอาภาพมาใต้ button วางทับส่วนตัด section ไปเลย") ═══
-   Copy centred, the app window under the buttons, and the window hangs over the hero's bottom edge into
-   the value strip. --hero-overlap is how far it hangs; the strip gets the same space on top. */
-main{--hero-overlap:72px}
-.hero{z-index:1;overflow:visible;display:block;min-height:0;padding-bottom:0;--hero-pt:72px}
-.hero__grid{grid-template-columns:minmax(0,1fr) !important;gap:48px;justify-items:center;text-align:center}
-.hero__copy{max-width:880px;display:flex;flex-direction:column;align-items:center}
-.hero__lead{margin-inline:auto}
-.hero .tx-checks{justify-content:center;text-align:left}
-.hero__visual{width:100%;max-width:1360px;margin-bottom:calc(-1 * var(--hero-overlap))}
-/* the window's shadow must clear the strip text (user, 2026-12-01: "text ด้านบนโดนบังด้วยเงา") */
-.hero__visual .app{box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
-@media (min-width:640px){
-  main{--hero-overlap:160px}
-  .hero{--hero-pt:96px}
-  /* even scrim: the copy now sits over the middle of the photo */
-}
-@media (min-width:1024px){main{--hero-overlap:240px}.hero{--hero-pt:104px}.hero__grid{gap:56px}}
-/* desktop: headline and lead each on one line (user, 2026-12-01: "desktop ลอง ... บรรทัดเดียว") */
-@media (min-width:1024px){
-  .hero__copy{max-width:none}
-  .hero__line{display:inline}
-  .hero__lead{max-width:none;white-space:nowrap}
-}
-@media (max-width:639px){
-  .hero .tx-checks{display:grid;justify-content:center}
-   /* full-width buttons on phones, as before */
-  .hero__copy{width:100%}
-}
-@media (max-width:359px){.hero .tx-badge{max-width:100%;height:auto;min-height:28px;padding-block:4px;white-space:normal;line-height:16px}}
-
-/* ═══════════════ Site pages: etaxgo-home, etaxgo-service, etaxgo-benefit ═══════════════
-   Content from the Artifact "eTaxGo Website Redesign" (หน้าหลัก, บริการ, สิทธิประโยชน์), built on the two highlight
-   pages' system: everything above this line is copied from etaxgo-highlight-hidden-cost; the same block below is
-   copied into all three pages, so change it in one and copy it to the other two. No navbar, no footer (user, 2026-12-02). */
-.i-briefcase{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3Crect width='20' height='14' x='2' y='6' rx='2'/%3E%3C/svg%3E")/*icon:lucide/briefcase*/}
-.i-calculator{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='16' height='20' x='4' y='2' rx='2'/%3E%3Cline x1='8' x2='16' y1='6' y2='6'/%3E%3Cline x1='16' x2='16' y1='14' y2='18'/%3E%3Cpath d='M16 10h.01'/%3E%3Cpath d='M12 10h.01'/%3E%3Cpath d='M8 10h.01'/%3E%3Cpath d='M12 14h.01'/%3E%3Cpath d='M8 14h.01'/%3E%3Cpath d='M12 18h.01'/%3E%3Cpath d='M8 18h.01'/%3E%3C/svg%3E")/*icon:lucide/calculator*/}
-
-/* ── Hero: same centred photo hero as the hidden-cost page; the lead may wrap and each headline line is a block ── */
-.site .hero__line{display:block;white-space:normal}
-.site .hero__lead{max-width:760px;white-space:normal}
-@media (min-width:1024px){.site .hero__line{display:block}.site .hero__lead{max-width:760px;white-space:normal}}
-.site .hero__lead, .site .tx-sechead h2, .site .tx-sechead p{text-wrap:balance}
-/* the next section takes the space the hero visual hangs into */
-.after-hero.tx-section{padding-top:calc(var(--hero-overlap) + 80px)}
-@media (max-width:639px){.after-hero.tx-section{padding-top:calc(var(--hero-overlap) + 48px)}}
-.pg-benefit main{--hero-overlap:48px}
-@media (min-width:640px){.pg-benefit main{--hero-overlap:72px}}
-@media (min-width:1024px){.pg-benefit main{--hero-overlap:96px}}
-
-/* ── Sub heading inside a section ── */
-.subhead{margin-top:var(--sp-16);text-align:center;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700;text-wrap:balance}
-.subhead + *{margin-top:32px}
-.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text);text-decoration:none}
+/* card-link: the only call to action inside a card (red text + arrow) */
+.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-accent-text);text-decoration:none}
 .card-link .ic{width:16px;height:16px;transition:transform var(--dur-fast) var(--ease-out)}
 .card-link:hover{text-decoration:underline;text-underline-offset:3px}
-@media (hover:hover){.card-link:hover .ic{transform:translateX(3px)}}
+@media (hover:hover){ .card-link:hover .ic{transform:translateX(3px)} }
 .card-link:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:4px}
 
-/* ── Stats under the home hero, with one trust line ── */
-.stats-note{margin-top:56px;text-align:center;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;color:var(--c-text-2);text-wrap:balance}
+/* ═══════════════ 6. Small parts ═══════════════ */
+.tx-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-round);font-size:var(--fs-xs);line-height:1;font-weight:500;white-space:nowrap;color:var(--c-text-2);background:var(--c-bg-sunk)}
+.tx-badge .ic{width:14px;height:14px}
+.tx-icobox{width:44px;height:44px;border-radius:var(--r-md);background:var(--c-accent-tint);color:var(--c-accent);display:grid;place-items:center;flex-shrink:0}
+.tx-icobox .ic{width:22px;height:22px}
+.sheet--ink .tx-icobox{background:rgba(235,28,38,.18);color:#FCA5A5}
+.tx-checks{display:grid;gap:10px}
+.tx-checks li{position:relative;padding-left:28px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2)}
+.tx-checks li::before{content:'';position:absolute;top:3px;left:0;width:18px;height:18px;background:var(--c-success);-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat}
+:root{--chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+.sheet--ink .tx-checks li{color:#fff}
+.sheet--ink .tx-checks li::before{background:#4ADE80}
+/* chips: supported documents, channels, tags */
+/* doc-chips: the documents / channels a system supports, shown as a legend, never as pills (team 2026-12-15
+   "ไม่อยากให้ดูเหมือนปุ่ม"): no outline, no fill, no shadow. In a section: icon on a soft tile, caption under it,
+   hairlines between columns. In a card (.model): one inline line, items split by short hairlines. */
+.doc-chips{max-width:1080px;margin-inline:auto;cursor:default}
+.doc-chips > b{display:block;margin-bottom:16px;text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:700}
+.doc-chips ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);row-gap:28px}
+.doc-chips li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 10px;text-align:center;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--c-text)}
+.doc-chips li + li{box-shadow:-1px 0 0 var(--c-border)}
+.doc-chips li::before{content:'';position:absolute;top:0;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:16px;background:var(--c-accent-tint)}
+.doc-chips .ic{position:relative;width:52px;height:52px;color:var(--c-accent-text);-webkit-mask-size:24px 24px;mask-size:24px 24px}
+@media (min-width:640px) and (max-width:1023px){
+  .doc-chips ul{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .doc-chips li:nth-child(4n+1){box-shadow:none}
+}
+@media (max-width:639px){
+  .doc-chips ul{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;border-top:1px solid var(--c-border)}
+  .doc-chips li,.doc-chips li + li{flex-direction:row;gap:10px;padding:10px 0;text-align:left;box-shadow:inset 0 -1px 0 var(--c-border)}
+  .doc-chips li::before{top:50%;left:0;width:36px;height:36px;margin:-18px 0 0;border-radius:11px}
+  .doc-chips .ic{width:36px;height:36px;-webkit-mask-size:18px 18px;mask-size:18px 18px}
+}
+   /* the hairline that starts each wrapped line falls in the clipped 13px */
 
-/* ── What is e-Tax: copy left, prerequisites right ── */
+/* ═══════════════ 7. Hero ═══════════════
+   .hero--photo: dark photo + scrim, centred copy, the visual hangs over into the next section (.after-hero).
+   .hero--light: white, two columns from 1024 (copy left, visual right). */
+.hero{position:relative;isolation:isolate;padding:var(--hero-pt,72px) 0 0}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;justify-items:center;text-align:center}
+.hero__copy{display:flex;flex-direction:column;align-items:center;max-width:960px}
+.hero h1{margin-top:20px;font-size:var(--fs-hero);line-height:var(--lh-hero);font-weight:700;letter-spacing:var(--ls-tight)}
+.hero h1 em{color:var(--c-accent)}
+.hero__line{display:block}
+.hero__lead{margin-top:16px;max-width:760px;margin-inline:auto;font-size:var(--fs-body);line-height:var(--lh-body);text-wrap:balance}
+.hero :is(.tx-actions,.hero__actions,.price-band__btns){justify-content:center;margin-top:28px}
+.hero .tx-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:24px;text-align:left}
+.hero .tx-checks li{font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.hero .tx-checks li::before{top:1px}
+.hero__visual{position:relative;width:100%;max-width:1080px;margin-bottom:calc(-1 * var(--hero-overlap,0px))}
+.hero .tx-badge{height:28px;padding:0 12px}
+@media (min-width:640px){ .hero{--hero-pt:96px} }
+@media (min-width:1024px){ .hero{--hero-pt:104px} .hero__grid{gap:56px} }
+@media (max-width:639px){ .hero .tx-checks{display:grid;justify-content:center}  .hero__copy{width:100%} }
+
+.hero--photo{z-index:1;color:#fff;background:#0A0A0A var(--hero-img,none) center 30%/cover no-repeat}
+.hero--photo::before{content:'';position:absolute;z-index:-1;inset:0;background:rgba(10,10,10,.82);pointer-events:none}
+.hero--photo .tx-container{max-width:1680px}
+.hero--photo .hero__lead{color:#E2E8F0}
+.hero--photo .tx-checks li{color:#E2E8F0}
+.hero--photo .tx-checks li::before{background:#fff}
+.hero--photo .tx-badge{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.hero--photo .tx-btn--secondary{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.hero--photo .tx-btn--secondary:hover{background:rgba(255,255,255,.22)}
+.hero--photo .tx-btn:focus-visible{outline-color:#fff}
+@media (max-width:1023px){ .hero--photo{background-image:var(--hero-img-m,var(--hero-img,none));background-position:center top} }
+/* overlap presets: app screen (tall) · card (medium) · calculator */
+main{--hero-overlap:0px}
+main:has(.hero--overlap-lg){--hero-overlap:72px}
+main:has(.hero--overlap-md){--hero-overlap:48px}
+@media (min-width:640px){ main:has(.hero--overlap-lg){--hero-overlap:160px} main:has(.hero--overlap-md){--hero-overlap:72px} }
+@media (min-width:1024px){ main:has(.hero--overlap-lg){--hero-overlap:240px} main:has(.hero--overlap-md){--hero-overlap:96px} }
+
+
+/* Hero visual: real app screens (cross-fade every 3.6 s), no device frame */
+.app{position:relative;overflow:hidden;border-radius:var(--tile-r);background:#F7F7F7;box-shadow:0 28px 56px rgba(15,23,42,.24),0 2px 6px rgba(15,23,42,.10);aspect-ratio:2400/1280}
+.app img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;z-index:0}
+.app img:first-child{opacity:1}
+.app img.is-in{opacity:0}
+/* Hero visual: seal on a red panel (credentials pages) */
+
+/* ═══════════════ 8. Card grids ═══════════════
+   Cards on a WHITE section: grey fill, no shadow. Cards on a GREY sheet: white + --shadow-soft.
+   Tablet (640–1023): a group of exactly three cards stacks in one column (never 2 + 1). */
+.tx-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--grid-gap)}
+.tx-grid--2{--cols:2} .tx-grid--3{--cols:3}
+@media (min-width:640px) and (max-width:1023px){ .tx-grid--3{--cols:2} .tx-grid:has(> li:nth-child(3):last-child){--cols:1} }
+@media (max-width:639px){ .tx-grid{--cols:1} }
+
+.tx-card{display:flex;flex-direction:column;padding:28px;border-radius:var(--card-r);background:var(--c-bg-subtle);color:inherit;text-decoration:none}
+.sheet .tx-card{background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.sheet--ink .tx-card{background:rgba(255,255,255,.06);box-shadow:none}
+.tx-card h3{margin-top:16px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700}
+.tx-card > h3:first-child{margin-top:0}
+.tx-card p{margin-top:6px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2)}
+.tx-card .tx-checks{margin-top:16px}
+.tx-card--lg{padding:36px 32px}
+.tx-card h3:has(> .tx-icobox){display:flex;align-items:center;gap:12px;font-size:var(--fs-h4);line-height:var(--lh-h4)}
+.tx-card h3 > .tx-icobox{width:40px;height:40px}
+.tx-card h3 > .tx-icobox .ic{width:20px;height:20px}
+.tx-card--lg h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4)}
+.sheet--ink .tx-card h3{color:#fff;font-size:var(--fs-h4);line-height:var(--lh-h4)}
+.sheet--ink .tx-card p{color:var(--c-inverse-text-2);margin-top:8px}
+@media (max-width:639px){ .tx-card,.tx-card--lg{padding:20px} }
+
+/* Card visual on top (.cv): red panel with a real screen cropped from its top-left, a phone capture, or a photo.
+   Full-bleed: set --cpx on the card to its side padding. */
+.tx-card:has(> .cv){padding-top:0;overflow:hidden;--cpx:28px}
+.tx-card--lg:has(> .cv){--cpx:32px}
+.cv{position:relative;overflow:hidden;aspect-ratio:4/3;margin:0 calc(-1 * var(--cpx,0px)) 24px;padding:36px 0 0 36px}
+.cv img{display:block;width:var(--w,124%);max-width:none;height:100%;object-fit:cover;object-position:left top;border-radius:var(--tile-r) 0 0 0;background:#fff;box-shadow:0 2px 6px rgba(155,15,23,.12),0 16px 32px rgba(155,15,23,.28)}
+.cv.vis-bg{border-radius:0}
+/* large phone, cut off by the bottom of the panel (user 2026-12-16) */
+.cv--phone{display:flex;justify-content:center;align-items:flex-start;padding:32px 0 0}
+.cv--phone img{flex:none;width:64%;height:auto;border:8px solid #334155;border-bottom:0;border-radius:40px 40px 0 0;background:#303E57;box-shadow:none}
+.cv + h3{margin-top:0}
+@media (max-width:639px){ .tx-card:has(> .cv){--cpx:20px} .cv{margin-bottom:20px;padding:20px 0 0 20px} .cv--phone{padding:20px 0 0} .cv--phone img{width:76%;border-width:6px;border-radius:30px 30px 0 0} }
+
+/* Steps as cards: red icon box, title, one line (4 steps) */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.how li{position:relative;padding:28px 24px;border-radius:var(--card-r);background:var(--c-bg-subtle);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.sheet .how li{background:var(--c-surface);box-shadow:var(--shadow-soft)}
+.how h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.how p{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
+@media (max-width:1279px){ .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:639px){ .how{grid-template-columns:1fr} .how li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px}  .how h3{margin-top:0} .how p{grid-column:2;margin-top:4px} }
+
+/* Stepper: red numbered circles joined by a line (4 or 5 steps); vertical under 1024 */
+.wf5{--sd:56px;--sg:24px;display:grid;grid-template-columns:repeat(var(--steps,5),minmax(0,1fr));gap:var(--sg);text-align:center}
+.wf5 li{position:relative;display:flex;flex-direction:column;align-items:center}
+.sheet .wf5{--wf-bg:var(--c-bg-subtle)}
+.wf5 li:not(:last-child)::after{content:'';position:absolute;top:calc(var(--sd) / 2 - 1px);left:50%;width:calc(100% + var(--sg));height:2px;background:#FBCACD}
+.wf5 h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
+.wf5 p{margin-top:8px;color:var(--c-text-2)}
+@media (max-width:1023px){
+  .wf5{--sd:48px;grid-template-columns:minmax(0,1fr);gap:0;max-width:560px;margin-inline:auto;text-align:left}
+  .wf5 li{display:grid;grid-template-columns:var(--sd) minmax(0,1fr);column-gap:20px;align-items:start;padding-bottom:32px}
+  .wf5 li:last-child{padding-bottom:0}
+  .wf5 h3{margin-top:10px} .wf5 p{grid-column:2;margin-top:4px}
+  .wf5 li:not(:last-child)::after{top:var(--sd);left:calc(var(--sd) / 2 - 1px);width:2px;height:calc(100% - var(--sd))}
+}
+@media (max-width:639px){ .wf5{--sd:40px} .wf5 li{column-gap:16px;padding-bottom:28px}  .wf5 h3{margin-top:6px} }
+
+/* Stats: big red figures (one row of 4 on desktop, 2 × 2 on phone) */
+.stats__item b{display:block;font-size:80px;line-height:88px;font-weight:700;letter-spacing:-.03em;color:var(--c-accent);font-variant-numeric:tabular-nums}
+.stats__item h3{margin-top:28px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600}
+.stats__item p{margin-top:10px;color:var(--c-text-2)}
+.stats-note{margin-top:56px;text-align:center;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:600;color:var(--c-text-2)}
+@media (max-width:1279px){ .stats__item b{font-size:64px;line-height:72px} }
+@media (max-width:1023px){  .stats__item b{font-size:56px;line-height:64px} }
+@media (max-width:639px){  .stats__item b{font-size:40px;line-height:48px} .stats__item h3{margin-top:12px;font-size:var(--fs-body);line-height:var(--lh-body)} .stats__item p{margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm)} .stats-note{margin-top:40px;font-size:var(--fs-body);line-height:var(--lh-body)} }
+
+/* Customer logo marquee: two identical halves moved -50%, pause on hover, static under reduced motion */
+
+/* Certification logos straight on the section, no tiles */
+.certrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 40px;max-width:1040px;margin:40px auto 0}
+.certrow img{display:block;height:56px;width:auto}
+.certrow + *{margin-top:40px}
+@media (max-width:639px){ .certrow{gap:20px 24px} .certrow img{height:40px;max-width:120px;object-fit:contain} }
+
+/* Split: copy or visual left, list right (e.g. "What is e-Tax" + prerequisites) */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.split .tx-sechead p{max-width:none}
+/* Phone capture rising from the bottom of a red panel, always cropped by the panel edge */
+@media (max-width:1023px){ .split{grid-template-columns:minmax(0,1fr);gap:40px}  }
 
-/* ── Card grids (standards card design from the e-Tax Invoice page) ── */
-.standards .card-link{margin-top:auto;padding-top:16px}
+/* Feature row: text 5 : visual 7, real screen in a light browser frame on a panel */
+.feat2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.feat2 + .feat2{margin-top:var(--sp-16)}
+.feat2 + .tx-card{margin-top:var(--sp-16)}
+.feat2 .tx-checks{margin-top:24px;gap:12px}
+.feat2 .tx-checks li{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text)}
+.feat2 .tx-checks li::before{top:4px}
+@media (max-width:1023px){ .feat2{grid-template-columns:minmax(0,1fr);gap:40px}   }
 
-/* ── Comparison table: white card, eTaxGo column tinted red, zebra rows instead of rules ── */
-.cmp{border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft);overflow:hidden;color:var(--c-text);max-width:1080px;margin-inline:auto}
+/* Model cards: photo on top, tag, big title (2 per row) */
+/* tags and links keep their own width inside flex-column cards */
+.tx-card > .tx-badge, .tx-card > .card-link{align-self:flex-start}
+@media (max-width:1023px){ .tx-grid:has(> .model){--cols:1} }
+
+/* ═══════════════ 9. Comparison ═══════════════ */
+/* .vcmp: topic column + eTaxGo (tinted band, check) + the generic alternative (cross). Never name a competitor. */
+.vcmp{display:grid;grid-template-columns:minmax(0,1fr) 360px 360px;max-width:1080px;margin-inline:auto;border-radius:var(--panel-r);overflow:hidden;background:var(--c-surface);color:var(--c-text)}
+/* on the ink sheet: no white box, hairlines, red band with rounded ends, white logo */
+.sheet--ink .vcmp{background:none;color:var(--c-inverse-text);border-radius:0;overflow:visible}
+@media (min-width:640px) and (max-width:1199px){ .vcmp{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}  }  /* to 1199: at 1024 two fixed 360px columns left the topic column ~110px */
+@media (max-width:639px){
+  .vcmp{display:flex;flex-direction:column;gap:32px;background:none;border-radius:0;overflow:visible}
+}
+/* .cmp: plain table (e.g. paper vs e-Tax), eTaxGo column tinted, zebra rows instead of rules */
+.cmp{max-width:1080px;margin-inline:auto;border-radius:var(--panel-r);background:var(--c-surface);box-shadow:var(--shadow-soft);overflow:hidden;color:var(--c-text)}
 .cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
-.cmp th,.cmp td{padding:20px 28px;text-align:left;vertical-align:top;font-size:var(--fs-body);line-height:var(--lh-body)}
+.cmp th,.cmp td{padding:20px 28px;text-align:left;vertical-align:top}
 .cmp thead th{padding-top:28px;padding-bottom:24px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;vertical-align:bottom}
-.cmp thead small{display:block;margin-top:4px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;color:var(--c-text-muted)}
 .cmp thead img{display:block;height:28px;width:auto;margin-bottom:12px}
 .cmp col.c-k{width:28%}
 .cmp tbody tr:nth-child(odd){background:#FAFAFA}
 .cmp tbody th{font-weight:600}
 .cmp td{color:var(--c-text-2)}
-.cmp .is-hl{background:#1C2537;color:#fff}
-.cmp tbody tr:nth-child(odd) .is-hl{background:#222B3D}
-.cmp td.is-hl{color:#fff;font-weight:600}
-.cmp td.is-hl .ic{width:18px;height:18px;margin-right:8px;vertical-align:-3px;color:#4ADE80}
-@media (min-width:768px) and (max-width:1023px){.cmp th,.cmp td{padding-left:18px;padding-right:18px}}   /* the sheet narrows the table: keeps the row labels on one line */
+.cmp .is-hl{background:rgba(235,28,38,.06)}
+.cmp tbody tr:nth-child(odd) .is-hl{background:rgba(235,28,38,.09)}
+.cmp td.is-hl{color:var(--c-text);font-weight:600}
+.cmp td.is-hl .ic{width:18px;height:18px;margin-right:8px;vertical-align:-3px;color:var(--c-success)}
+.cmp thead .is-hl{box-shadow:inset 0 4px 0 var(--c-accent)}
 @media (max-width:767px){
-  .cmp table,.cmp thead,.cmp tbody{display:block}
-  .cmp colgroup{display:none}
+  .cmp table,.cmp thead,.cmp tbody{display:block} .cmp colgroup{display:none}
   .cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .cmp thead th:first-child{display:none}
   .cmp th,.cmp td{padding:6px 16px 16px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
   .cmp thead th{padding:20px 16px 16px;font-size:var(--fs-body);line-height:var(--lh-body)}
-  .cmp thead img{height:22px;margin-bottom:8px}
   .cmp tbody th{grid-column:1 / -1;padding:16px 16px 4px;font-size:var(--fs-body);line-height:var(--lh-body)}
   .cmp tbody tr:nth-child(odd) th{background:#FAFAFA}
   .cmp td.is-hl .ic{display:none}
 }
 
-/* Service Provider sheet: three quiet cards on ink */
-.dk-grid{--cols:3}
-.dk-grid li{padding:28px;border-radius:var(--r-2xl);background:rgba(255,255,255,.06)}
-.dk-grid h3{font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.dk-grid p{margin-top:8px;color:var(--c-inverse-text-2)}
-.dk-grid .tx-icobox{background:rgba(235,28,38,.18);color:#FCA5A5;margin-bottom:16px}
-.cmp + .dk-grid{margin-top:48px}
+/* ═══════════════ 10. FAQ ═══════════════ */
+.faq-item{background:var(--c-bg-subtle);border-radius:var(--tile-r);transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.sheet .faq-item{background:var(--c-surface)}
+@media (hover:hover){ .faq-item:not(.open):hover{background:#EFEFEF} .sheet .faq-item:not(.open):hover{background:#fff;box-shadow:var(--shadow-soft)} }
+.faq-item h3{font:inherit}
 
-/* ── One system: three feature cards with check lists, then the supported documents as chips ── */
-.feature3{--cols:3}
-.feature3 > li{padding:36px 32px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft)}
-.feature3 h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.feature3 .tx-checks{margin-top:16px;gap:10px}
-.feature3 .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
-.feature3 .tx-checks li::before{top:3px}
-.doc-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
-.doc-chips ul{display:contents}
-.doc-chips > b{margin-right:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:700}
-.doc-chips li{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-round);background:var(--c-bg-subtle);font-size:var(--fs-sm);color:var(--c-text)}
-.doc-chips .ic{width:16px;height:16px;color:var(--c-accent-text)}
-.sheet .doc-chips li{background:var(--c-surface);box-shadow:var(--shadow-soft)}
-
-/* ── Latest updates ── */
-.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
-.news li{display:flex;flex-direction:column;padding:28px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft);transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
-@media (hover:hover){.news li:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)}}
-.news h3{margin-top:16px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:700;text-wrap:balance}
-.news p{margin-top:8px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-
-/* ── Pricing band ── */
+/* ═══════════════ 11. Closing CTA band (red sheet) ═══════════════ */
 .price-band{padding:72px 0}
 .price-band__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .price-band__copy{max-width:680px}
-.price-band h2{margin-top:8px;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight)}
-.price-band h2 em{font-style:normal;color:var(--c-accent)}
-.price-band p{margin-top:12px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
-.price-band__btns{display:flex;flex-wrap:wrap;gap:12px}
-
-/* ── Service hero: flow diagram (illustration, no product UI) ── */
-.flow{display:grid;grid-template-columns:minmax(0,1.05fr) 40px minmax(0,1fr) 40px minmax(0,.9fr);align-items:stretch;gap:16px;padding:32px;border-radius:var(--panel-r);background:var(--c-surface);color:var(--c-text);text-align:left;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
-/* the core's three checks tick in once, 180ms apart, when the hero is on screen */
+.price-band .tx-eyebrow{color:rgba(255,255,255,.85)}
+.price-band h2{margin-top:8px;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;letter-spacing:var(--ls-tight);color:#fff}
+.price-band h2 em{color:#fff}
+.price-band p{margin-top:12px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:rgba(255,255,255,.92)}
+.price-band .tx-btn--primary{background:#fff;color:var(--red-700);border-color:#fff}
+.price-band .tx-btn--primary:hover{background:#FFF1F1;border-color:#FFF1F1}
+.price-band .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.price-band .tx-btn--secondary:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.price-band .tx-btn:focus-visible{outline-color:#fff}
+.price-band__trust{display:flex;flex-wrap:wrap;gap:16px 48px;width:100%;margin-top:8px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
+.price-band__trust li{display:flex;align-items:flex-start;gap:12px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:rgba(255,255,255,.9)}
+.price-band__trust .ic{width:24px;height:24px;color:#fff}
+.price-band__trust b{display:block;font-size:var(--fs-body);line-height:var(--lh-body);font-weight:700;color:#fff}
 @media (max-width:1023px){
-  .flow{grid-template-columns:minmax(0,1fr);padding:20px;gap:12px}
+  .price-band__in{flex-direction:column;align-items:center;text-align:center}
+  .price-band__copy p{margin-inline:auto}
+  .price-band :is(.tx-actions,.hero__actions,.price-band__btns){justify-content:center}
+  .price-band__trust{justify-content:center}
+  .price-band__trust li{text-align:left}
 }
+@media (min-width:640px) and (max-width:1023px){ .price-band__trust{flex-wrap:nowrap;gap:32px} }
 @media (max-width:639px){
-  .flow{padding:12px;border-radius:var(--r-2xl)}
+  .price-band{padding:48px 0}
+  .price-band__trust{flex-direction:column;align-items:center;gap:16px;padding-top:24px}
+  .price-band__trust li{flex-direction:column;align-items:center;gap:6px;text-align:center}
 }
 
-/* ── Service: five steps (the .how cards) ── */
+/* ═══════════════ 11b. Trust components: customer logo wall · certification wall · credential card ═══════════════ */
+/* Customer logo wall: every logo in its own white tile, full colour, static (no marquee) */
+/* 21 logos: 7 or 3 columns only, so the last row is always full */
+/* Certification wall: a tile per certificate, the logo large and its name under it */
+/* cert wall = the seal row of the live hidden-cost page (team 2026-12-15 "โลโก้ใส่แบบนี้ และย้ายมาไว้ล่างสุดในแต่ละ section"):
+   bare logos, no tiles, no captions, last thing in its section under the cards. ETDA first, a little taller, links to its PDF. */
+/* Credential card: the certificate that proves a claim, set apart under a comparison or a heading */
+  /* team 2026-12-15: no seal, no box, just the line under the table, small text (14px, 2026-12-15) */
 
-/* ── Service: B2B / B2C models with the office photos ── */
-.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
-.model__body{display:flex;flex-direction:column;flex:1;padding:36px 40px 40px}
-.fit{margin-top:auto;padding-top:24px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-2)}
-.fit b{color:var(--c-text);font-weight:700}
-.fit > span{display:block;padding:12px 16px;border-radius:12px;background:var(--c-bg-subtle)}
+/* Hero credential card: certification logos pinned to the hero visual (no text, the logos are the proof) */
 
-/* ── Service: input channels ── */
-.channels{--cols:3}
-.channels > li{display:flex;flex-direction:column;padding:32px;border-radius:var(--r-2xl);background:var(--c-surface);box-shadow:var(--shadow-soft)}
-.channels h3{margin-top:20px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.channels .tx-checks{margin-top:14px;gap:10px}
-.channels .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
-.channels .tx-checks li::before{top:3px}
+/* ═══════════════ 12. Calculator (lead tool; optional) ═══════════════ */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--panel-r);overflow:hidden;background:var(--c-surface);color:var(--c-text);text-align:left;box-shadow:0 24px 64px rgba(196,22,31,.14),var(--shadow-soft)}
+.hero .calc{box-shadow:var(--shadow-hero)}
+.calc__in,.calc__out{padding:56px}
+.calc__h{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
+.calc__in > p{margin-top:8px;color:var(--c-text-2)}
+.calc__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:32px}
+.calc__row label{font-weight:600}
+.calc__num{display:inline-flex;align-items:baseline;gap:8px;font-size:36px;line-height:44px;font-weight:700;color:var(--c-accent-text);font-variant-numeric:tabular-nums}
+.calc__field{width:4.6ch;min-width:1.4ch;max-width:8ch;padding:0 2px;font:inherit;color:inherit;text-align:right;background:transparent;border:0;border-bottom:2px dashed currentColor;border-radius:0;outline:0}
+.calc__field:focus-visible{outline:var(--focus-ring);outline-offset:4px;border-radius:4px}
+.calc__range{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin-top:8px;border:0;outline:0;cursor:pointer;background:linear-gradient(90deg,var(--c-accent) 0 var(--p,5%),#ECECF1 var(--p,5%) 100%) center/100% 8px no-repeat}
+.calc__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab}
+.calc__range::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 5px #fff,0 4px 12px rgba(196,22,31,.35);cursor:grab}
+.calc__range:focus-visible{outline:var(--focus-ring);outline-offset:8px}
+.calc__scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--c-text-muted);font-variant-numeric:tabular-nums}
+.calc__out{position:relative;display:flex;flex-direction:column;justify-content:center;color:#fff;background:var(--c-inverse-bg)}
+.calc__out > span{font-size:var(--fs-sm);color:#FDE8E9}
+.calc__total{margin-top:6px;font-size:72px;line-height:80px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc__total small{font-size:36px;margin-left:8px}
+.calc__year{margin-top:6px;color:#FDE8E9}
+.calc__year b{color:#fff}
+.calc__out .tx-btn{align-self:flex-start;margin-top:28px}
+.calc__note{margin-top:16px;text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--c-text-muted)}
+@media (max-width:1023px){ .calc{grid-template-columns:minmax(0,1fr)} .calc__in,.calc__out{padding:40px} }
+@media (max-width:639px){ .calc__in,.calc__out{padding:24px} .calc__h{font-size:20px;line-height:30px} .calc__num{font-size:28px;line-height:36px} .calc__total{font-size:44px;line-height:52px} .calc__total small{font-size:24px} .calc__out .tx-btn{align-self:stretch;white-space:normal;height:auto;min-height:48px;padding-block:12px;text-align:center;line-height:var(--lh-body)} }
 
-/* ── Service: delivery and submission (ink) ── */
-.deliver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--grid-gap)}
-.deliver > div{padding:40px;border-radius:var(--panel-r);background:rgba(255,255,255,.06)}
-.deliver h3{display:flex;align-items:center;gap:14px;font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}
-.deliver h3 .tx-icobox{background:rgba(235,28,38,.18);color:#FCA5A5;flex-shrink:0}
-.deliver .tx-checks{margin-top:24px;gap:12px}
-.deliver .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body);color:#fff}
-.deliver .tx-checks li::before{top:3px;background:#4ADE80}
-
-/* ── Service: DocOne and reports beside real screens ── */
-.feat2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
-.feat2 + .feat2{margin-top:var(--sp-16)}
-.feat2 .tx-checks{margin-top:24px;gap:12px}
-.feat2 .tx-checks li{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text)}
-.feat2 .tx-checks li::before{top:4px}
-
-/* ── Benefit hero: the 1,000-document example as a white card ── */
-
-/* ── Benefit calculator: the hidden-cost calculator with editable unit costs and a breakdown ── */
+/* ═══════════════ 12b. Form field (floating label, from the empeo register form) ═══════════════
+   Every .tx-input needs a placeholder (a hint or " "): the resting label keys off :placeholder-shown.
+   On a non-white surface set --tx-field-bg. Inputs are the one place borders stay. */
+.tx-field{position:relative;display:grid;gap:6px;width:100%}
+.tx-label{position:absolute;top:0;left:0;z-index:2;max-width:calc(100% - 48px);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  font-size:var(--fs-sm);line-height:20px;font-weight:400;color:var(--c-text-muted);background:transparent;transform-origin:left center;transform:translate(10px,12px);
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s var(--dur-base)}
+.tx-field:focus-within > .tx-label,.tx-field:has(.tx-input:not(:placeholder-shown)) > .tx-label,.tx-field:has(.tx-input:autofill) > .tx-label{
+  transform:translate(10px,-10px) scale(.857);color:var(--c-text-2);background:var(--tx-field-bg,var(--c-surface));
+  transition:transform var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),background-color 0s}
+.tx-field:focus-within > .tx-label{color:var(--c-accent-text)}
+.tx-field:has([aria-invalid="true"]) > .tx-label{color:var(--c-danger)}
+.tx-input{width:100%;height:44px;padding:0 16px;background:var(--c-surface);border:1px solid var(--c-border-input);border-radius:10px;font-size:var(--fs-sm);line-height:20px;color:var(--c-text);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+textarea.tx-input{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
+.tx-input::placeholder{color:var(--c-text-muted)}
+.tx-field:not(:focus-within) .tx-input::placeholder{opacity:0}
+.tx-input:hover{border-color:var(--c-border-strong)}
+.tx-input:focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 .5px var(--c-accent)}
+.tx-input[aria-invalid="true"]{border-color:var(--c-danger);box-shadow:0 0 0 .5px var(--c-danger)}
+.tx-input:disabled{background:var(--c-bg-sunk);color:var(--c-text-disabled);cursor:not-allowed}
+.tx-input--num{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@media (pointer:coarse){ .tx-input{font-size:16px} }   /* iOS zooms into inputs under 16px */
+/* calculator with editable unit costs + breakdown */
 .calc__units{margin-top:32px}
 .calc__units > p{font-weight:600}
 .calc__units > p > span{display:block;font-weight:400;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
 .calc__ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:20px}
-.calc__ugrid .tx-input{text-align:right;font-variant-numeric:tabular-nums}
+.calc__ugrid .tx-input{text-align:right}
+.calc__ugrid .tx-label{max-width:calc(100% - 16px)}
 .calc__break{display:grid;gap:8px;margin-top:24px;padding-top:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 .calc__break li{display:flex;justify-content:space-between;gap:16px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#FDE8E9;font-variant-numeric:tabular-nums}
 .calc__break li b{color:#fff;font-weight:600}
 .calc__break li.is-big b{font-weight:700}
+@media (max-width:639px){ .calc__ugrid{gap:16px 12px} }
 
-/* ── Benefit: tax and sales perks ── */
-.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
-.perks > li{display:flex;flex-direction:column;padding:40px;border-radius:var(--panel-r);background:var(--c-surface);box-shadow:var(--shadow-soft)}
-.perks .tx-icobox{width:56px;height:56px;border-radius:16px}
-.perks .tx-icobox .ic{width:28px;height:28px}
-.perks h3{margin-top:12px;font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700;text-wrap:balance}
-.perks h3 + p{margin-top:8px;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--c-text-2)}
+/* ═══════════════ 13b. Playful motion (reference: Comarch e-invoicing · ทีม ธ.ค. 2569) ═══════════════
+   All decorative, aria-hidden, and still under prefers-reduced-motion.
+   [data-depth] elements drift with the mouse (etaxgo-base.js sets --px/--py); hover grows them.
+   No floating dots in the hero: the team removed them (2026-12-14). */
+[data-depth]{--px:0px;--py:0px;--ps:1;transform:translate(var(--px),var(--py)) scale(var(--ps));transition:transform 700ms var(--ease-out)}
+/* Photo bubble: a real photo in a circle, a red arc that turns on hover, small dots that float */
+/* Cards rise a little under the cursor; their icon box grows like a bubble */
+@media (hover:hover) and (pointer:fine){
+  .tx-card{transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
 
-/* ── Benefit: roles with the office photos ── */
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
-.roles > li{display:flex;flex-direction:column;border-radius:var(--panel-r);overflow:hidden;background:var(--c-surface);box-shadow:var(--shadow-soft)}
-.roles .model__body{padding:28px 32px 36px}
-.roles h3{display:flex;align-items:center;gap:12px;font-size:var(--fs-h4);line-height:var(--lh-h4);font-weight:700}
-.roles h3 .tx-icobox{width:40px;height:40px;flex-shrink:0}
-.roles h3 .tx-icobox .ic{width:20px;height:20px}
-.roles .tx-checks{margin-top:16px;gap:10px}
-.roles .tx-checks li{font-size:var(--fs-body);line-height:var(--lh-body)}
-.roles .tx-checks li::before{top:3px}
+  .tx-icobox{transition:transform 400ms var(--ease-out)}
 
-/* ── Responsive ── */
-@media (max-width:1279px){
-  .news{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .roles > li:last-child{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-}
-@media (max-width:1023px){
-  .split, .feat2, .deliver, .perks{grid-template-columns:minmax(0,1fr)}
-  .split,.feat2{gap:40px}
-  .feature3,.channels,.dk-grid{--cols:2}
-  .feature3 > li:last-child,.channels > li:last-child:nth-child(odd),.dk-grid > li:last-child{grid-column:1 / -1}
-  .models{grid-template-columns:minmax(0,1fr)}
-  .price-band__in{flex-direction:column;align-items:flex-start}
-}
-@media (max-width:767px){
-  .roles{grid-template-columns:minmax(0,1fr)}
-  .roles > li:last-child{display:flex;grid-column:auto}
-}
-@media (max-width:639px){
-  .feature3,.channels,.dk-grid,.news{--cols:1;grid-template-columns:minmax(0,1fr)}
-  .feature3 > li,.channels > li{padding:24px}
-  .dk-grid li,.news li{padding:24px}
-  .model__body{padding:24px}
-  .deliver > div,.perks > li{padding:24px}
-  .price-band{padding:48px 0}
-  .price-band__btns,.price-band__btns .tx-btn{width:100%}
-  .calc__ugrid{gap:16px 12px}
-  .stats-note{margin-top:40px;font-size:var(--fs-body);line-height:var(--lh-body)}
-  .subhead{font-size:20px;line-height:30px;margin-top:64px}
-  .doc-chips > b{width:100%;margin:0 0 4px;text-align:center}
-  .roles .model__body{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .news li,.card-link .ic{transition:none}
-  .news li:hover{transform:none}
-}
-.calc__ugrid .tx-label{max-width:calc(100% - 16px)}
-@media (max-width:639px){.calc .tx-btn{white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px;text-align:center;line-height:var(--lh-body)}}
-@media (min-width:1024px) and (max-width:1279px){.split{gap:40px}}
-
-/* ── Supporting-visual background: flat ink (user, 2026-12-16: "ไม่เอา Gradient เลย"). Use .vis-bg on any panel that holds a supporting visual. ── */
-.vis-bg{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--panel-r);
-  background:var(--c-inverse-bg)}
-
-/* ── Radius scaled to card size (user, 2026-12-02: "round radius เยอะไป การ์ดไม่ได้ใหญ่มาก").
-      Small cards 16, wide panels 24 (20 tablet, 16 phone), inner rows and chips 12. Full-width sheets keep --sheet-r. ── */
-:root{--panel-r:24px}
-@media (max-width:1023px){:root{--panel-r:20px}}
-@media (max-width:639px){:root{--panel-r:16px}}
-.feature3 > li, .news li, .channels > li, .dk-grid li{border-radius:16px}
-.cmp,.calc{border-radius:var(--panel-r)}
-.faq-item, .faq-q, .perks .tx-icobox{border-radius:12px}
-
-/* ── Card visuals (user, 2026-12-02: "มีแต่ Plain ไม่มีภาพประกอบ"): real captures, photos and logos only (rule 6).
-      .cv sits at the top of a card: an ink .vis-bg panel with a real screen cropped from its top-left corner (--w sets the zoom),
-      a phone capture (.cv--phone), or a photo (.cv--photo). ── */
-.cv{position:relative;overflow:hidden;height:184px;margin-bottom:20px;padding:20px 0 0 20px}
-.cv.vis-bg{border-radius:12px}
-.cv img{display:block;width:var(--w,124%);max-width:none;height:auto;border-radius:8px 0 0 0;background:#fff;box-shadow:0 2px 6px rgba(2,6,23,.12),0 16px 32px rgba(2,6,23,.28)}
-.cv--phone{display:flex;justify-content:center;align-items:flex-start;padding:20px 0 0} /* flex-start: a stretched item squashed the capture (user, 2026-12-02: "อย่าบี้ UI สิ") */
-.cv--phone img{flex:none;height:auto;max-width:calc(100% - 32px) !important;width:188px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 16px 24px rgba(2,6,23,.3))}
-.cv + h3,.cv + .tx-badge + h3{margin-top:0}
-.cv + .tx-badge{align-self:flex-start}
-/* full-bleed: the visual fills the card's top, left and right edges, the card clips it to its own corners
-   (user, 2026-12-02: "รูปเล็ก ต้องขยายขึ้น" and "visual ไม่ต้องมี padding ซ้ายบนขวา fill เต็ม"). --cpx is the card's side padding. */
-.feature3 > li:has(> .cv){--cpx:32px}
-.perks > li:has(> .cv),.deliver > div:has(> .cv){--cpx:40px}
-:is(.standards .tx-card,.feature3 > li,.perks > li,.deliver > div):has(> .cv){padding-top:0;overflow:hidden}
-.cv{height:auto;aspect-ratio:4/3;margin:0 calc(-1 * var(--cpx,0px)) 24px;border-radius:0 !important;padding:36px 0 0 36px}
-/* the screen always reaches the right and bottom edges, whatever the card width: it fills the box from its top-left corner */
-.cv.vis-bg:not(.cv--phone) img{height:100%;object-fit:cover;object-position:left top}
-.cv--phone{height:300px;aspect-ratio:auto;padding:24px 0 0}
- /* taller visuals everywhere (user, 2026-12-02: "height visual น้อยไปมาก มอง screen ไม่เห็น", then "ภาพ Visual อื่น ๆ ก็ขยาย height อย่าบีบ height"): screens 4:3, photos 16:10; then "ใหญ่ไป", one step down */
-@media (max-width:639px){
-  .feature3 > li:has(> .cv),.perks > li:has(> .cv),.deliver > div:has(> .cv){--cpx:24px}
-  .cv{margin-bottom:20px;padding:20px 0 0 20px}
-  .cv--phone{height:256px;padding:20px 0 0}
-}
-.deliver .cv,.perks .cv{height:340px;aspect-ratio:auto;margin-bottom:28px}
-.deliver .cv--phone img,.perks .cv--phone img{width:320px} /* big enough to read the invoice (user, 2026-12-02: "ขยายอีก ดูไม่ออก") */
-@media (max-width:639px){
-  .deliver .cv,.perks .cv{height:300px;margin-bottom:20px}
-  .deliver .cv--phone img,.perks .cv--phone img{width:270px}
+  [data-depth], .tx-card, .tx-icobox{transition:none!important;transform:none!important}
 }
 
-/* ── Benefit hero = calculator (user, 2026-12-08). The calc hangs over the perks sheet like the service hero card. ── */
-.hero--calc .hero__copy{max-width:960px}
-.hero__visual--calc{max-width:1200px;text-align:left;color:var(--c-text)} /* .hero sets white text */
-.hero__visual--calc .calc{margin-top:0;box-shadow:0 2px 6px rgba(15,23,42,.06),0 24px 48px rgba(15,23,42,.22)}
-.hero__visual--calc .calc__note{color:var(--c-text-muted)}
-.pg-benefit main{--hero-overlap:96px}
-@media (min-width:640px){.pg-benefit main{--hero-overlap:120px}}
-@media (min-width:1024px){.pg-benefit main{--hero-overlap:160px}}
-.calc__in .calc__h{font-weight:700}
-
-/* ── Perks, calmer (user, 2026-12-08: "tab นี้ Design ดูรก"): no tag pills, the approval is a plain line ── */
-.perks__x{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 !important;color:#fff;text-align:center}
-.perks__x b{font-size:144px;line-height:1;font-weight:700;letter-spacing:-.04em}
-.perks__x b small{margin-left:8px;font-size:40px;letter-spacing:0}
-.perks__x span{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:#FDE8E9}
-.perks h3{margin-top:0}
-@media (max-width:639px){.perks__x b{font-size:104px}.perks__x b small{font-size:32px}}
-
-/* ── Roles: real screens on the gradient, wider row (user, 2026-12-08: "รูปซ้ำ", "visual ratio + width") ── */
-#roles > .tx-container{max-width:1440px}
-.roles .cv{--cpx:0px;margin:0;aspect-ratio:3/2;padding:32px 0 0 32px}
-.roles .cv img{--w:150%}
-@media (min-width:640px) and (max-width:1023px){
-  .roles > li:last-child .cv{aspect-ratio:auto;height:100%;min-height:280px}
+/* Count-up without JS (review previews that block scripts): the figure counts as it scrolls into view.
+   Builders add data-cc / --to / data-pre / data-suf (/ data-dec) to .stats__item b and [data-count].
+   The real text stays in the page (screen readers, copy); only its paint is swapped for a counter.
+   With JS, etaxgo-base.js counts on a timer instead (html.js turns this off). Old browsers show the value. */
+@property --cn{syntax:'<integer>';inherits:true;initial-value:0}
+@keyframes tx-count{from{--cn:0}to{--cn:var(--to)}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    html:not(.js) [data-cc]{position:relative;-webkit-text-fill-color:transparent;animation:tx-count linear both;animation-timeline:view();animation-range:entry 50% contain 25%}
+    html:not(.js) [data-cc]::after{content:attr(data-pre) counter(cn) attr(data-suf);counter-reset:cn var(--cn);position:absolute;left:0;right:0;bottom:0;-webkit-text-fill-color:currentcolor;white-space:nowrap}
+    html:not(.js) [data-cc][data-dec]::after{content:attr(data-pre) counter(ci) "." counter(cd) attr(data-suf);counter-reset:ci round(down, var(--cn) / 10, 1) cd mod(var(--cn), 10)}
+  }
 }
-@media (max-width:639px){.roles .cv{padding:20px 0 0 20px}}
-/* ── Radius scale (user, 2026-12-08: "review round corner entire page make it consistent"):
-      sheet 48, panel 24, card 16, inner tile 12, icon box and button 8, chip pill. ── */
-.faq-item,.faq-q{border-radius:16px}
-/* Pricing is the red closing CTA (the ink end sheet was merged into it). */
-.price-band.vis-bg{color:#fff}
-.price-band.vis-bg .tx-eyebrow{color:rgba(255,255,255,.85)}
-.price-band.vis-bg h2,.price-band.vis-bg h2 em{color:#fff}
-.price-band.vis-bg p{color:rgba(255,255,255,.92)}
-.price-band.vis-bg .tx-btn--primary{background:#fff;color:var(--red-700, #C4161F);border-color:#fff}
-.price-band.vis-bg .tx-btn--primary:hover{background:#FFF1F1;border-color:#FFF1F1}
-.price-band.vis-bg .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.price-band.vis-bg .tx-btn--secondary:hover{background:rgba(255,255,255,.12);border-color:#fff}
-.price-band.vis-bg .tx-btn:focus-visible{outline-color:#fff}
-.price-band__trust{display:flex;flex-wrap:wrap;gap:16px 48px;width:100%;margin-top:8px;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
-.price-band__trust li{display:flex;align-items:flex-start;gap:12px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:rgba(255,255,255,.9)}
-.price-band__trust .ic{flex:none;width:24px;height:24px;color:#fff}
-.price-band__trust b{display:block;font-size:var(--fs-body);line-height:var(--lh-body);font-weight:700;color:#fff}
-@media (max-width:639px){
-  .price-band__trust{flex-direction:column;gap:16px;padding-top:24px}
-  /* Buttons on phones: capped width instead of edge to edge. */
-  .price-band__btns .tx-btn{max-width:320px}
-  .price-band__btns{flex-direction:column;align-items:flex-start}
+
+/* ═══════════════ 13. Motion: scroll reveal (content stays visible without JS) ═══════════════ */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
+.js .rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none} .faq-item, .how li{transition:none} }
+
+/* ═══════════════ 14. Icons (Lucide) ═══════════════ */
+.i-archive{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M10 12h4'/%3E%3C/svg%3E")}
+.i-arrow-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E")}
+.i-badge-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+.i-briefcase{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3Crect width='20' height='14' x='2' y='6' rx='2'/%3E%3C/svg%3E")}
+.i-calculator{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='16' height='20' x='4' y='2' rx='2'/%3E%3Cline x1='8' x2='16' y1='6' y2='6'/%3E%3Cline x1='16' x2='16' y1='14' y2='18'/%3E%3Cpath d='M16 10h.01'/%3E%3Cpath d='M12 10h.01'/%3E%3Cpath d='M8 10h.01'/%3E%3Cpath d='M12 14h.01'/%3E%3Cpath d='M8 14h.01'/%3E%3Cpath d='M12 18h.01'/%3E%3Cpath d='M8 18h.01'/%3E%3C/svg%3E")}
+.i-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='m9 16 2 2 4-4'/%3E%3C/svg%3E")}
+.i-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+.i-clock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E")}
+.i-file-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M9 15h6'/%3E%3Cpath d='M12 18v-6'/%3E%3C/svg%3E")}
+.i-file-text{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E")}
+.i-pen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E")}
+.i-send{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E")}
+.i-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E")}
+.i-store{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E")}
+.i-table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 15h18'/%3E%3C/svg%3E")}
+
+/* ═══ theme: formal ═══ */
+/* ════════════════════════════════════════════════════════════════════════════
+   eTaxGo · FORMAL theme (credibility direction, team feedback ธ.ค. 2569)
+   Load AFTER etaxgo-base.css (build_page.py / build_review.py --theme formal).
+   Goal: calm, official, trustworthy. eTaxGo sells credibility.
+   - no vibrant gradients: visual panels are neutral, the closing CTA band is solid ink
+   - red only for primary buttons, heading emphasis (deep red) and small accents
+   - tighter radii, hairline borders; black photo hero (as etaxgo.com), ink comparison and ink closing band
+   - figures in ink, certification and customer proof in prominent white tiles
+   ════════════════════════════════════════════════════════════════════════════ */
+:root{
+  --sheet-r:24px; --panel-r:16px; --card-r:12px; --tile-r:10px;
+  --formal-panel:#F1F3F6;          /* neutral panel behind screenshots (grey, not blue) */
+  --formal-line:var(--gray-200);
+  --shadow-soft:0 1px 2px rgba(15,23,42,.05);
+  --shadow-lift:0 6px 20px rgba(15,23,42,.08);
+  --shadow-on-red:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.14);
 }
-.pg-benefit .price-band{margin-bottom:var(--sheet-inset)}
-/* ── Perks: the 2x visual (user, 2026-12-08: "ขอดูสวยกว่านี้ ไม่ต้องใช้ Font Gofive ได้"). A system display face for the figure,
-      and a two-bar comparison: general expenses 1x, e-Tax system 2x. ── */
-.perks__x{gap:20px}
-.perks__n{display:flex;align-items:flex-start;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:136px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:#fff;text-shadow:0 12px 40px rgba(2,6,23,.35)}
-.perks__n i{margin-left:4px;font-style:normal;font-size:.5em;line-height:1.1;font-weight:600;opacity:.85}
-.perks__bars{display:grid;gap:10px;width:min(340px,80%)}
-.perks__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:var(--fs-sm);font-weight:600}
-.perks__bar em{font-style:normal;white-space:nowrap}
-.perks__bar i{font-style:normal;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;font-weight:800}
-.perks__bar.is-hi{background:#fff;color:var(--red-700,#C4161F);box-shadow:0 12px 28px rgba(2,6,23,.3)}
-@media (max-width:639px){.perks__n{font-size:104px}.perks__bars{width:88%}.perks__bar{height:36px;font-size:var(--fs-xs)}.perks__bar[style*="52%"]{--w:62% !important}}
-.perks h3 + p{text-wrap:balance}
-/* ── Red CTA band, stacked (below 1024): everything centred (user, 2026-12-08: "ตามรูปถ้าแบบนี้ก็ align center เถอะ") ── */
+@media (max-width:1023px){ :root{ --sheet-r:20px; --panel-r:14px; --card-r:12px; } }
+@media (max-width:639px){ :root{ --sheet-r:16px; --panel-r:12px; --card-r:10px; } }
+
+/* Emphasis in deep brand red (calmer than the bright fill red) */
+.tx-sechead h2 em,.hero h1 em,.price-band h2 em{color:var(--red-700)}
+.sheet--ink .tx-sechead h2 em{color:#F87171}
+/* Black band (etaxgo.com black): an ink sheet in near-black; white tiles and tables float on it */
+.sheet--black{background:#0A0A0A}
+.sheet--black .cmp{box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.tx-eyebrow{font-weight:600;letter-spacing:.02em}
+
+/* Visual panels: neutral, hairline, no colour wash */
+.vis-bg{color:var(--c-text);background:var(--formal-panel);box-shadow:inset 0 0 0 1px var(--formal-line)}
+.cv img{box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 24px rgba(15,23,42,.12)}
+/* Panels that carry white text become solid ink */
+.perk-x.vis-bg, .sheet.price-band.vis-bg{background:var(--c-inverse-bg);color:#fff;box-shadow:none}
+.calc__out{background:var(--c-inverse-bg)}
+
+/* Hero: the black photo hero of etaxgo.com stays (team, 2026-12-14: "เพิ่มสีดำบางส่วน ให้เหมือนเว็บเก่า").
+   Light hero (.hero--light) is for credentials pages. Bright red is kept for the H1 emphasis on black (contrast). */
+.hero--photo h1 em{color:var(--c-accent)}
+.hero .calc{box-shadow:0 1px 2px rgba(15,23,42,.06),0 16px 40px rgba(15,23,42,.12),inset 0 0 0 1px var(--formal-line)}
+.app{box-shadow:0 1px 2px rgba(15,23,42,.06),0 20px 48px rgba(15,23,42,.14);outline:1px solid var(--formal-line)}
+/* Trust checks under the hero buttons read as credentials: chips with a green tick */
+.hero .tx-checks{gap:10px}
+.hero .tx-checks li{padding:6px 14px 6px 34px;border-radius:var(--r-round);background:var(--c-surface);color:var(--c-text);font-weight:600;box-shadow:inset 0 0 0 1px var(--formal-line)}
+.hero .tx-checks li::before{left:12px;top:7px;background:var(--c-success)}
+.hero--photo .tx-checks li{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.hero--photo .tx-checks li::before{background:#4ADE80}
+
+/* Cards: white with a hairline on every surface (formal), lift only on hover where cards are links */
+.tx-card, .how li, .sheet .tx-card, .sheet .how li{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--formal-line)}
+.sheet--ink .tx-card{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--c-inverse-border)}
+.tx-icobox{background:var(--red-50);color:var(--red-700)}
+.wf5 li:not(:last-child)::after{background:var(--slate-300)}
+.faq-item,.sheet .faq-item{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--formal-line)}
+.cmp,.calc{box-shadow:inset 0 0 0 1px var(--formal-line)}
+
+/* Figures in ink with a short red rule: reads as data, not decoration */
+.stats__item b{color:var(--c-text)}
+.stats__item b::before{content:'';display:block;width:32px;height:3px;margin:0 auto 16px;border-radius:2px;background:var(--c-accent)}
+.stats__item{text-align:center}   /* each figure, its red rule and its label centred in the column (user, 2026-12-14) */
+
+/* Closing band on ink: red primary, outline secondary, credentials row */
+.price-band .tx-btn--primary{background:var(--c-accent);color:#fff;border-color:var(--c-accent)}
+.price-band .tx-btn--primary:hover{background:var(--red-700);border-color:var(--red-700)}
+.price-band h2 em{color:#fff}
+.price-band__trust{border-top-color:var(--c-inverse-border)}
+.price-band__trust .ic{color:#4ADE80}
+
+/* Review wrapper stays quiet */
+:root{--review-on-bg:var(--c-inverse-bg);--review-on-fg:#fff}
+
+/* ═══ theme: v2 ═══ */
+/* eTaxGo Web Design System · theme "v2" (team, 2026-12-14). Layer it over formal: --theme formal,v2
+   Layout reference: getinvoice.net/2026-partners (split hero, pill eyebrows, split section heads,
+   numbered 01–0N cards, solid brand CTA box), adapted to eTaxGo, plus flow diagrams for every process.
+   - hero: its own section, copy left, screenshot card right; nothing hangs over into the next section
+   - processes read as flows (.flow, .pipe) with moving dashed connectors that draw in on scroll
+   - copy never changes: v2 moves and wraps existing markup only
+   Motion is decorative, aria-hidden where it carries no words, and still under prefers-reduced-motion. */
+
+/* ── A. Pill eyebrow (reference: the lime "GINKGO SOFT NETWORK" pill) ── */
+.tx-eyebrow{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--r-round);background:var(--red-50);color:var(--red-700);font-size:13px;line-height:18px;font-weight:600;letter-spacing:.02em}
+.tx-sechead .tx-eyebrow + h2,.price-band__copy .tx-eyebrow + h2{margin-top:16px}
+.sheet--ink .tx-eyebrow{background:rgba(255,255,255,.10);color:#FCA5A5}
+.price-band .tx-eyebrow{background:rgba(255,255,255,.16);color:#fff}
+
+/* ── B. Split hero: copy left, visual right, all inside the hero (no overlap) ── */
+/* Contained hero (calculator pages, e.g. Benefit): centred like the live hero, but the visual stays inside the hero */
+.hero--contained{padding-bottom:var(--hero-pb,56px)}
+@media (min-width:1024px){ .hero--contained{--hero-pb:104px} }
+
+/* ── B2. Stage hero (Services, team 2026-12-14 "ทำให้แตกต่างจากหน้า Home"): no photo, a dark dotted grid with a red
+   glow, centred copy, certificates in a row, three real screens fanned out that fade into the hero (nothing overlaps) ── */
+   /* Services: under the screens, at the foot of the hero */
+/* the three screens are a coverflow (team 2026-12-15 "ให้สามารถมองเห็นจอข้างซ้ายและขวาได้ด้วย"): data-pos c/l/r.
+   The front one is 58% wide; the side ones are the same card scaled to .69 (= 40% of the stage) and turned 14°, so half of
+   each side screen shows. JS (base § 9) turns them every 5 s, a click on a side screen or a dot brings it forward;
+   without JS the markup's order stays put. Transform-only, so the swap runs on the compositor. */
+
+/* ── C. Screenshot card: a real screen in a white browser card, tilts a little with the mouse ([data-tilt]) ── */
+/* Phone screens: two phones side by side, the second one a little lower */
+
+/* ── C2. Screenshot panels: dark with a soft red glow so the screen is the focus
+   (team, 2026-12-14: "พวก screenshot เปลี่ยนพื้นหลัง ไม่เอาสีขาว มันไม่โฟกัส") ── */
+.vis-bg:not(.price-band):not(.seal-panel):not(.perk-x){background:var(--c-inverse-bg);color:#fff;box-shadow:none}
+
+/* ── D. Split section head (optional, not used by default: the team keeps section heads centred, 2026-12-14) ── */
+
+/* ── E. Numbered cards (.tx-grid--num): a big muted 01, 02 … replaces the icon (reference: value pillars) ── */
+
+/* ── F. Flow: steps joined by a red dashed line that travels toward the next step and draws in on scroll ── */
+.flow{--steps:4;--node:64px;--gap:32px;display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:var(--gap);counter-reset:flow}
+   /* centred like the old steps (team, 2026-12-14) */
 @media (max-width:1023px){
-  .price-band__in{align-items:center;text-align:center}
-  .price-band__copy{margin-inline:auto}
-  .price-band__copy p{margin-inline:auto}
-  .price-band__btns{justify-content:center}
-  .price-band__trust{justify-content:center}
-  .price-band__trust li{text-align:left}
+  .flow{grid-template-columns:minmax(0,1fr);gap:0;max-width:640px;margin-inline:auto}
 }
-@media (max-width:639px){
-  .price-band__btns{align-items:center;width:100%}
-  .price-band__btns .tx-btn{width:100%}
-  .price-band__trust{align-items:center}
-  .price-band__trust li{flex-direction:column;align-items:center;gap:6px;text-align:center}
-}
-/* Sheet margins (user, 2026-12-08: "block div ใหญ่ที่แบ่ง sec อยากเพิ่ม margin อีก", reverted, then restored): 40 desktop, 32 tablet, 12 phone (was 24, 24, 8). */
-:root{--sheet-inset:40px}
-@media (max-width:1023px){:root{--sheet-inset:32px}}
-@media (max-width:639px){:root{--sheet-inset:12px}}
-/* Inside a sheet on phones, content keeps 24px from the sheet edge (16 looked cramped; user, 2026-12-08: "อย่าให้ชิดขอบเกิน"). */
-@media (max-width:639px){.sheet > .tx-container{padding-left:24px;padding-right:24px}}
-/* Radius pass 2 (user, 2026-12-08: "round corner มีความไม่สม่ำเสมอ"): sheet 48 (32 tablet, 24 phone), panel 24, card 16,
-   inner tile 12, icon box and button 8, chip pill. The red CTA band is a sheet; models, perks and roles are cards;
-   screenshots inside a panel are inner tiles. */
-.sheet.price-band{border-radius:var(--sheet-r)}
-.perks > li, .roles > li{border-radius:16px}
-.cv img{border-radius:12px 0 0 0}
-.deliver .cv{border-radius:24px !important}
-/* "2×": the × is bigger and sits on the baseline of the 2 (user, 2026-12-08: "x ใหญ่ขึ้นติดล่าง"). */
-.perks__n{align-items:baseline}
-.perks__n i{margin-left:4px;font-size:.85em;line-height:1;font-weight:700;opacity:1}
+@media (max-width:639px){ .flow{--node:52px}   }
 
-/* Radius scale v2 (user, 2026-12-08: cards were too square next to the 48 sheet). DESIGN.md F3.1. */
-:root{--panel-r:32px;--card-r:24px;--tile-r:16px}
-@media (max-width:1023px){:root{--panel-r:24px;--card-r:20px;--tile-r:12px}}
-@media (max-width:639px){:root{--panel-r:20px;--card-r:16px;--tile-r:12px}}
-.feature3 > li, .news li, .channels > li, .dk-grid li, .how li, .perks > li, .roles > li{border-radius:var(--card-r)}
-.cv.vis-bg, .deliver .cv, .cmp, .calc{border-radius:var(--panel-r) !important}
-.cv img{border-radius:var(--tile-r) 0 0 0}
-li > .cv,li > .cv.vis-bg{border-radius:0 !important}
-/* FAQ rows are short, so they take the tile radius, not the card radius (user, 2026-12-08). */
-.faq-item,.faq-q{border-radius:var(--tile-r)}
-/* Under 380 a phrase group wider than its line wraps inside itself instead of running past the card; it still moves to the next line as one unit (review, 2026-12-08). */
-@media (max-width:379px){.nb{display:inline-block;white-space:normal}}
-@media (max-width:379px){.price-band p{font-size:var(--fs-body);line-height:var(--lh-body)}}
-/* Tablet 640-1023: a group of three cards stacks in one column, never 2 + 1 or a stretched last card; the three trust items sit in one row (user, 2026-12-08). DESIGN.md F2. */
-@media (min-width:640px) and (max-width:1023px){
-  .roles{--cols:1;grid-template-columns:minmax(0,1fr)}
-  .roles > li:last-child{grid-column:auto}
-  .roles > li:last-child{display:flex}
-  .roles .cv, .roles > li:last-child .cv{height:auto;min-height:0;aspect-ratio:2/1}
-  .price-band__trust{flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:32px}
+/* ── G. Channel pipe (team 2026-12-15 "อันนี้ดูรกไป ออกแบบมาใหม่หน่อย" — replaces the one-wire-per-channel hub):
+   one white panel of input channels → eTaxGo → one dark panel of destinations, two connectors with a dot running
+   through. Decorative (aria-hidden); the cards below carry the words. Below 1200px it stacks top to bottom. ── */
+.pipe{display:grid;grid-template-columns:minmax(0,440px) minmax(48px,1fr) auto minmax(48px,1fr) minmax(0,220px);align-items:center;max-width:1080px;margin-inline:auto;padding:40px;border-radius:var(--panel-r);background:var(--c-bg-subtle);box-shadow:inset 0 0 0 1px var(--formal-line,#E2E8F0)}
+.pipe + *{margin-top:var(--sp-12)}
+@media (max-width:1199px){   /* under 1200 the connectors between the panels would be too short to read */
+  .pipe{grid-template-columns:minmax(0,1fr);justify-items:center;padding:28px 20px}
 }
-/* ── Tone: ink and deep red (user, 2026-12-16, values from the marketing draft). Same block on Home, Service, Benefit and Service Provider. ── */
-.tx-sechead h2 em{color:var(--red-700)}
-.sheet.price-band.vis-bg{background:var(--red-700)}
-.calc__out > span{color:var(--c-inverse-text-2)}
-.perks__x span{color:#fff}
-.perks__x .perks__bar.is-hi{color:var(--red-700)}
-/* Phones: each answer is its own ink tile, since the topic row breaks the column. */
+
+/* ── H. Closing CTA: the original split layout (copy left, buttons right, trust row under a hairline). Colour, after
+   three rounds with the team (pastel → too light; pink→red ramp → muddy middle, "สี CTA ยังไม่สวย" 2026-12-15): one deep
+   crimson field that runs from almost-maroon at the bottom left to a brighter coral-red glow at the top right, white
+   text, white buttons. One colour family, so no grey band in the middle, and it reads the same at every width. ── */
+.sheet.price-band.vis-bg{color:#fff;box-shadow:none;background:var(--red-700)}
+.price-band .tx-eyebrow{background:rgba(255,255,255,.16);color:#fff}
+.price-band h2{color:#fff}
+.price-band h2 em{color:#FFD5D8}
+.price-band p{color:rgba(255,255,255,.86)}
+.price-band .tx-btn--primary{background:#fff;color:var(--red-700);border-color:#fff;box-shadow:0 12px 28px -12px rgba(60,0,6,.6)}
+.price-band .tx-btn--primary:hover{background:#FFF1F1;border-color:#FFF1F1}
+.price-band .tx-btn--secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.price-band .tx-btn--secondary:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.price-band .tx-btn:focus-visible{outline-color:#fff}
+.price-band__trust{border-top-color:rgba(255,255,255,.22)}
+.price-band__trust li{color:rgba(255,255,255,.92)}
+.price-band__trust b{color:#fff}
+.price-band__trust .ic{color:#fff}
+
+
+/* ══ I. Flow variants: every page tells its steps differently (team, 2026-12-14: "flow นี้ดูซ้ำกันเกินไปในหลายหน้า") ══
+   All of them keep the <ol class="flow"> list, the icons, h3 and p; only the drawing changes.
+   .flow--chevron  arrow segments that deepen to red        (a fixed sequence, e.g. the 4 RD steps)
+   .flow--rail     a rail a document token travels along     (an automatic pipeline)       wrapper .flow-rail
+   .flow--cycle    duties around the eTaxGo mark, arrows loop (a repeating responsibility)  wrapper .cycle
+   .flow--stairs   cards that rise step by step              (getting started)
+   .flow--chat     chat bubbles, customer left / shop right  (a customer journey)          wrapper .chat   */
+
+/* I1. Chevron */
+
+/* I2. Rail: a document token rides the rail, each stop lights up as it arrives, the rail fills behind it */
+
+/* I3. Cycle: four duties around the eTaxGo mark, the arrows between them keep moving round */
+
+/* I4. Stairs: cards rise toward the last step (red) */
+
+/* I5. Chat: the customer's steps on the left, the shop's and eTaxGo's on the right, bubbles pop in one by one */
+
+
+/* ══ J. Duel table (.cmp--duel, team 2026-12-14 "ทำตารางให้สวยขึ้นหน่อย"): on a dark band the two columns face off;
+   the eTaxGo column is a lifted dark card with a red rim and glow, the paper column fades back with a muted ✕ ══ */
+.cmp.cmp--duel{position:relative;isolation:isolate;max-width:1080px;background:none;box-shadow:none;border-radius:0;overflow:visible;color:#fff}
+.cmp--duel::after{content:'';position:absolute;z-index:-1;top:-20px;bottom:-20px;right:0;width:38%;border-radius:24px;background:#1F293C}   /* dark lifted card, not white (team 2026-12-14: "สีขาวในตารางมันสว่างเกิน") */
+.cmp--duel col.c-k{width:30%}
+.cmp--duel col:nth-child(2){width:32%}
+.cmp--duel table{border-collapse:separate;border-spacing:0}
+.cmp--duel tbody tr,.cmp--duel tbody tr:nth-child(odd){background:none}
+.cmp--duel th,.cmp--duel td{padding:22px 28px;vertical-align:middle;border-bottom:1px solid rgba(255,255,255,.10);transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.cmp--duel tbody tr:last-child :is(th,td){border-bottom:0}
+.cmp--duel thead th{padding:12px 28px 24px;font-size:var(--fs-body);line-height:var(--lh-body);color:rgba(255,255,255,.72);border-bottom-color:rgba(255,255,255,.18)}
+.cmp--duel thead th .ic{width:22px;height:22px;margin-right:10px;vertical-align:-5px;color:rgba(255,255,255,.5)}
+.cmp--duel .is-hl,.cmp--duel tbody tr:nth-child(odd) .is-hl{background:none;color:#fff;border-bottom-color:rgba(255,255,255,.08);padding-left:36px}
+.cmp.cmp--duel td.is-hl{color:#fff}
+.cmp--duel thead .is-hl{box-shadow:none;color:#fff;font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+.cmp--duel tbody th{color:#fff;font-weight:600}
+.cmp--duel tbody th .ic{width:20px;height:20px;margin-right:12px;vertical-align:-4px;color:#F87171}
+.cmp--duel tbody td:not(.is-hl){color:rgba(255,255,255,.6)}
+.cmp--duel tbody td:not(.is-hl)::before{content:'';display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;background:rgba(255,255,255,.32);-webkit-mask:var(--x-ic) center/contain no-repeat;mask:var(--x-ic) center/contain no-repeat;--x-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m9.5 9.5 5 5m0-5-5 5'/%3E%3C/svg%3E")}
+.cmp--duel td.is-hl .ic{width:22px;height:22px;margin-right:12px;vertical-align:-5px;color:#fff;background:var(--c-success);border-radius:50%;-webkit-mask:none;mask:none;position:relative}
+.cmp--duel td.is-hl .ic::after{content:'';position:absolute;inset:5px;background:#fff;-webkit-mask:var(--ck) center/contain no-repeat;mask:var(--ck) center/contain no-repeat;--ck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 @media (max-width:767px){
-  .cmp .is-hl{margin:0 12px 12px 0;padding:10px 12px;border-radius:8px}
-  .cmp thead .is-hl{margin-top:12px}
+  .cmp--duel::after{display:none}
+  .cmp--duel tbody{display:flex;flex-direction:column;gap:12px}
+  .cmp--duel thead tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cmp--duel thead th{padding:0 12px 14px;border:0;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+  .cmp--duel thead .is-hl{padding-left:12px;font-size:var(--fs-sm);line-height:var(--lh-sm);color:#fff}
+  .cmp--duel thead .is-hl img{filter:brightness(0) invert(1);height:20px;margin-bottom:6px}
+  .cmp--duel thead th .ic{display:none}
+  .cmp--duel tbody tr{overflow:hidden;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+  .cmp--duel tbody tr:nth-child(odd) th,.cmp--duel tbody th{background:none;padding:14px 16px 10px;border:0;font-size:var(--fs-body);line-height:var(--lh-body)}
+  .cmp--duel tbody td{padding:12px 14px 14px;border:0}
+  .cmp--duel tbody td.is-hl,.cmp--duel tbody tr:nth-child(odd) td.is-hl{padding-left:14px;border-radius:16px;background:#1F293C;border-radius:12px 0 0 0}
+  .cmp--duel td.is-hl .ic{display:inline-block;width:18px;height:18px;margin-right:8px}
+  .cmp--duel tbody td:not(.is-hl)::before{width:16px;height:16px;margin-right:8px}
 }
-@media (max-width:379px){.cmp thead img{height:18px}}
+@media (prefers-reduced-motion:reduce){ .cmp--duel th,.cmp--duel td{transition:none} }
+
+/* ══ K. Duo comparison (.vcmp--duo, team 2026-12-14 "ทำตารางให้สวยกว่านี้"): two cards side by side on the ink band —
+   eTaxGo a lifted dark card with a red rim and glow, the alternative a dim glass card; topic rows carry an icon ══ */
+   /* dark lifted card, not white */
+/* hover a row (team 2026-12-15 "เน้นช่อง Service Provider Advanced มากกว่านี้"): the eTaxGo cell lifts out of its card —
+   red-tinted fill, red rim, glow; its tick grows; the other provider's cell in that row fades back */
+
+/* ══ L. Feature pair (.duo-feat, team 2026-12-14 "หน้านี้งงๆ ปรับให้เข้าใจง่ายกว่านี้"): two things you get, side by side —
+   each card has its real screen on top, then an icon, the title and the checks ══ */
+
+/* ══ M. Card grid variants (team 2026-12-14: the numbered 01–06 grid "เยอะเกิน … ดูไม่น่าสนใจ"): every grid in a se
+   gets its own look and its own hover. All keep their icon, h3 and p; touch screens see the plain cards.
+   .tx-grid--bento [data-spotlight]  mixed sizes, the first card big on ink, a red spotlight follows the mouse
+   .tx-grid--tilt  li[data-tilt=self] each card leans toward the mouse in 3D, the icon floats out of i
+   .tx-grid--glow                     icon left, a red light runs round the border on hover, the icon fills red
+   .tx-grid--sweep                    (ink) red fills the card from the bottom on hover ══ */
+
+/* M1. Bento + spotlight */
+  /* 1024: the small cards are ~200px, a no-break phrase was cut by the card edge */
+
+/* M1b. Integration orbit in the big bento card (team 2026-12-14: the space under the icon was empty).
+   .orbit replaces the card's icon box: the eTaxGo icon in the middle, the systems the card names circle it on
+   a dashed ellipse, two red dots run the inner ring the other way. Pure CSS (sin/cos of an animated angle),
+   so it also turns without JS. Hovering the card stops it so a label can be read; reduced motion = still.
+   The ellipse is sized from the box: --rx/--ry = half the box minus the room a chip needs, so chips never leave it. */
+@property --orb{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --orb2{syntax:'<angle>';inherits:false;initial-value:0deg}
+   /* white chips: the brand logos keep their own colours (team 2026-12-15) */
+/* every chip carries the system's mark (team 2026-12-15 "ใส่โลโก้ให้ครบทั้ง 6 อัน"): brand marks in their own colour —
+   Excel (Material Design Icons), LINE and Shopee (Simple Icons, CC0), Lazada (the site's own logo file); Open API and SFTP
+   are protocols with no brand, so they get a solid tile with a glyph. Official brand-kit files can replace these one for one. */
+/* still positions (0°, 60° … 300°), used where sin()/cos() are missing */
+
+/* M1c. Photo treatments (team 2026-12-15 "ภาพเป็นวงกลม … มีซ้ำเยอะเกิน คงอันนี้ไว้แต่ลองออกแบบอันอื่นให้แตกต่างกัน"):
+   the round .photo-bubble stays on ONE section per set (Home › now). Elsewhere a photo takes one of these:
+   .tx-frame (role cards): photo fills the top of the card edge to edge, no frame, no hover
+   .model__ph (model cards): full-bleed 16:9 across the card top; hover = slow zoom
+   .tx-card--photo (one standout card): the photo is the card background under a dark wash, white text */
+.tx-card:has(> .tx-frame){overflow:hidden}
+.tx-frame{margin:-36px -32px 0;aspect-ratio:16/10}
+.tx-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.tx-frame + h3{margin-top:24px}
+   /* text sits at the bottom of the photo */
+@media (max-width:639px){ .tx-frame{margin:-20px -20px 0} }
+
+/* M2. 3D tilt, card by card */
+
+/* M3. Glow border */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* M4. Sweep fill (ink) */
+
+
+/* Home page only (from the live page). Tokens only. */
+/* "Why start now": one card per row, photo left (5fr) and copy right (7fr) from 640px */
+/* "What is e-Tax": file-format tags floating beside the invoice on the phone */
+/* file-type mark in each tag (team 2026-12-15 "ตรง XML และ PDF/A-3 ใส่โลโก้เข้าไปด้วย"): generic document icon, colour band = file type */
+
+/* benefit */
+/* Benefit page only: the "2×" deduction visual (from the live page). Tokens only.
+   The figure uses a system display face: the one documented exception to Gofive. */
+.perk-x{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:0}
+.perk-x__n{display:flex;align-items:baseline;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:136px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:var(--white);text-shadow:none}
+.perk-x__n i{margin-left:4px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:.85em;font-weight:700}
+.perk-x__bars{display:grid;gap:10px;width:min(340px,80%)}
+.perk-x__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:40px;padding:0 14px;border-radius:var(--r-round);background:rgba(255,255,255,.22);color:var(--white);font-size:var(--fs-sm);font-weight:600}
+.perk-x__bar i{font-style:normal;font-weight:800}
+.perk-x__bar.is-hi{background:var(--white);color:var(--red-700);box-shadow:none}
+.perk h3{font-size:var(--fs-h2);line-height:var(--lh-h2);margin-top:0}
+.perk p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg)}
+@media (max-width:639px){ .perk-x{gap:14px} .perk-x__n{font-size:84px} .perk-x__bars{width:88%} .perk-x__bar{height:36px;font-size:var(--fs-xs)} }
+
+/* card and list text: even lines, so no word is left alone on the last one */
+main :is(.tx-card,.flow,.model,.stack-list) :is(p,li):not(:has(.nb)),main li > div > span:not(:has(.nb)),.price-band p:not(:has(.nb)){text-wrap:balance}
+
+/* ── Design review on top of the brief (docs/pages/etaxgo-home.md, "Changes against the brief") ── */
+/* a heading breaks where its colour changes, not inside the red phrase */
+@media (min-width:1024px){ .tx-sechead--center{max-width:1000px} .tx-sechead h2 em{display:inline-block} }
+/* comparison cells: a second line starts under the text, not under the icon */
+.cmp--duel tbody :is(th,td){position:relative;padding-left:60px}
+.cmp--duel tbody td.is-hl,.cmp--duel tbody tr:nth-child(odd) td.is-hl{padding-left:70px}
+.cmp--duel tbody :is(th,td.is-hl) .ic,.cmp--duel tbody td:not(.is-hl)::before{position:absolute;top:50%;left:28px;margin:0;transform:translateY(-50%)}
+.cmp--duel tbody td.is-hl .ic{left:36px}
+@media (max-width:767px){
+  .cmp--duel tbody tr:nth-child(n) th{padding-left:48px}
+  .cmp--duel tbody tr:nth-child(n) :is(td,td.is-hl){padding-left:42px}
+  .cmp--duel tbody tr:nth-child(n) th .ic{left:16px}
+  .cmp--duel tbody td{align-content:center}
+  .cmp--duel tbody td.is-hl .ic,.cmp--duel tbody td:not(.is-hl)::before{left:14px;margin:0}
+}
+/* the 2x figure and its bars fit the shorter tablet panel */
+@media (min-width:640px) and (max-width:1023px){ .perk-x{gap:14px} .perk-x__n{font-size:84px} .perk-x__bar{height:32px;padding:0 10px;font-size:var(--fs-xs);white-space:nowrap} }
+/* the first sheet keeps the sheet gap below the hero */
+.hero + .sheet{margin-top:var(--sheet-inset)}
+.hero .calc__note{color:var(--c-inverse-text-2)}
+.hero--photo h1 em{color:#F87171}
+/* narrow role cards at 1024: less padding, and phrases may wrap, so the text stays inside */
+@media (min-width:1024px) and (max-width:1279px){ #benefit-roles .tx-card{padding-inline:20px} #benefit-roles .tx-frame{margin-inline:-20px} #benefit-roles .tx-checks .nb{white-space:normal} }
+.keep{display:inline-block;white-space:nowrap}
+.nw{white-space:nowrap}   /* a number or hyphenated name that never splits, at any width */
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="site pg-benefit">
 <main>
-  <!-- ═══ Hero: the cost calculator (user, 2026-12-08: "Cost calculator น่าเอามาวางแทน Hero") ═══ -->
-  <section class="hero hero--calc" id="top" aria-labelledby="hero-h1">
-    <div class="tx-container hero__grid">
-      <div class="hero__copy">
-        <span class="tx-badge"><span class="ic i-badge-check" aria-hidden="true"></span>สิทธิประโยชน์ของ e-Tax Invoice</span>
-        <h1 id="hero-h1"><span class="hero__line"><span class="nb">เปลี่ยนเป็น e-Tax</span> <span class="nb">ลดต้นทุน</span></span> <span class="hero__line">และ<em><span class="nb">ได้สิทธิประโยชน์</span><wbr><span class="nb">ทางภาษี</span></em></span></h1>
-        <p class="hero__lead">ใส่จำนวนเอกสารที่ออกต่อเดือน <span class="nb">แล้วดูว่าเงินส่วนนี้ลดลงได้เท่าไหร่</span><wbr><span class="nb">เมื่อเปลี่ยนเป็น e-Tax</span></p>
-      </div>
-
-      <div class="hero__visual hero__visual--calc">
-        <div class="calc" id="calc">
-          <div class="calc__in">
-            <h2 class="calc__h">จำนวนเอกสารและต้นทุนต่อใบ</h2>
-            <p>พิมพ์หรือเลื่อนเพื่อใส่จำนวน<span class="nb">ใบกำกับภาษี/ใบเสร็จ</span><wbr><span class="nb">ที่ออกต่อเดือน</span></p>
-            <div class="calc__row"><label for="docsNum">จำนวนเอกสารต่อเดือน</label><span class="calc__num"><input class="calc__field" id="docsNum" type="text" inputmode="numeric" autocomplete="off" value="1,000" maxlength="9" aria-describedby="calcNote">ใบ</span></div>
-            <input class="calc__range" id="docs" type="range" min="100" max="20000" step="100" value="1000" aria-label="เลื่อนเพื่อเลือกจำนวนเอกสารต่อเดือน" aria-describedby="calcNote">
-            <div class="calc__scale" aria-hidden="true"><span>100</span><span>20,000</span></div>
-            <div class="calc__units">
-              <p>ต้นทุนเฉลี่ยต่อใบ (บาท)<span>ปรับให้ตรงกับธุรกิจของคุณได้</span></p>
-              <div class="calc__ugrid">
-                <div class="tx-field"><label class="tx-label" for="u-paper">ค่ากระดาษ</label><input class="tx-input tx-input--num" id="u-paper" type="text" inputmode="decimal" autocomplete="off" value="0.60" placeholder="0.00"></div>
-                <div class="tx-field"><label class="tx-label" for="u-ink">ค่าหมึกพิมพ์</label><input class="tx-input tx-input--num" id="u-ink" type="text" inputmode="decimal" autocomplete="off" value="0.50" placeholder="0.00"></div>
-                <div class="tx-field"><label class="tx-label" for="u-store">ค่าจัดเก็บ</label><input class="tx-input tx-input--num" id="u-store" type="text" inputmode="decimal" autocomplete="off" value="0.15" placeholder="0.00"></div>
-                <div class="tx-field"><label class="tx-label" for="u-ship">ค่าจัดส่ง</label><input class="tx-input tx-input--num" id="u-ship" type="text" inputmode="decimal" autocomplete="off" value="20.00" placeholder="0.00"></div>
-              </div>
+<section class="hero hero--photo hero--contained" id="benefit-top" aria-labelledby="benefit-hero-h1"
+  style="--hero-img:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk.webp');--hero-img-m:url('../../asset/etaxgo-highlight-hidden-cost-page/hero-paper-desk-mobile.webp')">
+  <div class="tx-container hero__grid">
+    <div class="hero__copy">
+      <span class="tx-badge"><span class="ic i-badge-check" aria-hidden="true"></span>สิทธิประโยชน์ของ e-Tax Invoice</span>
+      <h1 id="benefit-hero-h1"><span class="hero__line"><span class="nb">เปลี่ยนเป็น e-Tax</span> <span class="nb">ลดต้นทุน</span></span> <span class="hero__line">และ<em><span class="nb">ได้สิทธิประโยชน์</span><wbr><span class="nb">ทางภาษี</span></em></span></h1>
+      <p class="hero__lead">ใส่จำนวนเอกสารที่ออกต่อเดือน <span class="nb">แล้วดูว่าเงินส่วนนี้ลดลงได้เท่าไหร่</span><wbr><span class="nb">เมื่อเปลี่ยนเป็น e-Tax</span></p>
+    </div>
+    <div class="hero__visual" style="max-width:1200px">
+      <div class="calc" id="calc">
+        <div class="calc__in">
+          <h2 class="calc__h">จำนวนเอกสารและต้นทุนต่อใบ</h2>
+          <p>พิมพ์หรือเลื่อนเพื่อใส่จำนวน<span class="nb">ใบกำกับภาษี/ใบเสร็จ</span><wbr><span class="nb">ที่ออกต่อเดือน</span></p>
+          <div class="calc__row"><label for="docsNum">จำนวนเอกสารต่อเดือน</label><span class="calc__num"><input class="calc__field" id="docsNum" type="text" inputmode="numeric" autocomplete="off" value="1,000" maxlength="9" aria-describedby="benefit-calcNote">ใบ</span></div>
+          <input class="calc__range" id="docs" type="range" data-unit="ใบต่อเดือน" min="100" max="20000" step="100" value="1000" aria-label="เลื่อนเพื่อเลือกจำนวนเอกสารต่อเดือน" aria-describedby="benefit-calcNote">
+          <div class="calc__scale" aria-hidden="true"><span>100</span><span>20,000</span></div>
+          <div class="calc__units">
+            <p>ต้นทุนเฉลี่ยต่อใบ (บาท)<span>ปรับให้ตรงกับธุรกิจของคุณได้</span></p>
+            <div class="calc__ugrid">
+              <div class="tx-field"><label class="tx-label" for="u-paper">ค่ากระดาษ</label><input class="tx-input tx-input--num" id="u-paper" type="text" inputmode="decimal" autocomplete="off" value="0.60" placeholder="0.00"></div>
+              <div class="tx-field"><label class="tx-label" for="u-ink">ค่าหมึกพิมพ์</label><input class="tx-input tx-input--num" id="u-ink" type="text" inputmode="decimal" autocomplete="off" value="0.50" placeholder="0.00"></div>
+              <div class="tx-field"><label class="tx-label" for="u-store">ค่าจัดเก็บ</label><input class="tx-input tx-input--num" id="u-store" type="text" inputmode="decimal" autocomplete="off" value="0.15" placeholder="0.00"></div>
+              <div class="tx-field"><label class="tx-label" for="u-ship">ค่าจัดส่ง</label><input class="tx-input tx-input--num" id="u-ship" type="text" inputmode="decimal" autocomplete="off" value="20.00" placeholder="0.00"></div>
             </div>
           </div>
-          <div class="calc__out" aria-live="polite">
-            <span>ต้นทุนเอกสารกระดาษที่ลดได้ต่อเดือน</span>
-            <p class="calc__total"><span id="costMonth">21,250</span><small>บาท</small></p>
-            <p class="calc__year">ต่อเดือน หรือ <b><span id="costYear">255,000</span> บาท</b> ต่อปี</p>
-            <ul class="calc__break">
-              <li><span>ค่ากระดาษ</span><b id="b-paper">600</b></li>
-              <li><span>ค่าหมึกพิมพ์</span><b id="b-ink">500</b></li>
-              <li><span>ค่าจัดเก็บ</span><b id="b-store">150</b></li>
-              <li class="is-big"><span>ค่าจัดส่ง</span><b id="b-ship">20,000</b></li>
-            </ul>
-            <a class="tx-btn tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span><span class="nb">ให้ผู้เชี่ยวชาญ</span><wbr><span class="nb">เลือกแพ็กเกจที่คุ้มที่สุด</span></span><span class="ic i-arrow-right" aria-hidden="true"></span></a>
-          </div>
         </div>
-        <p class="calc__note" id="calcNote">ค่าเริ่มต้นเป็นต้นทุนเฉลี่ยต่อใบ <span class="nb">ยังไม่รวมค่าแรงพนักงาน</span><wbr><span class="nb">และค่าเสื่อมราคาเครื่องพิมพ์</span></p>
+        <div class="calc__out" aria-live="polite">
+          <span>ต้นทุนเอกสารกระดาษที่ลดได้ต่อเดือน</span>
+          <p class="calc__total"><span id="costMonth">21,250</span><small>บาท</small></p>
+          <p class="calc__year">ต่อเดือน หรือ <b><span id="costYear">255,000</span> บาท</b> ต่อปี</p>
+          <ul class="calc__break">
+            <li><span>ค่ากระดาษ</span><b id="b-paper">600</b></li>
+            <li><span>ค่าหมึกพิมพ์</span><b id="b-ink">500</b></li>
+            <li><span>ค่าจัดเก็บ</span><b id="b-store">150</b></li>
+            <li class="is-big"><span>ค่าจัดส่ง</span><b id="b-ship">20,000</b></li>
+          </ul>
+          <a class="tx-btn tx-btn--inverse tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span><span class="nb">ให้ผู้เชี่ยวชาญ</span><wbr><span class="nb">เลือกแพ็กเกจที่คุ้มที่สุด</span></span><span class="ic i-arrow-right" aria-hidden="true"></span></a>
+        </div>
       </div>
+      <p class="calc__note" id="benefit-calcNote">ค่าเริ่มต้นเป็นต้นทุนเฉลี่ยต่อใบ <span class="nb">ยังไม่รวมค่าแรงพนักงาน</span><wbr><span class="nb">และค่าเสื่อมราคาเครื่องพิมพ์</span></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══ Tax and sales benefits ═══ -->
-  <section class="tx-section after-hero" id="perks" aria-labelledby="perk-h">
-    <div class="tx-container">
-      <div class="tx-sechead tx-sechead--center">
-        <span class="tx-eyebrow" lang="en">Tax benefits</span>
-        <h2 id="perk-h"><span class="nb">สิทธิประโยชน์ที่ธุรกิจได้</span> <em class="nb">เมื่อใช้ e-Tax</em></h2>
-      </div>
-      <ul class="perks">
-        <li>
-          <div class="cv perks__x vis-bg" aria-hidden="true"><b class="perks__n">2<i>×</i></b><span class="perks__bars"><span class="perks__bar" style="--w:52%"><em>รายจ่ายทั่วไป</em><i>1×</i></span><span class="perks__bar is-hi" style="--w:100%"><em>ค่าระบบ e-Tax</em><i>2×</i></span></span></div>
-          <h3>หักค่าบริการระบบ e-Tax <span class="nb">ได้ 2 เท่า</span></h3>
-          <p><span class="nb">มาตรการที่<span class="nb">คณะรัฐมนตรี</span>เห็นชอบแล้ว</span> <span class="nb">สำหรับรายจ่ายตั้งแต่ 1 ม.ค. 2569</span> <span class="nb">ถึง 31 ธ.ค. 2570</span> <span class="nb">ใช้สิทธิ์ตาม<span class="nb">พระราชกฤษฎีกา</span></span><wbr><span class="nb">ที่ประกาศใช้</span></p>
-          <a class="card-link" href="https://www.etaxgo.com/blog/etax-measures-2026-2027/" target="_blank" rel="noopener">อ่านรายละเอียดมาตรการ<span class="ic i-arrow-right" aria-hidden="true"></span></a>
-        </li>
-        <li>
-          <div class="cv cv--phone vis-bg"><img src="../../asset/etaxgo-service-page/ui-line-request-screen.webp" alt="ลูกค้าขอใบกำกับภาษีผ่าน LINE" width="478" height="988" loading="lazy" decoding="async"></div>
-          <h3>พร้อมรับลูกค้า<span class="nb">ช่วงโครงการลดหย่อนภาษี</span></h3>
-          <p>ลูกค้าจะลดหย่อนภาษีจาก <span class="nb">Easy e-Receipt</span> ได้ <span class="nb">ต้องได้ e-Tax Invoice จากร้าน</span> <span class="nb">ธุรกิจที่พร้อมก่อน</span><wbr><span class="nb">จึงไม่เสีย<span class="nb">ยอดขาย</span>ช่วงโครงการ</span></p>
-        </li>
-      </ul>
+<section class="sheet tx-section" id="benefit-perks" aria-labelledby="benefit-perk-h">
+  <div class="tx-container">
+    <div class="tx-sechead tx-sechead--center">
+      <span class="tx-eyebrow" lang="en">Tax benefits</span>
+      <h2 id="benefit-perk-h"><span class="nb">สิทธิประโยชน์ที่ธุรกิจได้</span> <em class="nb">เมื่อใช้ e-Tax</em></h2>
     </div>
-  </section>
+    <ul class="tx-grid tx-grid--2">
+      <li class="tx-card tx-card--lg perk">
+        <div class="cv vis-bg perk-x" aria-hidden="true"><b class="perk-x__n">2<i>×</i></b><span class="perk-x__bars"><span class="perk-x__bar" style="--w:52%"><em>รายจ่ายทั่วไป</em><i>1×</i></span><span class="perk-x__bar is-hi" style="--w:100%"><em>ค่าระบบ e-Tax</em><i>2×</i></span></span></div>
+        <h3>หักค่าบริการระบบ <span class="nw">e-Tax</span> <span class="nb">ได้ 2 เท่า</span></h3>
+        <p><span class="nb">มาตรการที่คณะรัฐมนตรีเห็นชอบแล้ว</span> <span class="nb">สำหรับรายจ่ายตั้งแต่ <span class="nw">1 ม.ค. 2569</span></span> <span class="nb">ถึง 31 ธ.ค. 2570</span> <span class="nb">ใช้สิทธิ์ตามพระราชกฤษฎีกา</span><wbr><span class="nb">ที่ประกาศใช้</span></p>
+        <a class="card-link" href="https://www.etaxgo.com/blog/etax-measures-2026-2027/" target="_blank" rel="noopener">รายละเอียดมาตรการ<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+      </li>
+      <li class="tx-card tx-card--lg perk">
+        <div class="cv cv--phone vis-bg"><img src="../../asset/etaxgo-service-page/ui-line-request-screen.webp" width="478" height="988" alt="ลูกค้าขอใบกำกับภาษีผ่าน LINE" loading="lazy" decoding="async"></div>
+        <h3>พร้อมรับลูกค้า<span class="nb">ช่วงโครงการลดหย่อนภาษี</span></h3>
+        <p>ลูกค้าจะลดหย่อนภาษีจาก <span class="nb">Easy e-Receipt</span> ได้ <span class="nb">ต้องได้ e-Tax Invoice จากร้าน</span> <span class="nb">ธุรกิจที่พร้อมก่อน</span><wbr><span class="nb">จึงไม่เสียยอดขายช่วงโครงการ</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
 
-  <!-- ═══ Paper vs e-Tax ═══ -->
-  <section class="sheet tx-section" id="compare" aria-labelledby="cmp-h">
-    <div class="tx-container">
-      <div class="tx-sechead tx-sechead--center">
-        <span class="tx-eyebrow" lang="en">Paper vs e-Tax</span>
-        <h2 id="cmp-h"><span class="nb">เลิกพิมพ์ เลิกส่ง</span> <span class="nb">เลิกค้นแฟ้ม</span> <em class="nb">งานเอกสารเบาลงทันที</em></h2>
-      </div>
-      <div class="cmp">
-        <table>
-          <caption class="sr-only">เปรียบเทียบใบกำกับภาษีกระดาษ กับ e-Tax กับ eTaxGo</caption>
-          <colgroup><col class="c-k"><col><col></colgroup>
-          <thead><tr><th scope="col"><span class="sr-only">หัวข้อ</span></th><th scope="col">ใบกำกับภาษีกระดาษ</th><th scope="col" class="is-hl"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1048" height="240" alt="">e-Tax กับ eTaxGo</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">การจัดทำและจัดเก็บ</th><td>พิมพ์และเก็บเป็นแฟ้มกระดาษ</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>สร้างและเก็บบนระบบออนไลน์</td></tr>
-            <tr><th scope="row">การลงนาม</th><td>ลายเซ็นปากกา</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ลายมือชื่อดิจิทัลที่ตรวจสอบได้</td></tr>
-            <tr><th scope="row">การส่งให้ลูกค้า</th><td>ไปรษณีย์หรือแมสเซนเจอร์</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>อีเมลหรือ LINE ทันที</td></tr>
-            <tr><th scope="row">รายงานภาษีขาย</th><td>รวบรวมจากหลายแหล่ง</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>Export จากที่เดียว</td></tr>
-            <tr><th scope="row">การค้นหาย้อนหลัง</th><td>ค้นแฟ้มทีละเล่ม</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ค้นตามปี เดือน วัน <span class="nb">ในไม่กี่คลิก</span></td></tr>
-            <tr><th scope="row">พื้นที่จัดเก็บ</th><td>ห้องหรือโกดังเก็บเอกสาร</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>DocOne ไม่จำกัดพื้นที่</td></tr>
-          </tbody>
-        </table>
-      </div>
+<section class="sheet sheet--ink sheet--black tx-section" id="benefit-compare" aria-labelledby="benefit-cmp-h">
+  <div class="tx-container">
+    <div class="tx-sechead tx-sechead--center">
+      <span class="tx-eyebrow" lang="en">Paper vs e-Tax</span>
+      <h2 id="benefit-cmp-h"><span class="nb">เลิกพิมพ์ เลิกส่ง</span> <span class="nb">เลิกค้นแฟ้ม</span> <em class="nb">งานเอกสารเบาลงทันที</em></h2>
     </div>
-  </section>
+    <div class="cmp cmp--duel"><table>
+      <caption class="sr-only">เปรียบเทียบใบกำกับภาษีกระดาษ กับ e-Tax กับ eTaxGo</caption>
+      <colgroup><col class="c-k"><col><col></colgroup>
+      <thead><tr><th scope="col"><span class="sr-only">หัวข้อ</span></th><th scope="col"><span class="ic i-file-text" aria-hidden="true"></span>ใบกำกับภาษีกระดาษ</th><th scope="col" class="is-hl"><img src="../../asset/etaxgo/brand/logo/etaxgo-logo-horizontal-white.webp" width="1102" height="282" alt="">e-Tax กับ eTaxGo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="ic i-file-plus" aria-hidden="true"></span>การจัดทำและจัดเก็บ</th><td>พิมพ์และเก็บเป็นแฟ้มกระดาษ</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>สร้างและเก็บบนระบบออนไลน์</td></tr>
+        <tr><th scope="row"><span class="ic i-pen" aria-hidden="true"></span>การลงนาม</th><td>ลายเซ็นปากกา</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ลายมือชื่อดิจิทัลที่ตรวจสอบได้</td></tr>
+        <tr><th scope="row"><span class="ic i-send" aria-hidden="true"></span>การส่งให้ลูกค้า</th><td>ไปรษณีย์หรือแมสเซนเจอร์</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>อีเมลหรือ LINE ทันที</td></tr>
+        <tr><th scope="row"><span class="ic i-table" aria-hidden="true"></span>รายงานภาษีขาย</th><td>รวบรวมจากหลายแหล่ง</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>Export จากที่เดียว</td></tr>
+        <tr><th scope="row"><span class="ic i-clock" aria-hidden="true"></span>การค้นหาย้อนหลัง</th><td>ค้นแฟ้มทีละเล่ม</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>ค้นตามปี เดือน วัน <span class="nb">ในไม่กี่คลิก</span></td></tr>
+        <tr><th scope="row"><span class="ic i-archive" aria-hidden="true"></span>พื้นที่จัดเก็บ</th><td>ห้องหรือโกดังเก็บเอกสาร</td><td class="is-hl"><span class="ic i-check" aria-hidden="true"></span>DocOne ไม่จำกัดพื้นที่</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
 
-  <!-- ═══ Benefits by role ═══ -->
-  <section class="sheet tx-section" id="roles" aria-labelledby="role-h">
-    <div class="tx-container">
-      <div class="tx-sechead tx-sechead--center">
-        <span class="tx-eyebrow" lang="en">Benefits by role</span>
-        <h2 id="role-h"><span class="nb">ทุกคนที่เกี่ยวกับ</span><wbr><span class="nb">เอกสารภาษี</span> <em class="nb">ทำงานง่ายขึ้น</em></h2>
-      </div>
-      <ul class="roles">
-        <li>
-          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-monthly.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="สรุปยอดเอกสารรายเดือนใน eTaxGo"></div>
-          <div class="model__body">
-            <h3><span class="tx-icobox"><span class="ic i-briefcase" aria-hidden="true"></span></span>เจ้าของกิจการและผู้บริหาร</h3>
-            <ul class="tx-checks"><li>ตัดค่ากระดาษ ค่าพิมพ์ ค่าส่ง <span class="nb">และค่าเก็บเอกสารออกจากต้นทุน</span></li><li>มั่นใจว่าเอกสารถูกต้องตามเกณฑ์สรรพากร <span class="nb">ลดความเสี่ยงเมื่อถูกตรวจ</span></li><li>พร้อมทำงานกับคู่ค้าองค์กรใหญ่<span class="nb">และภาครัฐ<span class="nb">ที่ต้องการ e-Tax</span></span></li><li>ดูภาพรวมทุกบริษัทในเครือ<span class="nb">จากบัญชีเดียว</span></li></ul>
-          </div>
-        </li>
-        <li>
-          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-submissions.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="สถานะการนำส่งกรมสรรพากรใน eTaxGo"></div>
-          <div class="model__body">
-            <h3><span class="tx-icobox"><span class="ic i-calculator" aria-hidden="true"></span></span>ทีมบัญชี</h3>
-            <ul class="tx-checks"><li>ไม่ต้องคีย์ข้อมูลซ้ำ <span class="nb">ดึงจากระบบที่ใช้อยู่ได้เลย</span></li><li>ปิดรอบบัญชีได้เร็วขึ้น <span class="nb">3–5 วันต่อเดือน</span></li><li>ค้นเอกสารย้อนหลังและ Export <span class="nb">ให้ผู้สอบบัญชีได้<span class="nb">ในไม่กี่คลิก</span></span></li><li>เห็นสถานะการส่งลูกค้าและสรรพากร<span class="nb">ครบในหน้าเดียว</span></li></ul>
-          </div>
-        </li>
-        <li>
-          <div class="cv vis-bg"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/app-screen-docone.webp" width="2400" height="1136" loading="lazy" decoding="async" alt="รายการเอกสารใน DocOne ของ eTaxGo"></div>
-          <div class="model__body">
-            <h3><span class="tx-icobox"><span class="ic i-store" aria-hidden="true"></span></span>ร้านค้าออนไลน์และ SME</h3>
-            <ul class="tx-checks"><li>ลูกค้าขอใบกำกับภาษีเองผ่าน LINE <span class="nb">ได้ตลอด 24 ชม.</span></li><li>ออกใบกำกับภาษีให้ออเดอร์ <span class="nb">Shopee และ Lazada</span></li><li>ลูกค้าได้รับเอกสารทันที <span class="nb">ไม่ต้องรอไปรษณีย์</span></li><li>เริ่มต้นเพียง <span class="nb"><span class="num">990</span> บาท/เดือน</span></li></ul>
-          </div>
-        </li>
-      </ul>
+<section class="sheet tx-section" id="benefit-roles" aria-labelledby="benefit-role-h">
+  <div class="tx-container tx-container--wide">
+    <div class="tx-sechead tx-sechead--center">
+      <span class="tx-eyebrow" lang="en">Benefits by role</span>
+      <h2 id="benefit-role-h"><span class="nb">ทุกคนที่เกี่ยวกับ</span><wbr><span class="nb">เอกสารภาษี</span> <em class="nb">ทำงานง่ายขึ้น</em></h2>
     </div>
-  </section>
-  <!-- ═══ Closing CTA: the Home page red band (user, 2026-12-08: "CTA Section เอาตามหน้า Home ที่ปรับพื้นหลังแดง") ═══ -->
-  <section class="sheet price-band vis-bg" id="start" aria-labelledby="cta-h">
-    <div class="tx-container price-band__in">
-      <div class="price-band__copy">
-        <span class="tx-eyebrow" lang="en">Get started</span>
-        <h2 id="cta-h"><span class="nb">เริ่มลดต้นทุนเอกสาร</span> <em class="nb">ตั้งแต่เดือนนี้</em></h2>
-        <p>ทดลองใช้ฟรี <span class="nb">หรือให้ผู้เชี่ยวชาญ<span class="nb">ช่วยประเมินความคุ้มค่า</span></span><wbr><span class="nb">จากปริมาณเอกสารจริงของคุณ</span></p>
-      </div>
-      <div class="price-band__btns">
-        <a class="tx-btn tx-btn--primary tx-btn--lg" href="https://app.etaxgo.com/register/" target="_blank" rel="noopener">ทดลองใช้ฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></a>
-        <a class="tx-btn tx-btn--secondary tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span class="ic i-calendar" aria-hidden="true"></span>ขอ Demo 30 นาที</a>
-      </div>
-      <ul class="price-band__trust">
-        <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b>ETDA Service Provider</b>ระดับ Advanced</span></li>
-        <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>มาตรฐานความปลอดภัยข้อมูล</span></li>
-        <li><span class="ic i-calendar" aria-hidden="true"></span><span><b class="num">10+ ปี</b>ให้บริการ e-Tax</span></li>
-      </ul>
+    <ul class="tx-grid tx-grid--3">
+      <li class="tx-card tx-card--lg"><figure class="tx-frame"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-compliance.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <h3><span class="tx-icobox"><span class="ic i-briefcase" aria-hidden="true"></span></span>เจ้าของกิจการและผู้บริหาร</h3>
+        <ul class="tx-checks"><li>ตัดค่ากระดาษ ค่าพิมพ์ <span class="keep">ค่าส่ง</span> <span class="nb">และค่าเก็บเอกสารออกจากต้นทุน</span></li><li>มั่นใจว่าเอกสารถูกต้องตามเกณฑ์สรรพากร <span class="nb">ลดความเสี่ยงเมื่อถูกตรวจ</span></li><li>พร้อมทำงานกับคู่ค้าองค์กรใหญ่<span class="nb">และภาครัฐที่ต้องการ e-Tax</span></li><li>ดูภาพรวมทุกบริษัทในเครือ<span class="nb">จากบัญชีเดียว</span></li></ul></li>
+      <li class="tx-card tx-card--lg"><figure class="tx-frame"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-accounting.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <h3><span class="tx-icobox"><span class="ic i-calculator" aria-hidden="true"></span></span>ทีมบัญชี</h3>
+        <ul class="tx-checks"><li>ไม่ต้องคีย์ข้อมูลซ้ำ <span class="nb">ดึงจากระบบที่ใช้อยู่ได้เลย</span></li><li>ปิดรอบบัญชีได้เร็วขึ้น <span class="nb">3–5 วันต่อเดือน</span></li><li>ค้นเอกสารย้อนหลังและ Export <span class="nb">ให้ผู้สอบบัญชีได้ในไม่กี่คลิก</span></li><li>เห็นสถานะการส่งลูกค้าและสรรพากร<span class="nb">ครบในหน้าเดียว</span></li></ul></li>
+      <li class="tx-card tx-card--lg"><figure class="tx-frame"><img src="../../asset/etaxgo-highlight-e-tax-invoice-page/photo-usecase-shop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></figure>
+        <h3><span class="tx-icobox"><span class="ic i-store" aria-hidden="true"></span></span>ร้านค้าออนไลน์และ SME</h3>
+        <ul class="tx-checks"><li>ลูกค้าขอใบกำกับภาษีเองผ่าน LINE <span class="nb">ได้ตลอด 24 ชม.</span></li><li>ออกใบกำกับภาษีให้ออเดอร์ <span class="nb">Shopee และ Lazada</span></li><li>ลูกค้าได้รับเอกสารทันที <span class="nb">ไม่ต้องรอไปรษณีย์</span></li><li>เริ่มต้นเพียง <span class="nb"><span class="num">990</span> บาท/เดือน</span></li></ul></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet price-band vis-bg" id="benefit-start" aria-labelledby="benefit-cta-h">
+  <div class="tx-container price-band__in">
+    <div class="price-band__copy">
+      <h2 id="benefit-cta-h"><span class="nb">เริ่มลดต้นทุนเอกสาร</span> <em class="nb">ตั้งแต่เดือนนี้</em></h2>
+      <p>ทดลองใช้ฟรี <span class="nb">หรือให้ผู้เชี่ยวชาญช่วยประเมินความคุ้มค่า</span><wbr><span class="nb">จากปริมาณเอกสารจริงของคุณ</span></p>
     </div>
-  </section>
+    <div class="price-band__btns">
+      <a class="tx-btn tx-btn--primary tx-btn--lg" href="https://app.etaxgo.com/register/" target="_blank" rel="noopener">ทดลองใช้ฟรี<span class="ic i-arrow-right" aria-hidden="true"></span></a>
+      <a class="tx-btn tx-btn--secondary tx-btn--lg" href="https://calendio.app/booking/1c784dca0ca84ae39befbd7c7de61584" target="_blank" rel="noopener"><span class="ic i-calendar" aria-hidden="true"></span>ขอ Demo 30 นาที</a>
+    </div>
+    <ul class="price-band__trust">
+      <li><span class="ic i-badge-check" aria-hidden="true"></span><span><b>ETDA Service Provider</b>ระดับ Advanced</span></li>
+      <li><span class="ic i-shield" aria-hidden="true"></span><span><b>ISO/IEC 27001</b>มาตรฐานความปลอดภัยข้อมูล</span></li>
+      <li><span class="ic i-calendar" aria-hidden="true"></span><span><b class="num" data-count data-cc data-pre="" data-suf="+ ปี" style="--to:10">10+ ปี</b>ให้บริการ e-Tax</span></li>
+    </ul>
+  </div>
+</section>
 </main>
 
 <script>
+/* eTaxGo Web Design System · base behaviour (from the 2026-12 site pages).
+   On this page: scroll reveal, cost calculator.
+   Everything degrades: without JS all content is visible and the FAQ answers stay reachable. */
 (function () {
-  /* Scroll reveal (motion rules: DESIGN.md F3.3), same as the highlight pages */
-  var root = document.documentElement;
-  root.classList.add('js');
+
+  /* 1. Scroll reveal: [selector, stagger ms, max stagger ms (default 280)]. Opacity + 16px rise, 280 ms. */
   var groups = [
-    ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
-    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.standards > li', 40], ['.cmp', 0], ['.dk-grid > li', 50],
-    ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
-    ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
-    ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]
+    ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.subhead', 0],
+    ['.stats__item', 60], ['.stats-note', 0], ['.split > *', 60], ['.how > li', 50], ['.wf5 > li', 70],
+    ['.tx-grid > *', 50], ['.cmp', 0], ['.vcmp', 0], ['.feat2 > *', 70], ['.doc-chips', 0],
+    ['.certrow', 0], ['.calc', 0], ['.faq-item', 30], ['.price-band__in > *', 60],
+    ['.flow > li', 180, 900], ['.pipe', 0],         /* flow steps arrive one by one, the connector draws after each */
+    ['.cmp--duel tbody tr', 70]
   ];
   var pending = [];
   groups.forEach(function (g) {
     document.querySelectorAll(g[0]).forEach(function (el, i) {
+      if (el.classList.contains('rv')) return;
       el.classList.add('rv');
-      el.style.setProperty('--d', Math.min(i * g[1], 280) + 'ms');
+      el.style.setProperty('--d', Math.min(i * g[1], g[2] || 280) + 'ms');
       pending.push(el);
     });
   });
   function reveal() {
     var line = window.innerHeight * 0.92;
     pending = pending.filter(function (el) {
-      if (el.getBoundingClientRect().top < line) { el.classList.add('is-in'); return false; }
+      if (el.getBoundingClientRect().top < line) {
+        el.classList.add('is-in');
+        /* once it has appeared, drop the reveal classes so hover motion runs without the stagger delay */
+        var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+        setTimeout(function () { el.classList.remove('rv', 'is-in'); el.style.removeProperty('--d'); }, d + 320);
+        return false;
+      }
       return true;
     });
     if (!pending.length) { window.removeEventListener('scroll', reveal); window.removeEventListener('resize', reveal); }
@@ -1238,64 +1130,35 @@ li > .cv,li > .cv.vis-bg{border-radius:0 !important}
   window.addEventListener('scroll', reveal, { passive: true });
   window.addEventListener('resize', reveal);
   requestAnimationFrame(function () { requestAnimationFrame(reveal); });
-  setTimeout(reveal, 50); /* in case rAF is paused (background tab) */
+  setTimeout(reveal, 50);
 
-  /* FAQ: one open at a time (Venio pricing behaviour) */
-  [].forEach.call(document.querySelectorAll('.faq-q'), function (q) {
-    q.addEventListener('click', function () {
-      var item = q.closest('.faq-item'), open = !item.classList.contains('open');
-      [].forEach.call(document.querySelectorAll('.faq-item.open'), function (i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
-      if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-
-  /* Hero mockup (home): next real screen every 3.6s while on screen; reduced motion keeps the first screen */
-  (function () {
-    var box = document.querySelector('.app--live'); if (!box) return;
-    var shots = box.querySelectorAll('.app__screens img'), i = 0, t = null;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || shots.length < 2 || !('IntersectionObserver' in window)) return;
-    function next() {
-      var prev = shots[i]; i = (i + 1) % shots.length; var cur = shots[i];
-      shots.forEach(function (s) { s.classList.remove('is-prev'); });
-      prev.classList.remove('is-on'); prev.classList.add('is-prev');
-      cur.classList.add('is-on', 'is-in'); void cur.offsetWidth; cur.classList.remove('is-in');
-      setTimeout(function () { prev.classList.remove('is-prev'); }, 320);
-    }
-    function run(on) { if (on && !t) t = setInterval(next, 3600); if (!on && t) { clearInterval(t); t = null; } }
-    var seen = false;
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(seen && !document.hidden); }).observe(box);
-    document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
-  })();
-
-  /* Service hero: the core's three checks tick in once */
-  (function () {
-    var f = document.querySelector('.flow'); if (!f) return;
-    setTimeout(function () { f.classList.add('is-run'); }, 400);
-  })();
-
-  /* Benefit calculator: Artifact unit costs (paper 0.60, ink 0.50, storage 0.15, delivery 20.00), all editable */
+  /* 4. Cost calculator (optional): #docs range + #docsNum field; unit inputs #u-<key> → outputs #b-<key> */
   (function () {
     var r = document.getElementById('docs'); if (!r) return;
     var num = document.getElementById('docsNum'), f = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }), n = +r.value;
-    var units = ['paper', 'ink', 'store', 'ship'].map(function (k) { return { k: k, el: document.getElementById('u-' + k), out: document.getElementById('b-' + k) }; });
+    var units = [].map.call(document.querySelectorAll('[id^="u-"]'), function (el) {
+      return { el: el, out: document.getElementById('b-' + el.id.slice(2)) };
+    });
     function unit(u) { var v = parseFloat(String(u.el.value).replace(/[^0-9.]/g, '')); return isFinite(v) && v >= 0 ? v : 0; }
-    function fit() { num.style.width = Math.max(3, num.value.length + 0.6) + 'ch'; }
+    function fit() { if (num) num.style.width = Math.max(1.4, num.value.replace(/\D/g, '').length + (num.value.split(',').length - 1) * 0.42 + 0.25) + 'ch'; }
     function paint() {
       var month = 0, c = Math.min(+r.max, Math.max(+r.min, n));
-      units.forEach(function (u) { var v = n * unit(u); month += v; u.out.textContent = f.format(Math.round(v)); });
-      r.setAttribute('aria-valuetext', f.format(n) + ' ใบต่อเดือน');
-      document.getElementById('costMonth').textContent = f.format(Math.round(month));
-      document.getElementById('costYear').textContent = f.format(Math.round(month * 12));
+      units.forEach(function (u) { var v = n * unit(u); month += v; if (u.out) u.out.textContent = f.format(Math.round(v)); });
+      r.setAttribute('aria-valuetext', f.format(n) + ' ' + r.getAttribute('data-unit'));
+      var m = document.getElementById('costMonth'), y = document.getElementById('costYear');
+      if (m) m.textContent = f.format(Math.round(month));
+      if (y) y.textContent = f.format(Math.round(month * 12));
       r.style.setProperty('--p', ((c - r.min) / (r.max - r.min) * 100) + '%');
     }
-    r.addEventListener('input', function () { n = +r.value; num.value = f.format(n); fit(); paint(); });
-    num.addEventListener('input', function () {
-      var d = num.value.replace(/[^0-9]/g, '').slice(0, 7);
-      n = +d || 0; num.value = d ? f.format(n) : ''; fit();
-      r.value = Math.min(+r.max, Math.max(+r.min, n)); paint();
-    });
-    num.addEventListener('blur', function () { if (!n) { n = +r.min; num.value = f.format(n); fit(); r.value = n; paint(); } });
-    num.addEventListener('focus', function () { num.select(); });
+    r.addEventListener('input', function () { n = +r.value; if (num) num.value = f.format(n); fit(); paint(); });
+    if (num) {
+      num.addEventListener('input', function () {
+        var d = num.value.replace(/[^0-9]/g, '').slice(0, 7);
+        n = +d || 0; num.value = d ? f.format(n) : ''; fit(); r.value = Math.min(+r.max, Math.max(+r.min, n)); paint();
+      });
+      num.addEventListener('blur', function () { if (!n) { n = +r.min; num.value = f.format(n); fit(); r.value = n; paint(); } });
+      num.addEventListener('focus', function () { num.select(); });
+    }
     units.forEach(function (u) {
       u.el.addEventListener('input', paint);
       u.el.addEventListener('blur', function () { u.el.value = unit(u).toFixed(2); paint(); });

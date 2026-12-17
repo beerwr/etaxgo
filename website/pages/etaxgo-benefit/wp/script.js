@@ -7,29 +7,39 @@
     page.dataset.ebnInit = '1';
     page.classList.add('js');
 
+/* eTaxGo Web Design System · base behaviour (from the 2026-12 site pages).
+   On this page: scroll reveal, cost calculator.
+   Everything degrades: without JS all content is visible and the FAQ answers stay reachable. */
 (function () {
-  /* Scroll reveal (motion rules: DESIGN.md F3.3), same as the highlight pages */
-  var root = document.documentElement;
-  root.classList.add('js');
+
+  /* 1. Scroll reveal: [selector, stagger ms, max stagger ms (default 280)]. Opacity + 16px rise, 280 ms. */
   var groups = [
-    ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.stats__item', 60], ['.stats-note', 0],
-    ['.split > *', 60], ['.subhead', 0], ['.how > li', 50], ['.standards > li', 40], ['.cmp', 0], ['.dk-grid > li', 50],
-    ['.feature3 > li', 60], ['.doc-chips', 0], ['.news > li', 50], ['.price-band__in > *', 60], ['.faq-item', 30],
-    ['.models > li', 70], ['.channels > li', 40], ['.deliver > div', 70], ['.feat2 > *', 70], ['.calc', 0],
-    ['.perks > li', 70], ['.roles > li', 60], ['.cta__in > *', 40]
+    ['.hero__copy > *', 40], ['.hero__visual', 0], ['.tx-sechead', 0], ['.subhead', 0],
+    ['.stats__item', 60], ['.stats-note', 0], ['.split > *', 60], ['.how > li', 50], ['.wf5 > li', 70],
+    ['.tx-grid > *', 50], ['.cmp', 0], ['.vcmp', 0], ['.feat2 > *', 70], ['.doc-chips', 0],
+    ['.certrow', 0], ['.calc', 0], ['.faq-item', 30], ['.price-band__in > *', 60],
+    ['.flow > li', 180, 900], ['.pipe', 0],         /* flow steps arrive one by one, the connector draws after each */
+    ['.cmp--duel tbody tr', 70]
   ];
   var pending = [];
   groups.forEach(function (g) {
     page.querySelectorAll(g[0]).forEach(function (el, i) {
+      if (el.classList.contains('rv')) return;
       el.classList.add('rv');
-      el.style.setProperty('--d', Math.min(i * g[1], 280) + 'ms');
+      el.style.setProperty('--d', Math.min(i * g[1], g[2] || 280) + 'ms');
       pending.push(el);
     });
   });
   function reveal() {
     var line = window.innerHeight * 0.92;
     pending = pending.filter(function (el) {
-      if (el.getBoundingClientRect().top < line) { el.classList.add('is-in'); return false; }
+      if (el.getBoundingClientRect().top < line) {
+        el.classList.add('is-in');
+        /* once it has appeared, drop the reveal classes so hover motion runs without the stagger delay */
+        var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+        setTimeout(function () { el.classList.remove('rv', 'is-in'); el.style.removeProperty('--d'); }, d + 320);
+        return false;
+      }
       return true;
     });
     if (!pending.length) { window.removeEventListener('scroll', reveal); window.removeEventListener('resize', reveal); }
@@ -37,64 +47,35 @@
   window.addEventListener('scroll', reveal, { passive: true });
   window.addEventListener('resize', reveal);
   requestAnimationFrame(function () { requestAnimationFrame(reveal); });
-  setTimeout(reveal, 50); /* in case rAF is paused (background tab) */
+  setTimeout(reveal, 50);
 
-  /* FAQ: one open at a time (Venio pricing behaviour) */
-  [].forEach.call(page.querySelectorAll('.faq-q'), function (q) {
-    q.addEventListener('click', function () {
-      var item = q.closest('.faq-item'), open = !item.classList.contains('open');
-      [].forEach.call(page.querySelectorAll('.faq-item.open'), function (i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
-      if (open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-
-  /* Hero mockup (home): next real screen every 3.6s while on screen; reduced motion keeps the first screen */
-  (function () {
-    var box = page.querySelector('.app--live'); if (!box) return;
-    var shots = box.querySelectorAll('.app__screens img'), i = 0, t = null;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || shots.length < 2 || !('IntersectionObserver' in window)) return;
-    function next() {
-      var prev = shots[i]; i = (i + 1) % shots.length; var cur = shots[i];
-      shots.forEach(function (s) { s.classList.remove('is-prev'); });
-      prev.classList.remove('is-on'); prev.classList.add('is-prev');
-      cur.classList.add('is-on', 'is-in'); void cur.offsetWidth; cur.classList.remove('is-in');
-      setTimeout(function () { prev.classList.remove('is-prev'); }, 320);
-    }
-    function run(on) { if (on && !t) t = setInterval(next, 3600); if (!on && t) { clearInterval(t); t = null; } }
-    var seen = false;
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(seen && !document.hidden); }).observe(box);
-    document.addEventListener('visibilitychange', function () { run(seen && !document.hidden); });
-  })();
-
-  /* Service hero: the core's three checks tick in once */
-  (function () {
-    var f = page.querySelector('.flow'); if (!f) return;
-    setTimeout(function () { f.classList.add('is-run'); }, 400);
-  })();
-
-  /* Benefit calculator: Artifact unit costs (paper 0.60, ink 0.50, storage 0.15, delivery 20.00), all editable */
+  /* 4. Cost calculator (optional): #docs range + #docsNum field; unit inputs #u-<key> → outputs #b-<key> */
   (function () {
     var r = page.querySelector('#' + 'docs'); if (!r) return;
     var num = page.querySelector('#' + 'docsNum'), f = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }), n = +r.value;
-    var units = ['paper', 'ink', 'store', 'ship'].map(function (k) { return { k: k, el: page.querySelector('#' + 'u-' + k), out: page.querySelector('#' + 'b-' + k) }; });
+    var units = [].map.call(page.querySelectorAll('[id^="u-"]'), function (el) {
+      return { el: el, out: page.querySelector('#' + 'b-' + el.id.slice(2)) };
+    });
     function unit(u) { var v = parseFloat(String(u.el.value).replace(/[^0-9.]/g, '')); return isFinite(v) && v >= 0 ? v : 0; }
-    function fit() { num.style.width = Math.max(3, num.value.length + 0.6) + 'ch'; }
+    function fit() { if (num) num.style.width = Math.max(1.4, num.value.replace(/\D/g, '').length + (num.value.split(',').length - 1) * 0.42 + 0.25) + 'ch'; }
     function paint() {
       var month = 0, c = Math.min(+r.max, Math.max(+r.min, n));
-      units.forEach(function (u) { var v = n * unit(u); month += v; u.out.textContent = f.format(Math.round(v)); });
-      r.setAttribute('aria-valuetext', f.format(n) + ' ใบต่อเดือน');
-      page.querySelector('#' + 'costMonth').textContent = f.format(Math.round(month));
-      page.querySelector('#' + 'costYear').textContent = f.format(Math.round(month * 12));
+      units.forEach(function (u) { var v = n * unit(u); month += v; if (u.out) u.out.textContent = f.format(Math.round(v)); });
+      r.setAttribute('aria-valuetext', f.format(n) + ' ' + r.getAttribute('data-unit'));
+      var m = page.querySelector('#' + 'costMonth'), y = page.querySelector('#' + 'costYear');
+      if (m) m.textContent = f.format(Math.round(month));
+      if (y) y.textContent = f.format(Math.round(month * 12));
       r.style.setProperty('--p', ((c - r.min) / (r.max - r.min) * 100) + '%');
     }
-    r.addEventListener('input', function () { n = +r.value; num.value = f.format(n); fit(); paint(); });
-    num.addEventListener('input', function () {
-      var d = num.value.replace(/[^0-9]/g, '').slice(0, 7);
-      n = +d || 0; num.value = d ? f.format(n) : ''; fit();
-      r.value = Math.min(+r.max, Math.max(+r.min, n)); paint();
-    });
-    num.addEventListener('blur', function () { if (!n) { n = +r.min; num.value = f.format(n); fit(); r.value = n; paint(); } });
-    num.addEventListener('focus', function () { num.select(); });
+    r.addEventListener('input', function () { n = +r.value; if (num) num.value = f.format(n); fit(); paint(); });
+    if (num) {
+      num.addEventListener('input', function () {
+        var d = num.value.replace(/[^0-9]/g, '').slice(0, 7);
+        n = +d || 0; num.value = d ? f.format(n) : ''; fit(); r.value = Math.min(+r.max, Math.max(+r.min, n)); paint();
+      });
+      num.addEventListener('blur', function () { if (!n) { n = +r.min; num.value = f.format(n); fit(); r.value = n; paint(); } });
+      num.addEventListener('focus', function () { num.select(); });
+    }
     units.forEach(function (u) {
       u.el.addEventListener('input', paint);
       u.el.addEventListener('blur', function () { u.el.value = unit(u).toFixed(2); paint(); });
