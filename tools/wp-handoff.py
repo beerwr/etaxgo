@@ -15,7 +15,8 @@ Rules: docs/guides/wordpress-handoff.md. Ported from empeo's per-page wp.py scri
 - The <body> classes (e.g. `site pg-home`) go on the wrapper, and a selector that starts with one of them
   is scoped as a compound (`.site .hero` -> `<wrapper>.site .hero`), so page-scoped rules still match.
 - `.js X` (the standalone page puts .js on <html>) -> `<wrapper>.js X`; script.js adds .js to the wrapper.
-- No @font-face: font-family follows font-weight (400 gofive-text, 500 gofive-medium, 600/700 gofive-bold).
+- No @font-face: font-family follows font-weight (400 gofive-text, 500 gofive-medium, 600/700/800 gofive-bold),
+  unless the rule names a family other than Gofive: that one is kept.
   Weight tokens (var(--fw-semibold) etc.) resolve to their number first.
 - !important on typography + margin/padding; layout/visual stay plain.
 - Keyframes are namespaced `<prefix>-`.
@@ -35,7 +36,7 @@ import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 PAGES = os.path.abspath(os.path.join(TOOLS, '..', 'website', 'pages'))
-FAM = {'400': 'gofive-text', '500': 'gofive-medium', '600': 'gofive-bold', '700': 'gofive-bold'}
+FAM = {'400': 'gofive-text', '500': 'gofive-medium', '600': 'gofive-bold', '700': 'gofive-bold', '800': 'gofive-bold'}
 IMPORTANT = ('color', 'font-family', 'font-size', 'font-weight', 'line-height', 'text-align', 'text-decoration',
              'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
              'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
@@ -109,18 +110,19 @@ class Gen:
     return ', '.join(out)
 
   def decls(self, body, sel):
-    out, weight = [], None
+    out, weight, own = [], None, False
     for d in split_top(body, ';'):
       if ':' not in d: continue
       p, v = d.split(':', 1); p, v = p.strip(), v.strip()
       imp = v.endswith('!important'); v = v.replace('!important', '').strip()
       if p == 'font-family' and ('var(--font' in v or 'Gofive' in v): continue
       if p == 'overflow-x' and v == 'hidden' and sel == self.W: v = 'clip'
+      if p == 'font-family' and v != 'inherit': own = True  # the rule names its own family: keep it
       if p == 'font-weight': weight = v
       if p in ('animation', 'animation-name'):
         for k in self.keyframes: v = re.sub(rf'(?<![\w-]){k}(?![\w-])', f'{self.P}-{k}', v)
       out.append(f'{p}:{v}' + (' !important' if (imp or p in IMPORTANT) else ''))
-    if weight: out.append(f'font-family:{fam(weight)} !important')
+    if weight and not own: out.append(f'font-family:{fam(weight)} !important')
     return '; '.join(out)
 
   def emit(self, nodes, ind=''):
@@ -233,8 +235,16 @@ class Gen:
     self.keyframes = [k for k in re.findall(r'@keyframes\s+([\w-]+)', css) if 'loader' not in k]
     out = os.path.join(pdir, 'wp')
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, 'style.css'), 'w', encoding='utf-8').write(self.head() + self.emit(parse(css)) + '\n')
-    open(os.path.join(out, 'script.js'), 'w', encoding='utf-8').write(self.script(base))
+    style = self.emit(parse(css))
+    # an html:not(.js) rule is dropped with its selector, so the @keyframes only it used goes too
+    script = self.script(base)
+    for k in list(self.keyframes):
+      n = f'{self.P}-{k}'
+      if len(re.findall(rf'(?<![\w-]){re.escape(n)}(?![\w-])', style + script)) == 1:
+        style = re.sub(rf'^[ ]*@keyframes {re.escape(n)} \{{.*?\}}\}}\n?', '', style, flags=re.S | re.M)
+        self.keyframes.remove(k)
+    open(os.path.join(out, 'style.css'), 'w', encoding='utf-8').write(self.head() + style + '\n')
+    open(os.path.join(out, 'script.js'), 'w', encoding='utf-8').write(script)
     for l, src in srcs.items():
       os.makedirs(os.path.join(out, l), exist_ok=True)
       open(os.path.join(out, l, 'index.html'), 'w', encoding='utf-8').write(self.fragment(src, l))
